@@ -1,0 +1,205 @@
+<!-- title: How your data is protected | summary: What the encryption does, what stays visible, when the app locks, and what it cannot protect you from. -->
+<p>Everything you enter in Paisa is encrypted before it is stored on your device. Encrypted means scrambled so that it can only be read with the right key. The way to that key is your passphrase, which only you know.</p>
+<div class="note key"><p>There is no "forgot passphrase" link, and the app keeps no copy of the passphrase. If you forget it, nobody can recover it for you, and the data on the device stays locked.</p></div>
+
+<h2 id="enc-picture">The everyday picture</h2>
+<p>Imagine a strong safe that holds all your papers. The safe has a long, random key that no person could remember.</p>
+<p>That key lies in a small lockbox next to the safe. Your passphrase opens the lockbox. So you open the lockbox, take out the key, and open the safe.</p>
+<table>
+<thead><tr><th>In the picture</th><th>In the app</th></tr></thead>
+<tbody>
+<tr><td>What opens the lockbox</td><td>The <strong>wrapping key</strong>, worked out from your passphrase each time</td></tr>
+<tr><td>The key inside it</td><td>The <strong>data key</strong>, made at random during setup</td></tr>
+<tr><td>The papers in the safe</td><td>Your records and attached files</td></tr>
+<tr><td>Putting the key away</td><td>Locking the app</td></tr>
+</tbody>
+</table>
+
+<h2 id="enc-passphrase">From passphrase to key</h2>
+<h3>The passphrase</h3>
+<p>A new passphrase needs at least 12 characters and at least 6 different ones, and cannot be only digits. Four or five random words work well.</p>
+<p>Phones often turn straight quotes and dashes into curly or long ones. The app treats both forms as the same, so a passphrase set on an iPhone also works on Windows. Capital letters and spaces do matter.</p>
+<h3>The salt</h3>
+<p>A <strong>salt</strong> is a random value mixed in with the passphrase. It is 16 bytes long and is not secret. Because of it, two people with the same passphrase get different keys, and nobody can prepare a list of ready-made keys in advance.</p>
+<h3>The slow step</h3>
+<p>The passphrase and salt go through <strong>PBKDF2-SHA-256</strong>. This is a standard recipe that repeats a scrambling step a huge number of times. You wait once when you unlock. Someone guessing passphrases has to do the same work for every guess.</p>
+<ul>
+<li>The minimum is <strong>600,000 rounds</strong>.</li>
+<li>During setup the app times your device and aims for about 0.6 seconds of work. A faster device gets more rounds, up to 2,000,000.</li>
+<li>The result is the 256-bit wrapping key. It is never stored.</li>
+</ul>
+
+<h2 id="enc-two-keys">Why there are two keys</h2>
+<p>The data key is 32 random bytes (256 bits) made by the browser's secure random generator. It encrypts every record and file with <strong>AES-256-GCM</strong>, a widely used encryption standard.</p>
+<p>The data key itself is stored only in encrypted ("wrapped") form, locked with the wrapping key. This has two benefits:</p>
+<ul>
+<li><strong>Changing the passphrase is quick and safe.</strong> Only the small wrapped key is written again, not your whole history.</li>
+<li><strong>The key that protects your data is fully random.</strong> It does not follow any pattern in the words you chose.</li>
+</ul>
+
+<h2 id="enc-unlock">What happens when you unlock</h2>
+<figure><img src="img/unlock.webp" alt="The Unlock screen with a Passphrase field, an Unlock button and a link to restore from a backup instead"><figcaption>The passphrase is used on the device and is not sent anywhere.</figcaption></figure>
+<ol class="flow">
+<li><b>You type the passphrase</b> Curly quotes and long dashes are made plain.</li>
+<li><b>Slow step</b> Passphrase and salt go through PBKDF2, at least 600,000 rounds.</li>
+<li><b>Wrapping key</b> It tries to open the wrapped data key.</li>
+<li><b>Right or wrong?</b> If it does not open, the app says so and stays locked.</li>
+<li><b>Data key</b> The browser holds it in a form the app can use but not read out. The app's raw copy is overwritten with zeros.</li>
+<li><b>Records</b> Every record is decrypted into memory and checked against the app's rules.</li>
+<li><b>Open</b> Balances are worked out and the Overview appears.</li>
+</ol>
+<p>Attached files are not opened at this point. Each one is decrypted only when you preview or download it, or make a backup.</p>
+
+<h2 id="enc-tamper">How changes are noticed</h2>
+<h3>A new number every time</h3>
+<p>Each time something is encrypted, the app adds a fresh random 12-byte number, called a <strong>nonce</strong> (or IV). It is not secret.</p>
+<div class="example"><p>You record ₹250 for tea on two days with the same details. On disk the scrambled contents look completely different, so they do not show that the entries match.</p></div>
+<h3>A seal on every item</h3>
+<p>AES-GCM is <strong>authenticated encryption</strong>. Besides hiding the content, it adds a 16-byte seal. If even one bit is changed, the seal no longer fits and the app refuses the item. It never shows you altered figures as if they were real.</p>
+<h3>A label under the seal</h3>
+<p>The seal also covers a label with the table name and the record's id, for example "transactions, record 7f3a…". The technical name is <strong>additional data</strong>.</p>
+<p>So a scrambled record cannot be copied over another one or moved to another table. The content would be intact, but the label would be wrong, and the app would reject it.</p>
+<div class="note"><p>One limit: someone who can write to the app's storage could remove a whole record, or put back an older copy of the same record. The seal does not reveal that. You would notice only if a link or balance no longer fits.</p></div>
+
+<h2 id="enc-visible">What someone sees in a copied database</h2>
+<p>Suppose someone copies the app's storage from your laptop while it is locked, without the passphrase.</p>
+<table>
+<thead><tr><th>Hidden</th><th>Visible</th></tr></thead>
+<tbody>
+<tr><td>Amounts, balances, dates</td><td>Table names, such as "transactions" or "loans"</td></tr>
+<tr><td>Names of accounts, people and shops</td><td>How many records each table has</td></tr>
+<tr><td>Notes, tags, categories</td><td>The size of each encrypted record and file</td></tr>
+<tr><td>File names and file contents</td><td>Record ids: random codes, or the word "settings"</td></tr>
+<tr><td>Your settings in the app</td><td>The salt, nonces and number of rounds</td></tr>
+<tr><td>The passphrase and both keys</td><td>A counter of saves and the data version</td></tr>
+</tbody>
+</table>
+<div class="example"><p>They could learn that you have 1,240 transactions, 3 loans and a file of about 2 MB. They could not learn who the loans are with, how much they are, or what the file shows.</p></div>
+<p>Your light or dark theme choice is also stored unencrypted, because the app needs it before you unlock. The browser's own history can show which screens you opened and, if you followed a link from a chart, account or card to its transactions, the dates or the random category or account id in the address.</p>
+
+<h2 id="enc-lock">Locking</h2>
+<p>Tap <b class="ui">Lock now</b> in <b class="ui">Backup &amp; settings</b>, <b class="ui">Security</b>, or <b class="ui">Lock</b> under <b class="ui">More</b> (on a laptop, in the side menu). This locks every open window of the app in that browser.</p>
+<p>When the app locks:</p>
+<ul>
+<li>it lets go of the data key and of every decrypted record;</li>
+<li>open screens, messages and confirmations disappear;</li>
+<li>a save that is already running finishes, but one that has not started is refused;</li>
+<li>anything you were still typing is lost. After an automatic lock, the Unlock screen tells you if a form was open.</li>
+</ul>
+<div class="note"><p>A web app cannot force the browser to wipe its memory at once. Traces of decrypted data may remain in memory for a while after locking, until the browser reuses the space.</p></div>
+
+<h2 id="enc-autolock">Automatic lock</h2>
+<figure><img src="img/security.webp" alt="The Security tab with two locking choices, the Lock now button and the Change passphrase form"><figcaption>Security tab: the two timers and the passphrase form.</figcaption></figure>
+<table>
+<thead><tr><th>Setting</th><th>Choices</th></tr></thead>
+<tbody>
+<tr><td><b class="ui">Lock when not used for</b></td><td>1, 2, 5, 10, 15, 30 or 60 min, or Never. At first: 5 min</td></tr>
+<tr><td><b class="ui">Lock after leaving the app</b></td><td>Immediately, 30 seconds, 1, 5 or 15 min, or Never. At first: 1 min</td></tr>
+</tbody>
+</table>
+<ul>
+<li>Taps, key presses and scrolling with a mouse wheel count as use. Reading without touching the screen does not.</li>
+<li>Phones pause apps in the background. The app therefore compares clock times: if you were away too long, it locks as you return.</li>
+<li>If the device clock is set back to before your last tap, the app locks within a few seconds.</li>
+<li>Automatic locking closes only the window that was idle.</li>
+<li><b class="ui">Immediately</b> also locks when you open the camera or choose a file, so attaching receipts becomes awkward.</li>
+</ul>
+
+<h2 id="enc-change">Changing the passphrase</h2>
+<ol class="steps">
+<li>Open <b class="ui">Backup &amp; settings</b>, then <b class="ui">Security</b>.</li>
+<li>Fill in <b class="ui">Current passphrase</b>, <b class="ui">New passphrase</b> and <b class="ui">Repeat new passphrase</b>.</li>
+<li>Tap <b class="ui">Change passphrase</b>.</li>
+</ol>
+<p>The app opens the wrapped data key with the old passphrase and wraps the same data key again, with the new passphrase and a new salt. Your records are not touched.</p>
+<p>Two things follow from this:</p>
+<ul>
+<li><strong>Old backup files keep their old passphrase.</strong></li>
+<li><strong>An old copy of the database still opens with the old passphrase.</strong> A change does not protect copies someone already has.</li>
+</ul>
+<details><summary>Someone may know my passphrase. How do I get a completely new data key?</summary>
+<p>Create a backup with a new passphrase and check the file. Lock the app. On the Unlock screen choose <b class="ui">Restore from a backup instead</b> and use that file.</p>
+<p>The restore then makes a new data key, and the backup's passphrase becomes the one for this device. Restoring while the app is unlocked keeps the old key. Copies made earlier stay readable with the old passphrase.</p></details>
+
+<h2 id="enc-wrong">Wrong passphrase or damaged data?</h2>
+<table>
+<thead><tr><th>What you see</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>"That passphrase does not open this data."</td><td>Usually a typing mistake. There is no limit on tries.</td></tr>
+<tr><td>"Your passphrase is correct, but part of the data stored on this device is damaged."</td><td>The data key opened, but at least one record is unreadable or breaks the app's rules.</td></tr>
+<tr><td>"This file could not be decrypted. It may be damaged."</td><td>One attached file is bad. Your records are fine.</td></tr>
+</tbody>
+</table>
+<p>One rare case looks like a typing mistake: if the stored wrapped key itself is damaged, no passphrase opens it. The app cannot tell the difference, and only a backup helps.</p>
+<h3>If records are damaged</h3>
+<ol class="steps">
+<li>If you have a recent backup, choose <b class="ui">Restore from a backup instead</b>. This is the best way.</li>
+<li>Without one, tap <b class="ui">Open what is readable</b> and confirm.</li>
+<li>The app opens every healthy record, permanently removes the damaged ones, and tells you how many were lost in each table.</li>
+<li>Compare your balances with your bank, then create a backup.</li>
+</ol>
+<p>If the damaged record was your settings, they return to the starting values.</p>
+<p>A damaged attachment is found when you open it or make a backup. The backup stops and names the file. Delete that attachment, then try again.</p>
+
+<h2 id="enc-notes">Notes and the browser's own files</h2>
+<p>Browsers save what is typed in web forms so that they can bring back a tab after a crash. Chrome and Edge do this for large text boxes, and that copy is not encrypted.</p>
+<p>During a review this turned out to affect notes. The app now tells the browser not to keep that text, and a check of a real browser profile showed that it is no longer written.</p>
+
+<h2 id="enc-files">Attached files</h2>
+<ul>
+<li>Receipts and documents are encrypted with the same data key, each with its own nonce and label.</li>
+<li>PDF, JPEG, PNG and WebP are accepted, up to 20 MB each. HEIC photos are refused.</li>
+<li>The app looks at the first bytes of the file to decide its type. It does not trust the name. A web page renamed to "bill.pdf" is refused.</li>
+<li>Names are cleaned: folders, invisible characters and wrong endings are removed.</li>
+<li>The type is checked again each time a file is opened.</li>
+</ul>
+<div class="note warn"><p>The app does not scan for viruses. Also, a file you download or share leaves the app <strong>unencrypted</strong>.</p></div>
+
+<h2 id="enc-browser">Rules the browser enforces</h2>
+<p>The website sends a set of rules, called headers, along with the app. The browser then enforces them.</p>
+<p>The main one is the <strong>Content-Security-Policy</strong>. It starts from "nothing is allowed" and then permits only what the app needs:</p>
+<table>
+<thead><tr><th>Rule</th><th>In plain words</th></tr></thead>
+<tbody>
+<tr><td><code>script-src 'self'</code></td><td>Run only program files from the app's own address. No code from elsewhere or slipped into the page.</td></tr>
+<tr><td><code>connect-src 'self'</code></td><td>The app's code may not connect to any other address.</td></tr>
+<tr><td><code>img-src</code>, <code>frame-src</code></td><td>Images come from the app or the device. Only files created on the device, such as a decrypted PDF, may be shown in a frame.</td></tr>
+<tr><td><code>form-action 'none'</code></td><td>No form can be sent to a website.</td></tr>
+<tr><td><code>frame-ancestors 'none'</code></td><td>No other site can show Paisa inside its own page to trick you.</td></tr>
+<tr><td><code>style-src 'unsafe-inline'</code></td><td>The one looser rule. Charts and layouts set their look directly in the page. This covers appearance, not program code.</td></tr>
+</tbody>
+</table>
+<p>The other headers:</p>
+<table>
+<thead><tr><th>Header</th><th>In plain words</th></tr></thead>
+<tbody>
+<tr><td><code>Strict-Transport-Security</code></td><td>For a year after each visit, use only the secure https connection.</td></tr>
+<tr><td><code>Permissions-Policy</code></td><td>No direct access to location, microphone, camera, payment or USB. Your phone's own photo picker still works.</td></tr>
+<tr><td><code>Referrer-Policy</code></td><td>Do not tell other sites where you came from.</td></tr>
+<tr><td><code>X-Content-Type-Options</code></td><td>Do not guess file types.</td></tr>
+<tr><td><code>X-Frame-Options</code></td><td>The older form of "do not show this inside another site".</td></tr>
+<tr><td><code>Cross-Origin-Resource-Policy</code></td><td>Other sites may not load the app's files into their pages.</td></tr>
+<tr><td><code>X-Robots-Tag</code></td><td>Search engines should not list the app.</td></tr>
+</tbody>
+</table>
+
+<h2 id="enc-network">No requests with your data, no analytics</h2>
+<p>There is no server that holds your data, no account, no sync and no usage tracking. The app contains no code that sends your records anywhere. Its automatic code checks reject direct use of the usual commands for network requests.</p>
+<p>The expected traffic is the browser fetching the app itself and looking for a new version. After the first visit the app opens from a copy on the device. That copy holds only program files, never your records.</p>
+<div class="note"><p>As with any website, the hosting company sees that your internet address fetched the app and when. Its own settings also ask browsers that support it to report failed connections. Neither includes anything you entered.</p></div>
+
+<h2 id="enc-limits">What this cannot protect you from</h2>
+<ul>
+<li><strong>An unlocked device in someone's hands.</strong> They see everything. Automatic locking only limits the time.</li>
+<li><strong>Malicious software.</strong> It can read the screen or record the passphrase as you type.</li>
+<li><strong>Browser extensions.</strong> One with access to the page can read it while the app is unlocked. This matters mostly on the laptop.</li>
+<li><strong>A weak passphrase.</strong> Someone with a copy can guess on their own computers for as long as they like. The slow step makes this expensive, not impossible.</li>
+<li><strong>Loss.</strong> Encryption does not stop anyone from deleting the data, and the browser can clear it too. Only backups help.</li>
+<li><strong>Readable exports.</strong> CSV and JSON files, and downloaded attachments, are outside the protection.</li>
+</ul>
+<h3>Web app and banking app</h3>
+<p>Native iPhone banking apps can keep keys in the <strong>Secure Enclave</strong>, a separate chip that never hands them out, and use Face ID. Paisa is a web app and does neither. Its protection rests on your passphrase alone.</p>
+<h3>Whoever can publish the app</h3>
+<p>Your device runs the version of the app that the website delivers. Anyone who controls the hosting account, the web address or the build could publish a changed app that reads your data after your next unlock. That includes the hosting company.</p>
+<p>The browser rules above do not stop this. The best defence is a strong password and two-factor sign-in on the hosting account.</p>
+<div class="note"><p>The security review behind this chapter was done by the people who built the app. It was not an independent audit.</p></div>

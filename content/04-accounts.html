@@ -1,0 +1,181 @@
+<!-- title: Accounts | summary: Set up each place you keep money, keep its balance right, and know what counts as available, savings or owed. -->
+<p>An <strong>account</strong> in Paisa is any place your money sits, or any card you owe on: a bank account, the cash in your wallet, a UPI wallet, a credit card, an investment.</p>
+<p>You give each one a starting balance. From then on Paisa works out the balance from the transactions you record. It is not connected to your bank and never asks for a login.</p>
+<p>On an iPhone, open <b class="ui">More</b>, then <b class="ui">Accounts</b>. On a laptop it is in the side menu.</p>
+
+<h2 id="acc-page">What the page shows</h2>
+<figure><img src="img/accounts.webp" alt="The Accounts page with totals for Available, Savings, Owed on cards and Net worth, and accounts grouped as Everyday money and Savings, each with its balance and actions"><figcaption>Four totals at the top, then your accounts in groups.</figcaption></figure>
+<table>
+<tr><th>Total</th><th>What is in it</th></tr>
+<tr><td>Available</td><td>Bank, cash, wallet <strong>and</strong> savings accounts added together</td></tr>
+<tr><td>Savings</td><td>The savings accounts alone. This part is already inside Available.</td></tr>
+<tr><td>Owed on cards</td><td>What you owe on all credit cards</td></tr>
+<tr><td>Net worth</td><td>Everything you own minus everything you owe</td></tr>
+</table>
+<p><strong>Net worth</strong> is Available, plus investment and other accounts, plus deposits held for you, plus money you lent, minus card dues, minus loans you owe. Money waiting to be reimbursed is not in it until it arrives.</p>
+<div class="example"><p>Bank ₹40,000, cash ₹2,000 and savings ₹60,000 make ₹1,02,000 Available. You also have a PG deposit of ₹15,000 and owe ₹7,000 on a card. Net worth is 1,02,000 + 15,000 − 7,000 = ₹1,10,000.</p></div>
+<p>A credit card shows a minus when you owe money on it. That is normal, so it stays in the usual text colour. Any other account below zero is shown in red.</p>
+
+<h2 id="acc-types">Account types</h2>
+<p>The type decides which total an account belongs to, so it is worth choosing with care.</p>
+<table>
+<tr><th>Type</th><th>Where it counts</th></tr>
+<tr><td>Bank account</td><td>Available. Group: Everyday money.</td></tr>
+<tr><td>Cash</td><td>Available. Group: Everyday money.</td></tr>
+<tr><td>UPI wallet</td><td>Available. Group: Everyday money.</td></tr>
+<tr><td>Savings account</td><td>Available and Savings. Group: Savings.</td></tr>
+<tr><td>Credit card</td><td>Owed on cards. Group: Credit cards.</td></tr>
+<tr><td>Investment or other</td><td>Net worth only, not Available. Group: Other.</td></tr>
+</table>
+<h3>Bank account or savings account?</h3>
+<p>Go by how you use it, not by what the bank calls it. If your salary arrives there and you pay from it, choose <strong>Bank account</strong>.</p>
+<p>Choose <strong>Savings account</strong> for money you do not want to spend. The safe spending figure leaves savings accounts out, unless you tick “Count savings accounts as spendable” in Preferences.</p>
+<h3>UPI wallet</h3>
+<p>Use this only when money is stored in the wallet itself. If your UPI app takes money directly from your bank, you do not need a wallet account. Choose the bank account, with UPI as the payment method.</p>
+<h3>Investment or other</h3>
+<p>For example a fixed deposit or a mutual fund. Paisa does not look up prices. When the value changes, use <a href="#acc-correct">Correct balance</a>.</p>
+
+<h2 id="acc-add">Add an account</h2>
+<ol class="steps">
+<li>Open Accounts and tap <b class="ui">Add account</b>.</li>
+<li>Enter a name and choose the type.</li>
+<li>Look up the real balance, in your bank app or by counting your cash, and enter it in <b class="ui">Balance on the opening date</b>.</li>
+<li>Leave <b class="ui">Opening date</b> as today, unless you plan to enter older transactions.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<figure><img src="img/account-form.webp" alt="The Add account form with Name, Type, Bank or provider, Balance on the opening date, an overdrawn tick box, Opening date and Notes"><figcaption>The form for a bank account. A credit card has a few more fields.</figcaption></figure>
+
+<h3>Every field</h3>
+<table>
+<tr><th>Field</th><th>What to enter</th></tr>
+<tr><td>Name</td><td>What you will see in every list, such as “Salary account”. Required.</td></tr>
+<tr><td>Type</td><td>One of the six types above</td></tr>
+<tr><td>Bank or provider</td><td>Optional. Shown in small text under the name.</td></tr>
+<tr><td>Balance on the opening date</td><td>What the account really held. Type 0 if it was empty; it cannot be left blank.</td></tr>
+<tr><td>This balance is negative (overdrawn)</td><td>Tick if the account was below zero</td></tr>
+<tr><td>Opening date</td><td>The day that balance was true. It cannot be in the future.</td></tr>
+<tr><td>Notes</td><td>Optional. No PINs, passwords, OTPs or card numbers.</td></tr>
+</table>
+
+<h3>Extra fields for a credit card</h3>
+<p>Choose <strong>Credit card</strong> as the type, and the two balance fields are replaced by these:</p>
+<table>
+<tr><th>Field</th><th>What to enter</th></tr>
+<tr><td>Amount owed on the opening date</td><td>The total you owe, as a plain number. Leave 0 if nothing.</td></tr>
+<tr><td>Credit limit</td><td>Used to show how much of the limit is left. Without it, that bar is not shown.</td></tr>
+<tr><td>Statement day of month</td><td>The day your bill is made, 1 to 31. In a shorter month, 31 means the last day. Starts as 1.</td></tr>
+<tr><td>Payment due day of month</td><td>The day you must pay by, 1 to 31. Starts as 20.</td></tr>
+<tr><td>Minimum due (%)</td><td>Usually 5. Used only for an estimate.</td></tr>
+</table>
+<p>The starting values for the days are only placeholders. Copy the real ones from your card statement, because due dates depend on them.</p>
+<div class="note tip"><p>If the bank owes you money on a card, enter 0 as the amount owed. Then use <a href="#acc-correct">Correct balance</a> and tick “The card is in credit”.</p></div>
+
+<h2 id="acc-opening">Opening balance and date</h2>
+<p>These two belong together. They say: “On this day, the account held this much.” Everything before that day is already inside the number.</p>
+<div class="note key"><p>Balance now = opening balance + money in − money out, counting only completed transactions from the opening date onwards.</p></div>
+<div class="example"><p>Opening balance ₹10,000 on 1 December. You then record income of ₹45,000 and expenses of ₹12,500. The account shows 10,000 + 45,000 − 12,500 = ₹42,500.</p></div>
+<h3>Why the date matters</h3>
+<p>Paisa refuses a transaction dated before the opening date, because it would be counted twice. The message names the account and the earliest date that would work.</p>
+<p>Transactions <strong>on</strong> the opening date are allowed and do change the balance. So if you enter the balance as it is now, do not also add payments you made earlier today.</p>
+<h3>Entering older transactions</h3>
+<p>To record history from, say, 1 November, edit the account. Set <b class="ui">Opening date</b> to 1 November and the opening balance to what the account held at the <strong>start</strong> of that day. Your bank statement shows it.</p>
+<div class="note warn"><p>Change both together. If you move the date back but keep today’s balance, the old payments are taken off a number that already allowed for them, and the balance comes out wrong.</p></div>
+<p>Changing the opening balance later moves today’s balance by the same amount. You cannot move the opening date past transactions you have already recorded.</p>
+
+<h2 id="acc-overdrawn">Overdrawn accounts</h2>
+<p>Overdrawn means below zero: you have used more than the account held.</p>
+<p>When you add such an account, type the amount without a minus and tick <b class="ui">This balance is negative (overdrawn)</b>.</p>
+<div class="example"><p>Your bank shows −₹1,200. Type 1200 and tick the box. The account shows −₹1,200 in red.</p></div>
+<p>Paisa does not stop an account from going below zero. If your cash account turns negative, you probably took cash from an ATM and forgot to record the transfer.</p>
+
+<h2 id="acc-default">Default account</h2>
+<p>The default account is filled in when you add a transaction. Pick the one you pay from most often and tap <b class="ui">Make default</b>. A <strong>Default</strong> badge takes the place of the button.</p>
+<p>There is one default at a time. With none, Paisa uses the account from your latest transaction of the same type.</p>
+<p>To go back to that, open <strong>Backup &amp; settings → Preferences</strong>, tap <b class="ui">Change</b>, and set <b class="ui">Default account</b> to “Last used”.</p>
+
+<h2 id="acc-transactions">See an account’s transactions</h2>
+<p>Tap the account’s name or balance. The Transactions page opens, filtered to that account. Transfers appear whether the money came in or went out.</p>
+<p>You can add more filters, such as dates, and <b class="ui">Export CSV</b> then saves just that list. To see everything again, tap <b class="ui">Filters</b>, then <b class="ui">Clear all filters</b>.</p>
+
+<h2 id="acc-transfer">Transfer between accounts</h2>
+<p>The <b class="ui">Transfer</b> button appears once you have two active accounts. Use it whenever your own money changes place.</p>
+<ol class="steps">
+<li>Tap <b class="ui">Transfer</b> and enter the amount.</li>
+<li>Choose <b class="ui">From account</b> and <b class="ui">To account</b>.</li>
+<li>Check the date. If this is money for a savings goal, choose it in <b class="ui">Towards goal</b>.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<div class="example"><p>You move ₹6,000 from Salary account to Savings. Salary goes down by ₹6,000 and Savings goes up by ₹6,000. Available, net worth, income and spending do not change.</p></div>
+<p>To pay a card bill, use <b class="ui">Record payment</b> under <strong>Cards &amp; loans → Credit cards</strong> instead. It fills in the card and the amount due.</p>
+
+<h2 id="acc-correct">Correct balance</h2>
+<p>Now and then, compare Paisa with your bank app or the cash in your wallet. If they differ, something is missing, entered twice, or has the wrong amount.</p>
+<h3>First, look for the mistake</h3>
+<ul>
+<li>Tap the account and compare the list with your bank statement, starting from the last day they agreed.</li>
+<li>Search for the difference. If you are ₹250 out, search <code>250</code>.</li>
+<li>Look for bank charges, interest credited, ATM withdrawals and automatic payments.</li>
+<li>Check for a payment recorded in the wrong account, or still marked Pending.</li>
+</ul>
+<p>If you find it, fix that entry or add the missing one. Your spending figures are then right too.</p>
+<h3>If you cannot find it</h3>
+<ol class="steps">
+<li>Tap <b class="ui">Correct balance</b> under the account.</li>
+<li>Type the real figure in <b class="ui">Actual balance now</b>. If the account is below zero, tick <b class="ui">The account is overdrawn</b>.</li>
+<li>Check the difference Paisa shows, then tap <b class="ui">Adjust</b>. The button works only when there is a difference.</li>
+<li>A filled-in “Balance adjustment” form opens. Tap <b class="ui">Save</b>. Nothing changes until you do.</li>
+</ol>
+<figure><img src="img/correct-balance.webp" alt="The Correct Salary account window with an actual balance of 149000, an overdrawn tick box, the recorded balance and the difference of minus 136 rupees"><figcaption>Paisa compares the real balance with the recorded one and shows the difference.</figcaption></figure>
+<div class="example"><p>Paisa says ₹12,400 and your bank says ₹12,150. The difference is −₹250. Saving the adjustment brings the account to ₹12,150.</p></div>
+<h3>What an adjustment does</h3>
+<p>It is a normal transaction with the description “Balance correction”. You can open, edit or delete it like any other.</p>
+<p>It changes the account and your net worth, but <strong>not</strong> your spending or income. That is why it is the last resort: ₹250 fixed this way never shows up in a budget or report as something you spent.</p>
+<h3>For a credit card</h3>
+<p>The question becomes <b class="ui">Actual amount owed now</b>. Enter what you owe as a plain number. If you have paid too much, tick <b class="ui">The card is in credit (the bank owes me)</b>.</p>
+<p>The difference is shown from your side. Owing more than recorded gives a minus.</p>
+<div class="example"><p>Paisa has ₹11,000 owed and the bank says ₹11,300. The difference is −₹300. It is probably a fee, so an Expense of ₹300 on the card, under Interest and fees, is better than an adjustment.</p></div>
+
+<h2 id="acc-edit">Edit an account</h2>
+<p>Tap the pencil beside the account. Every field can be changed, and a new name appears everywhere at once, including on old transactions.</p>
+<p>There is one limit. Once an account has history, it cannot change from a credit card to another type, or the other way round. Changes among the other types, such as bank to savings, are fine.</p>
+
+<h2 id="acc-archive">Archive or delete</h2>
+<p>Each account has one button, and Paisa decides which one is safe to offer.</p>
+<table>
+<tr><th>Button</th><th>When you see it</th></tr>
+<tr><td>Delete</td><td>Nothing uses the account. It is removed for good, with no bin.</td></tr>
+<tr><td>Archive</td><td>The account is used by a transaction (even one in the bin), a recurring payment, a savings goal or a purchase</td></tr>
+</table>
+<h3>What archiving does</h3>
+<ul>
+<li>The account moves to an <strong>Archived</strong> list at the bottom of the page.</li>
+<li>It is no longer offered when you add a transaction.</li>
+<li>Its transactions stay, and you can still filter by it.</li>
+<li>Its balance <strong>still counts</strong> in your totals. Hiding an account does not make the money vanish.</li>
+<li>If it was the default, you have no default until you choose a new one.</li>
+</ul>
+<p>To bring it back, tap <b class="ui">Restore</b> beside it. An archived account must be restored before you can edit it.</p>
+<div class="note tip"><p>Closing a real bank account? Record a transfer of the last rupees to another account first, so that it is archived at ₹0. Also edit any recurring payment that still uses it.</p></div>
+
+<h2 id="acc-never">What you must never type</h2>
+<p>Paisa does not need any secret from your bank. Never type these anywhere in it, including names, notes and receipts:</p>
+<ul>
+<li>full card numbers, or the CVV on the back</li>
+<li>card, ATM or UPI PINs</li>
+<li>OTPs</li>
+<li>bank passwords</li>
+</ul>
+<p>Your data is encrypted on the device. Even so, a secret that is not stored cannot leak. It could also end up in a CSV export, which is not encrypted.</p>
+<h3>What the app refuses</h3>
+<p>If the name, bank or notes of an account contain what looks like a full card number, it will not save. It says: “This looks like a full card number. Remove it: this app must never store one.”</p>
+<p>It looks for 13 to 19 digits, with or without spaces or hyphens, that start like a payment card and pass the standard check that real card numbers follow.</p>
+<div class="note warn"><p>That is the only automatic check, and it covers the account form only. Paisa cannot recognise a PIN, an OTP, a CVV or a password, and it does not check what you type in transactions or what is in attached files.</p></div>
+<p>To tell two cards apart, the last four digits in the name are enough, such as “Everyday card 4821”.</p>
+
+<h2 id="acc-questions">Common questions</h2>
+<details><summary>Do I have to add every account I own?</summary><p>No. Start with the ones you pay from: usually a bank account, cash and a credit card. You can add others later, with their balance on that day.</p></details>
+<details><summary>Should I track cash?</summary><p>If you use cash often, yes. Add a Cash account, and record each ATM withdrawal as a transfer from the bank to Cash. If tracking small cash payments is too much, correct the cash balance now and then, but that part of your spending will be missing from reports.</p></details>
+<details><summary>Why is Available higher than what I feel I can spend?</summary><p>It includes savings and does not take off card dues or coming bills. The safe spending figure on Overview is made for that question.</p></details>
+<details><summary>I archived an account but my totals did not change. Is that a fault?</summary><p>No. An archived account still counts with whatever balance it has. Restore it, transfer or correct the balance to ₹0, then archive it again.</p></details>
+<details><summary>Can I have an account in another currency?</summary><p>No. All accounts are in rupees.</p></details>
+<details><summary>Can I delete an account that has transactions?</summary><p>Not while anything uses it, even a transaction in the bin. Archive it instead. It is the better choice in any case, because your old reports stay correct.</p></details>

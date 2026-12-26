@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How every figure is worked out – Paisa guide</title>
+<meta name="description" content="The rules behind every balance, total and estimate, with worked examples you can check by hand.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>How every figure is worked out</span></nav>
+<main>
+<h1>How every figure is worked out</h1>
+<p class="lead">The rules behind every balance, total and estimate, with worked examples you can check by hand.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#calc-one-function">One function decides what a transaction means</a></li><li><a href="#calc-types">What each transaction type does</a></li><li><a href="#calc-rule">The rule that ties everything together</a></li><li><a href="#calc-net-worth">Net worth and available balance</a></li><li><a href="#calc-cards">Credit card statements</a></li><li><a href="#calc-loans">Suggested loan interest</a></li><li><a href="#calc-budgets">Budgets and carrying forward</a></li><li><a href="#calc-safe">Safe to spend today</a></li><li><a href="#calc-estimates">Month-end estimate and 90-day forecast</a></li><li><a href="#calc-recurring">Recurring dates and monthly equivalents</a></li><li><a href="#calc-savings">Savings rate</a></li><li><a href="#calc-rounding">Rounding, and why paise are whole numbers</a></li><li><a href="#calc-pending">Pending and deleted entries</a></li><li><a href="#calc-refused">Changes that Paisa refuses</a></li><li><a href="#calc-tests">How these rules are tested</a></li></ol></details>
+
+<p>Every number in Paisa comes from the records you enter and a small set of fixed rules. This chapter gives you those rules, so you can check any figure with a calculator.</p>
+<div class="note key"><p>Paisa never stores a total. Balances, budgets, loan amounts and net worth are worked out again from your records each time something changes. If you correct an old entry, every figure that depends on it is corrected too.</p></div>
+<p>All names and amounts below are invented. Most examples use one imaginary June, with 30 days.</p>
+
+<h2 id="calc-one-function">One function decides what a transaction means</h2>
+<p>A <strong>function</strong> is a small piece of a program that takes something in and gives an answer back. In Paisa, one function takes a transaction and answers: what does this change?</p>
+<p>It is called <code>effects(tx)</code> and lives in the file <code>src/domain/ledger.ts</code>. For any transaction it returns seven things:</p>
+<ul>
+<li><strong>accounts</strong>: which account balances go up or down, and by how much</li>
+<li><strong>income</strong>: how much counts as income</li>
+<li><strong>spending</strong>: how much counts as spending (below zero for a refund)</li>
+<li><strong>adjustment</strong>: a balance correction that is neither income nor spending</li>
+<li><strong>deposit</strong>: the change in refundable deposits held by others</li>
+<li><strong>lent</strong>: the change in what others owe you</li>
+<li><strong>borrowed</strong>: the change in what you owe on loans</li>
+</ul>
+<h3>Why it matters that there is only one</h3>
+<p>Suppose the budget screen and the reports each had their own idea of a refund. Sooner or later they would disagree, and you would not know which to trust.</p>
+<p>Here the Overview, budgets, reports, charts and forecasts all add up the answers of the same function. A rule is written once, tested once, and applies everywhere.</p>
+<ol class="flow">
+<li><b>Your records</b> transactions, plus opening balances</li>
+<li><b>effects(tx)</b> says what each transaction changes</li>
+<li><b>Adding up</b> by account, by category, by month</li>
+<li><b>What you see</b> balances, budgets, reports, charts</li>
+</ol>
+
+<h2 id="calc-types">What each transaction type does</h2>
+<p>You always enter a positive amount. The type decides which way the money goes.</p>
+<div class="scroll"><table>
+<thead><tr><th>Type</th><th>What changes</th></tr></thead>
+<tbody>
+<tr><td><strong>Expense</strong></td><td>Account down. Spending up.</td></tr>
+<tr><td><strong>Income</strong></td><td>Account up. Income up.</td></tr>
+<tr><td><strong>Transfer</strong></td><td>One account down, the other up by the same amount. Nothing else.</td></tr>
+<tr><td><strong>Refund</strong></td><td>Account up. Spending <strong>down</strong> in the category you choose. Not income.</td></tr>
+<tr><td><strong>Reimbursement received</strong></td><td>Account up. Spending down. The linked claim is settled by that amount.</td></tr>
+<tr><td><strong>Credit card payment</strong></td><td>Bank down, card dues down. No spending: the purchases already counted.</td></tr>
+<tr><td><strong>Loan repayment</strong>, you pay</td><td>Account down by the full amount. Loan down by the principal. Only the interest is spending.</td></tr>
+<tr><td><strong>Loan repayment</strong>, you receive</td><td>Account up by the full amount. What they owe goes down by the principal. Only the interest is income.</td></tr>
+<tr><td><strong>Borrow or lend</strong></td><td>Borrowing: account up, loan up. Lending: account down, amount owed to you up.</td></tr>
+<tr><td><strong>Deposit paid</strong></td><td>Account down, deposit held up. Not spending.</td></tr>
+<tr><td><strong>Deposit returned</strong></td><td>Account up, deposit held down. Not income.</td></tr>
+<tr><td><strong>Write-off</strong></td><td>A deposit or a loan you gave goes down. Spending up. No account moves.</td></tr>
+<tr><td><strong>Balance adjustment</strong></td><td>Account up or down. Neither income nor spending.</td></tr>
+</tbody>
+</table></div>
+<p><strong>Principal</strong> is the money that was actually borrowed. <strong>Interest</strong> is the charge for borrowing it. In a repayment, principal is the amount minus the interest.</p>
+<h3>Four rules that surprise people</h3>
+<ul>
+<li><strong>A card purchase is spending on the day you buy</strong>, not on the day you pay the bill.</li>
+<li><strong>A refund counts on the day the money arrives.</strong> A category can therefore show less than zero in a month with a large refund and few purchases.</li>
+<li><strong>Money owed to you on a claim is not in net worth</strong> until you receive it, because the original expense still counts as spending.</li>
+<li><strong>Things you bought are not in net worth.</strong> A laptop is spending. Its resale value is not counted.</li>
+</ul>
+
+<h2 id="calc-rule">The rule that ties everything together</h2>
+<div class="note key"><p>Change in net worth = income − spending + adjustments</p></div>
+<p>An adjustment that lowers a balance has a minus sign, so it takes net worth down. Transfers, card payments, deposits and loan principal do not appear in the rule at all. They only move value from one place to another.</p>
+<h3>A worked month</h3>
+<p>This is the position at the start of June:</p>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th>1 June</th></tr></thead>
+<tbody>
+<tr><td>Bank</td><td>₹40,000</td></tr>
+<tr><td>Savings</td><td>₹60,000</td></tr>
+<tr><td>Cash</td><td>₹2,000</td></tr>
+<tr><td>Deposit with landlord</td><td>₹20,000</td></tr>
+<tr><td>Owed on card</td><td>−₹5,000</td></tr>
+<tr><td>Loan you owe</td><td>−₹30,000</td></tr>
+<tr><td><strong>Net worth</strong></td><td><strong>₹87,000</strong></td></tr>
+</tbody>
+</table></div>
+<p>Ten things happen during the month:</p>
+<div class="scroll"><table>
+<thead><tr><th>Event</th><th>Income</th><th>Spending</th></tr></thead>
+<tbody>
+<tr><td>Salary of ₹50,000 into the bank</td><td>₹50,000</td><td></td></tr>
+<tr><td>Rent of ₹15,000 from the bank</td><td></td><td>₹15,000</td></tr>
+<tr><td>Groceries for ₹6,000 on the card</td><td></td><td>₹6,000</td></tr>
+<tr><td>₹1,000 of groceries refunded to the card</td><td></td><td>−₹1,000</td></tr>
+<tr><td>Card bill of ₹5,000 paid from the bank</td><td></td><td></td></tr>
+<tr><td>₹10,000 moved from bank to savings</td><td></td><td></td></tr>
+<tr><td>₹3,000 lent to a friend from the bank</td><td></td><td></td></tr>
+<tr><td>Loan repayment of ₹3,000 from the bank, of which ₹300 is interest</td><td></td><td>₹300</td></tr>
+<tr><td>Metro fares of ₹700 in cash</td><td></td><td>₹700</td></tr>
+<tr><td>Cash is ₹200 short, so you correct the balance</td><td></td><td></td></tr>
+<tr><td><strong>Total</strong></td><td><strong>₹50,000</strong></td><td><strong>₹21,000</strong></td></tr>
+</tbody>
+</table></div>
+<p>The missing ₹200 is an adjustment of −₹200. The rule then says:</p>
+<div class="example"><p>₹50,000 − ₹21,000 − ₹200 = <strong>₹28,800</strong> more than on 1 June.</p>
+<p>₹87,000 + ₹28,800 = <strong>₹1,15,800</strong>.</p></div>
+<p>Now check it the long way, item by item:</p>
+<div class="scroll"><table>
+<thead><tr><th>Item</th><th>How</th><th>30 June</th></tr></thead>
+<tbody>
+<tr><td>Bank</td><td>40,000 + 50,000 − 15,000 − 5,000 − 10,000 − 3,000 − 3,000</td><td>₹54,000</td></tr>
+<tr><td>Savings</td><td>60,000 + 10,000</td><td>₹70,000</td></tr>
+<tr><td>Cash</td><td>2,000 − 700 − 200</td><td>₹1,100</td></tr>
+<tr><td>Deposit</td><td>unchanged</td><td>₹20,000</td></tr>
+<tr><td>Friend owes you</td><td>0 + 3,000</td><td>₹3,000</td></tr>
+<tr><td>Card</td><td>5,000 + 6,000 − 1,000 − 5,000 owed</td><td>−₹5,000</td></tr>
+<tr><td>Loan</td><td>30,000 − 2,700 owed</td><td>−₹27,300</td></tr>
+<tr><td><strong>Net worth</strong></td><td></td><td><strong>₹1,15,800</strong></td></tr>
+</tbody>
+</table></div>
+<p>Both ways give the same answer. The automatic tests check that agreement on thousands of random transactions.</p>
+
+<h2 id="calc-net-worth">Net worth and available balance</h2>
+<div class="note key"><p>Net worth = bank, cash and UPI + savings + other accounts + deposits held + lent to others − owed on cards − owed on loans</p></div>
+<div class="note key"><p>Available balance = bank + cash + UPI wallet + savings</p></div>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/breakdown.webp" alt="The net worth panel on the Overview with its breakdown open, listing each part"><figcaption>Tap <b class="ui">Breakdown</b> under Net worth to see every part.</figcaption></figure>
+<div class="example"><p>At the end of the June above, the available balance is ₹54,000 + ₹1,100 + ₹70,000 = <strong>₹1,25,100</strong>. That is more than the net worth of ₹1,15,800, because the available balance does not subtract what you owe.</p></div>
+<ul>
+<li>An account's balance is its opening balance plus every completed transaction on it.</li>
+<li>“Investment or other” accounts count in net worth, but not in the available balance.</li>
+<li>Archived accounts and closed loans still count if they hold an amount. Hiding something does not make it vanish.</li>
+<li>If you overpaid a card, the extra counts in your favour and raises net worth.</li>
+</ul>
+
+<h2 id="calc-cards">Credit card statements</h2>
+<p>Paisa cannot see your bank. It works out the statement from the card's statement day, its due day and the purchases you recorded.</p>
+<div class="scroll"><table>
+<thead><tr><th>Figure</th><th>Rule</th></tr></thead>
+<tbody>
+<tr><td><strong>Owed now</strong></td><td>Everything owed today, billed or not. Never below zero.</td></tr>
+<tr><td>Last statement</td><td>The latest statement day that is today or earlier.</td></tr>
+<tr><td>Due date</td><td>The first due day after the statement date, in the same month or the next.</td></tr>
+<tr><td>Billed</td><td>What was owed at the end of the statement day.</td></tr>
+<tr><td><strong>Statement due</strong></td><td>Billed, minus every payment and refund to the card since then. Never below zero.</td></tr>
+<tr><td>Limit available</td><td>Credit limit minus owed now.</td></tr>
+<tr><td>Minimum due</td><td>Your minimum percentage of the billed amount, minus payments and refunds since.</td></tr>
+</tbody>
+</table></div>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/cards.webp" alt="A credit card with the amount owed now, the statement due and the available limit"><figcaption>Owed now and Statement due are different figures.</figcaption></figure>
+<div class="example">
+<p>Limit ₹50,000, statement on the 5th, due on the 25th, minimum 5%. Today is 21 June.</p>
+<p>The statement of 5 June was ₹12,000. Since then you bought for ₹2,000, paid ₹4,000 and got a refund of ₹500.</p>
+<p>Owed now: 12,000 + 2,000 − 4,000 − 500 = <strong>₹9,500</strong>.</p>
+<p>Statement due: 12,000 − 4,000 − 500 = <strong>₹7,500</strong> by 25 June.</p>
+<p>Limit available: 50,000 − 9,500 = <strong>₹40,500</strong>.</p>
+<p>Minimum: 5% of 12,000 is ₹600. You have already paid more, so it is now <strong>₹0</strong>.</p>
+</div>
+<p>The ₹2,000 purchase was made on 10 June, after the statement. It belongs to the statement of 5 July and is due on 25 July. A purchase made on the statement day itself is included in that day's statement.</p>
+<h3>Details</h3>
+<ul>
+<li>The card is marked <strong>Overdue</strong> when some of the statement is unpaid and the due date has passed. A bill missed last month stays overdue when the next statement arrives.</li>
+<li>If the statement day is the 31st, shorter months use their last day.</li>
+<li>If you add a card after its last statement, all its opening dues are treated as already billed. It is better to remind you early than not at all.</li>
+</ul>
+<div class="note warn"><p>The minimum due is an estimate. Banks add fees, taxes and EMIs. Use the figure on your bank's statement when you pay.</p></div>
+
+<h2 id="calc-loans">Suggested loan interest</h2>
+<p>When you record a repayment, Paisa suggests how much of it is interest. The suggestion is simple interest on what is still owed, for one month:</p>
+<div class="note key"><p>Interest = principal still owed × yearly rate ÷ 12</p></div>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/repay.webp" alt="The repayment form for a loan with the amount and the interest already filled in"><figcaption>The interest is a suggestion. You can change it.</figcaption></figure>
+<div class="example">
+<p>You owe ₹1,20,000 at 10.5% a year and pay ₹10,500 a month.</p>
+<p>First month: 1,20,000 × 10.5% ÷ 12 = <strong>₹1,050</strong> interest. Principal: 10,500 − 1,050 = ₹9,450. Still owed: ₹1,10,550.</p>
+<p>Second month: 1,10,550 × 10.5% ÷ 12 = 967.3125, rounded to <strong>₹967.31</strong>. The interest falls as the loan shrinks.</p>
+</div>
+<ul>
+<li>The suggested amount is your usual instalment, or everything still owed plus interest if that is less.</li>
+<li>If you pay through a schedule that repeats weekly, quarterly or yearly, the interest is for that period instead of a month. A schedule splits off interest only if it has an interest category.</li>
+<li>Paisa does not know the exact days or fees your lender uses. If the lender's statement differs, enter the lender's figure.</li>
+</ul>
+
+<h2 id="calc-budgets">Budgets and carrying forward</h2>
+<div class="note key"><p>Available = limit + carried forward</p>
+<p>Remaining = available − spent</p>
+<p>Used = spent ÷ available</p></div>
+<p>Spent is net spending, so a refund gives budget back. A budget for a main category includes its subcategories. Weeks start on Monday, and a monthly budget always covers the whole month.</p>
+<p>The field <b class="ui">At the end of each period</b> decides what happens to the difference:</p>
+<ul>
+<li><b class="ui">Start fresh each period</b>: nothing is carried.</li>
+<li><b class="ui">Carry forward unused amount</b>: money left over is added to the next period. Overspending is forgotten.</li>
+<li><b class="ui">Carry forward unused and overspent amounts</b>: overspending also reduces the next period.</li>
+</ul>
+<div class="example"><p>A food budget of ₹5,000 a month. You spend ₹4,000 in April and ₹6,500 in May. By 21 June you have spent ₹3,000.</p></div>
+<div class="scroll"><table>
+<thead><tr><th>Choice</th><th>Available in June</th><th>Remaining</th></tr></thead>
+<tbody>
+<tr><td>Start fresh</td><td>₹5,000</td><td>₹2,000 (60% used)</td></tr>
+<tr><td>Carry unused</td><td>₹5,000</td><td>₹2,000 (60% used)</td></tr>
+<tr><td>Carry both</td><td>₹4,500</td><td>₹1,500 (66.7% used)</td></tr>
+</tbody>
+</table></div>
+<p>With either carrying choice, April leaves ₹1,000, so May has ₹6,000 available. You spend ₹6,500, which is ₹500 too much. Only the last choice takes that ₹500 out of June.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/budget-history.webp" alt="The history of a budget showing earlier periods and how much of each was used"><figcaption>Past periods keep the limit they had at the time.</figcaption></figure>
+<ul>
+<li><strong>Changing the limit</strong> applies from the start of the current period. Earlier periods keep their old limit.</li>
+<li><strong>Which budget counts for the month?</strong> If you have a monthly budget for all spending, that one is used. Otherwise the monthly category budgets are added up. A subcategory budget inside a budgeted main category is not added twice.</li>
+<li>If earlier overspending has used up everything available, the budget shows as 100% used.</li>
+</ul>
+
+<h2 id="calc-safe">Safe to spend today</h2>
+<p>This figure answers one question: how much can I spend today without causing trouble before the month ends?</p>
+<p>Paisa works out two limits, one from your budget and one from your cash. By default it shows you the lower one.</p>
+<ol class="steps">
+<li>For each limit, start with the total and subtract everything already promised.</li>
+<li>Add back what you spent today, so the day is shared out as it began. If the result is below zero, use zero.</li>
+<li>Divide by the days left in the month, counting today. Round down.</li>
+<li>Subtract what you spent today. The answer is never below zero.</li>
+</ol>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/safe-spend.webp" alt="The dialog that lists each line of the budget limit and the cash limit"><figcaption>Tap <b class="ui">How is this calculated?</b> to see your own figures line by line.</figcaption></figure>
+<h3>A full example</h3>
+<p>Today is 21 June. From 21 to 30 June there are 10 days, counting today. You have spent ₹400 today. You chose to keep ₹5,000 in reserve.</p>
+<div class="scroll"><table>
+<thead><tr><th>From your budget</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Monthly budget</td><td>₹30,000</td></tr>
+<tr><td>Spent this month, today included</td><td>−₹19,000</td></tr>
+<tr><td>Bills due by 30 Jun: internet ₹800, music ₹200</td><td>−₹1,000</td></tr>
+<tr><td>Pending payments: a clinic bill</td><td>−₹600</td></tr>
+<tr><td><strong>Available to spend</strong></td><td><strong>₹9,400</strong></td></tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead><tr><th>From your cash</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Bank, cash and wallet balance</td><td>₹32,000</td></tr>
+<tr><td>Reserve you want to keep</td><td>−₹5,000</td></tr>
+<tr><td>Bills and payments due by 30 Jun</td><td>−₹1,000</td></tr>
+<tr><td>Pending payments</td><td>−₹600</td></tr>
+<tr><td>Credit card dues</td><td>−₹7,000</td></tr>
+<tr><td><strong>Available to spend</strong></td><td><strong>₹18,400</strong></td></tr>
+</tbody>
+</table></div>
+<div class="example">
+<p>Budget: (9,400 + 400) ÷ 10 = ₹980 a day. Less ₹400 spent today = <strong>₹580</strong>.</p>
+<p>Cash: (18,400 + 400) ÷ 10 = ₹1,880 a day. Less ₹400 = ₹1,480.</p>
+<p>The lower one is <strong>₹580</strong>, so the Overview says it is limited by your budget.</p>
+</div>
+<p><strong>If you owed more on the card.</strong> With card dues of ₹17,000, the cash total would be ₹8,400. Then (8,400 + 400) ÷ 10 = ₹880, less ₹400 = ₹480. That is lower than ₹580, so cash would become the limit.</p>
+<p><strong>If you overspend today.</strong> Suppose you spent ₹1,200 today instead of ₹400. The daily share is still ₹980, so safe to spend shows ₹0. Tomorrow the remaining ₹8,600 is shared over 9 days: ₹955.55 a day.</p>
+<h3>What counts and what does not</h3>
+<ul>
+<li><strong>Bills</strong> are active schedules with an open due date up to the end of the month, including overdue ones. The budget limit takes only their spending part. The cash limit takes all cash that will leave, such as loan principal or a deposit.</li>
+<li><strong>A scheduled bill paid today</strong> is not part of “spent today”. It lowers the total, not just today's share.</li>
+<li><strong>Income you expect later</strong> is not counted, in either limit.</li>
+<li><strong>Card dues are subtracted once.</strong> While they are set aside, a scheduled or pending card payment is not subtracted again.</li>
+<li><strong>With category budgets</strong> instead of one overall budget, only spending and bills in those categories count towards the budget limit.</li>
+</ul>
+<h3>What you can change</h3>
+<p>Open <b class="ui">Backup &amp; settings</b>, then <b class="ui">Preferences</b>, and tap <b class="ui">Change</b>. You can use the budget only, cash only, or the lower of the two. You can set the reserve, count savings accounts, and choose whether upcoming bills and card dues are set aside.</p>
+<p>At first, both limits are used, the reserve is zero, savings are not counted, and bills and card dues are set aside. Without a monthly budget, Paisa asks you to set one or to switch to cash only.</p>
+
+<h2 id="calc-estimates">Month-end estimate and 90-day forecast</h2>
+<p>These look ahead, so they are estimates. Both use your <strong>everyday spending</strong>: spending that does not come from a schedule, averaged per day.</p>
+<p>The average covers the last 60 days including today, or the days since your first expense if that is more recent. It needs a first expense that is at least 14 days old. Until then there is no month-end estimate, and the 90-day forecast leaves everyday spending out.</p>
+<h3>Month-end spending</h3>
+<div class="note key"><p>Estimate = spent so far + bills still due and pending payments + daily average × days after today</p></div>
+<div class="example">
+<p>On 21 June you have spent ₹19,000. Bills and pending payments of ₹1,600 are still to come. In the last 60 days your everyday spending was ₹36,000, which is ₹600 a day.</p>
+<p>9 days remain after today: 9 × 600 = ₹5,400.</p>
+<p>19,000 + 1,600 + 5,400 = <strong>₹26,000</strong>.</p>
+</div>
+<h3>Balance over the next 90 days</h3>
+<p>The forecast on the Reports page starts from your available balance and moves forward one day at a time.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/forecast.webp" alt="The forecast tab with the estimated spending this month and a chart of the estimated balance"><figcaption>The lowest estimated balance is written under the chart.</figcaption></figure>
+<ul>
+<li>Scheduled income and payments happen on their due dates. Anything overdue happens today.</li>
+<li>Pending transactions happen on their date, or today if that has passed.</li>
+<li>The card statement is paid in full on its due date. Later card charges are paid with the statement that will include them.</li>
+<li>Everyday spending is taken from cash each day, starting tomorrow.</li>
+</ul>
+<div class="example">
+<p>Bank and cash ₹32,000 plus savings ₹60,000 = ₹92,000. The clinic bill of ₹600 is pending for today, so the first point is <strong>₹91,400</strong>.</p>
+<p>22, 23 and 24 June: ₹600 less each day, down to ₹89,600.</p>
+<p>25 June: ₹600 everyday, ₹800 internet and the ₹7,000 card statement. 89,600 − 8,400 = <strong>₹81,200</strong>.</p>
+<p>The ₹200 music subscription is charged to the card on 28 June, so it leaves your bank only on 25 July.</p>
+</div>
+<p>If the lowest point falls below your reserve, or below zero when you have none, the page says so in red.</p>
+<div class="note tip"><p>The forecast knows only what you told it. If your salary is not set up as a recurring item, the line will only go down.</p></div>
+
+<h2 id="calc-recurring">Recurring dates and monthly equivalents</h2>
+<h3>Dates</h3>
+<p>Every due date is counted from the first one, never from the previous one. This keeps the day of the month from slipping.</p>
+<div class="example"><p>First due on 31 January 2027, monthly: 28 February, <strong>31 March</strong>, 30 April, 31 May. Counting from the previous date would have got stuck on the 28th.</p></div>
+<ul>
+<li>A due date is closed when a transaction is recorded for it, even a pending one, or when you skip it.</li>
+<li>The next due date is the earliest one still open, so an unpaid old date comes first.</li>
+<li>The same due date cannot be paid twice.</li>
+<li>Fortnightly means every 14 days. Dates are calendar days in India time, whatever the phone's time zone.</li>
+</ul>
+<h3>Comparing different schedules</h3>
+<p>To compare a yearly price with a weekly one, Paisa turns each into a yearly amount, using 365 days, 52 weeks or 12 months. The monthly equivalent is that divided by 12.</p>
+<div class="scroll"><table>
+<thead><tr><th>You pay</th><th>Per month</th><th>Per year</th></tr></thead>
+<tbody>
+<tr><td>₹30 daily</td><td>₹912.50</td><td>₹10,950</td></tr>
+<tr><td>₹100 weekly</td><td>₹433.33</td><td>₹5,200</td></tr>
+<tr><td>₹299 every 28 days</td><td>₹324.81</td><td>₹3,897.68</td></tr>
+<tr><td>₹900 quarterly</td><td>₹300</td><td>₹3,600</td></tr>
+<tr><td>₹1,499 yearly</td><td>₹124.92</td><td>₹1,499</td></tr>
+</tbody>
+</table></div>
+<p>These are for comparison only. They never enter a balance or a budget.</p>
+
+<h2 id="calc-savings">Savings rate</h2>
+<div class="note key"><p>Saved = income − spending</p>
+<p>Savings rate = saved ÷ income</p></div>
+<div class="example"><p>In the worked June: 50,000 − 21,000 = ₹29,000 saved. 29,000 ÷ 50,000 = <strong>58%</strong>.</p></div>
+<p>It has one decimal place. It is below zero if you spent more than you earned. With no income there is nothing to divide by, so you see a dash.</p>
+<p>Moving money to a savings account does not change the rate. Not spending does.</p>
+
+<h2 id="calc-rounding">Rounding, and why paise are whole numbers</h2>
+<p>Computers usually store numbers with a decimal point in a form that cannot hold every decimal exactly. In that form, 0.1 + 0.2 gives 0.30000000000000004. Over thousands of entries such errors can show up as a missing paisa.</p>
+<p>Paisa avoids this. Every amount is stored as a whole number of paise: ₹1,250.50 is stored as <code>125050</code>. Adding and subtracting whole numbers is exact.</p>
+<p>Rounding is needed only when something is multiplied or divided:</p>
+<ul>
+<li><strong>Interest, averages and monthly equivalents</strong> are rounded to the nearest paisa. Exactly half a paisa is rounded up in size.</li>
+<li><strong>Safe to spend</strong> is rounded down to a whole paisa, so the days never add up to more than you have.</li>
+<li><strong>Percentages</strong> have one decimal place.</li>
+<li>The monthly total of commitments on the Overview is rounded to a whole rupee, because it is an approximate figure anyway.</li>
+<li>Labels on some charts are shortened, such as ₹12K or ₹1.5L. The calculations are not.</li>
+</ul>
+<p>Paise are usually hidden when they are zero. One amount can be at most ₹1,000 crore. A change that would make your net worth too large to be exact is refused.</p>
+
+<h2 id="calc-pending">Pending and deleted entries</h2>
+<div class="scroll"><table>
+<thead><tr><th>State</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><strong>Completed</strong></td><td>Counts everywhere. It cannot have a future date.</td></tr>
+<tr><td><strong>Pending</strong></td><td>Not in balances, budgets, net worth or reports. It is set aside in safe to spend and included in the estimates.</td></tr>
+<tr><td><strong>In the bin</strong></td><td>Counts nowhere. If it paid a scheduled bill, that due date opens again.</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>Deleting an expense also bins its refunds. Otherwise the refund would remain as spending below zero.</li>
+<li>Restoring it from the bin brings those refunds back.</li>
+<li>If you move an expense to another category, a refund in the same category moves with it.</li>
+</ul>
+
+<h2 id="calc-refused">Changes that Paisa refuses</h2>
+<p>Before anything is saved, the whole set of records is checked as it would look afterwards. A change is refused as a whole if it would create a contradiction, for example:</p>
+<ul>
+<li>a deposit returned or a loan repaid by more than was outstanding</li>
+<li>refunds larger than the original expense, or a claim settled for more than its amount</li>
+<li>a transaction dated before its account's opening date</li>
+<li>a record that points to something that no longer exists</li>
+</ul>
+
+<h2 id="calc-tests">How these rules are tested</h2>
+<p>An <strong>automatic test</strong> is a small program that runs the real code and compares the answer with one known in advance. These protect the rules in this chapter:</p>
+<ul>
+<li><strong>Figures worked out by hand</strong> for each rule: refunds, deposits, statements, budgets, loan schedules, safe to spend.</li>
+<li><strong>The net worth rule</strong> on 2,000 random transactions of all twelve types. Some are then removed and the rule is checked again.</li>
+<li><strong>A second opinion.</strong> A separate set of accounting rules, written only for testing, processes 400 random transactions in each of 25 rounds. Balances and reports must match it exactly.</li>
+<li><strong>Pending and binned entries</strong> must change nothing.</li>
+<li><strong>Awkward dates</strong>: 31 January, 29 February, midnight, and a phone set to another time zone.</li>
+</ul>
+<p>Tests make mistakes much less likely. They cannot prove that there are none, and they cannot notice an expense you forgot to enter. Compare your balances with your bank from time to time.</p>
+<details><summary>A figure looks wrong. Where do I start?</summary><p>Look at the account balance first and compare it with your bank. If it differs, look for a missing, pending or doubled entry. If the balance is right but spending looks wrong, check the type: a card payment entered as an expense counts the same purchases twice.</p></details>
+<details><summary>Why is my spending different from the money that left my bank?</summary><p>Card purchases count when you buy, not when you pay. Transfers, deposits and loan principal leave the bank without being spending. The Cash flow report shows money in and out of your accounts instead.</p></details>
+<details><summary>Can I change these rules?</summary><p>You can change the safe-to-spend settings, the budget options and the alert levels. The accounting rules themselves are fixed in the code.</p></details>
+<nav class="next" aria-label="Chapters"><a href="backup-format.html"><small>Previous</small>Inside a backup file</a><a href="offline-hosting.html"><small>Next</small>Offline use, updates, hosting and testing</a></nav>
+</main>
+</body>
+</html>

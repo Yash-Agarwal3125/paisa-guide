@@ -1,0 +1,282 @@
+<!-- title: The Overview screen, line by line | summary: Every figure on the first screen, exactly what goes into it, and how to read the charts. -->
+<p>The Overview answers three questions. What do I have? What can I spend today? What needs my attention?</p>
+<p>This chapter follows the screen from top to bottom, as it appears on a phone. The figures in the pictures are invented.</p>
+<figure><img src="img/overview.webp" alt="The top of the Overview: a dark green card with net worth and available balance, a card with the amount that is safe to spend today, and a list of four reminders."><figcaption>The first screen: net worth, today's allowance and reminders.</figcaption></figure>
+
+<h2 id="ov-rules">Five rules behind every figure</h2>
+<ul>
+<li><strong>Card purchases count on the day you buy.</strong> Paying the card bill later is not spending again.</li>
+<li><strong>Refunds and reimbursements reduce spending</strong> on the day the money arrives. They are not income.</li>
+<li><strong>Moving your own money is neither income nor spending.</strong> That covers transfers, refundable deposits and the principal of a loan. (Principal is the amount borrowed, without interest.)</li>
+<li><strong>Loan interest does count.</strong> Interest you pay is spending. Interest you receive is income.</li>
+<li><strong>Pending and deleted entries are left out</strong> of balances and totals. Pending means recorded but not completed yet. Safe to spend and the month-end estimate do allow for pending payments.</li>
+</ul>
+<p>The date under the title is today's date in India, whatever time zone the device is in.</p>
+
+<h2 id="ov-worth">Net worth and its breakdown</h2>
+<p><strong>Net worth</strong> is everything you have, minus everything you owe. Tap <b class="ui">Breakdown</b> to see its parts. On a wider screen they are always shown.</p>
+<figure><img src="img/breakdown.webp" alt="The net worth card opened to show its lines: bank, cash and UPI; savings; deposits held; lent to others; and owed on cards."><figcaption>The breakdown opened. Only the lines that apply to you appear.</figcaption></figure>
+<table>
+<thead><tr><th>Line</th><th>What is in it</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td>Bank, cash and UPI</td><td>Accounts of type Bank account, Cash and UPI wallet</td><td>Adds</td></tr>
+<tr><td>Savings</td><td>Accounts of type Savings account</td><td>Adds</td></tr>
+<tr><td>Other accounts</td><td>Accounts of type Investment or other</td><td>Adds</td></tr>
+<tr><td>Deposits held</td><td>Refundable deposits not yet returned</td><td>Adds</td></tr>
+<tr><td>Lent to others</td><td>Principal that people still owe you</td><td>Adds</td></tr>
+<tr><td>Owed on cards</td><td>Everything owed on credit cards, billed or not</td><td>Subtracts</td></tr>
+<tr><td>Owed on loans</td><td>Principal you still have to repay</td><td>Subtracts</td></tr>
+</tbody>
+</table>
+<p>Bank, Savings and Owed on cards always appear. The other four appear only when they are not zero. Amounts owed are written as positive numbers, but they are subtracted.</p>
+<div class="example"><p>In the picture: ₹1,43,011 + ₹61,000 + ₹16,000 + ₹4,000 − ₹11,798 = <strong>₹2,12,213</strong>.</p></div>
+<h3>What surprises people</h3>
+<ul>
+<li><strong>Archived accounts still count.</strong> Hiding an account does not make its money vanish.</li>
+<li><strong>Money to be reimbursed is not included</strong> until it arrives. The original expense still counts as spending until then.</li>
+<li><strong>Things you own are not included.</strong> A phone under Purchases does not raise your net worth.</li>
+<li><strong>Buying on a card lowers net worth at once</strong>, because you owe more. Paying the card bill leaves it unchanged.</li>
+</ul>
+
+<h3 id="ov-available">Available balance</h3>
+<p>Available balance is <strong>Bank, cash and UPI</strong> plus <strong>Savings</strong>. It is money you could reach now. Card dues and coming bills are not taken off.</p>
+<p>So it is not what you can spend freely. For that, look at the next card.</p>
+
+<h2 id="ov-safe">Safe to spend today</h2>
+<p>This is the most useful figure on the screen. It is how much you can still spend today and stay on track until the end of the month.</p>
+<p>The app works out two limits, one from your <strong>budget</strong> and one from your <strong>cash</strong>. It uses whichever leaves you less, and shares it equally over the days left in the month, counting today.</p>
+<p>The small print under the figure shows the daily share, the days left, what you have spent today, and which limit applied. Tap <b class="ui">How is this calculated?</b> for the full sum.</p>
+<figure><img src="img/safe-spend.webp" alt="The sheet How safe spending is calculated. It lists the lines of the budget limit and of the cash limit, each ending in Available to spend, then explains the division by the days left."><figcaption>The full calculation. Lines that are zero are left out.</figcaption></figure>
+
+<h3>From your budget</h3>
+<table>
+<thead><tr><th>Line</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td>Monthly budget, or Category budgets</td><td>Your overall monthly limit. Without one, the sum of your monthly category limits.</td></tr>
+<tr><td>Carried over from earlier months</td><td>Added or subtracted, if your budget carries over</td></tr>
+<tr><td>Spent this month</td><td>Spending the budget covers, less refunds</td></tr>
+<tr><td>Bills due by the month's end</td><td>Unpaid recurring items that count as spending, including overdue ones</td></tr>
+<tr><td>Pending payments</td><td>Pending spending dated this month</td></tr>
+</tbody>
+</table>
+<p>If you have only category budgets, spending in other categories is ignored here.</p>
+
+<h3>From your cash</h3>
+<table>
+<thead><tr><th>Line</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td>Bank, cash and wallet balance</td><td>The first line of the net worth breakdown</td></tr>
+<tr><td>Savings balance</td><td>Only if you choose to count savings</td></tr>
+<tr><td>Reserve you want to keep</td><td>An amount you never want to touch</td></tr>
+<tr><td>Bills and payments due by the month's end</td><td>Unpaid recurring items that take money out, including overdue ones</td></tr>
+<tr><td>Pending payments</td><td>All pending payments that will take money out</td></tr>
+<tr><td>Credit card dues</td><td>Everything owed on your cards, not only the last statement</td></tr>
+</tbody>
+</table>
+<div class="note key"><p>Income that has not arrived is never added, even if it is in your schedule for tomorrow. Recording it raises the cash limit. If your budget is the lower limit, today's figure does not change.</p></div>
+
+<h3>The sum, step by step</h3>
+<ol class="flow">
+<li><b>Add up each limit</b> budget lines and cash lines, separately.</li>
+<li><b>Add back today's spending</b> so the day is shared out as it began.</li>
+<li><b>Divide by the days left</b> today counts as one. This is the daily share.</li>
+<li><b>Subtract what you spent today</b> the answer never goes below zero.</li>
+<li><b>Show the lower result</b> and say which limit it came from.</li>
+</ol>
+<div class="example"><p>In the picture it is 27 December, so 5 days are left.</p>
+<p>Budget: ₹34,000 − ₹24,977 spent − ₹599 Wi-Fi bill = ₹8,424.</p>
+<p>Add back ₹529 spent today: ₹8,953. Divide by 5: ₹1,790.60 a day.</p>
+<p>Subtract today's ₹529: <strong>₹1,261.60</strong> is safe to spend. The cash limit is far higher, so the budget decides.</p></div>
+<p>“Spent today” leaves out recurring payments. Paying your rent today does not use up today's share, because the rent was already set aside.</p>
+<p>If you spend more than the share, today shows ₹0 and tomorrow's share is a little smaller. If you spend less, tomorrow's is a little larger.</p>
+
+<h3 id="ov-safe-options">Change how it is worked out</h3>
+<p>Tap <b class="ui">Change the reserve and what is included</b> in the calculation. Or go to <b class="ui">Backup &amp; settings</b>, <b class="ui">Preferences</b>, and tap <b class="ui">Change</b>.</p>
+<table>
+<thead><tr><th>Option</th><th>What it does</th><th>At first</th></tr></thead>
+<tbody>
+<tr><td>Safe spending is based on</td><td>The lower of budget and cash, Budget only, or Cash only</td><td>The lower</td></tr>
+<tr><td>Always keep in reserve</td><td>Kept back from the cash limit</td><td>₹0</td></tr>
+<tr><td>Count savings accounts as spendable</td><td>Adds savings to the cash limit</td><td>No</td></tr>
+<tr><td>Set aside upcoming bills</td><td>Subtracts unpaid bills from both limits</td><td>Yes</td></tr>
+<tr><td>Set aside credit card dues</td><td>Subtracts card dues from the cash limit</td><td>Yes</td></tr>
+</tbody>
+</table>
+<div class="note warn"><p>With <b class="ui">Budget only</b>, your bank balance is ignored. The reserve, savings and card dues then make no difference.</p></div>
+<details><summary>It says “Not available yet”</summary><p>There are two possible reasons, and the card names the one that applies. Either you have no active bank, cash or wallet account, or you have no monthly budget. Set a budget, or choose <b class="ui">Cash only</b> in Preferences.</p></details>
+<details><summary>It shows ₹0. Have I run out of money?</summary><p>Not necessarily. Either you have already spent today's share, or one of the two limits is used up. Open the calculation to see which line is large. An overdue bill or a high card balance is a common cause.</p></details>
+<details><summary>Why is it so much lower than my available balance?</summary><p>Available balance includes savings and ignores bills and card dues. Safe to spend does the opposite at first, and then shares the rest over the days left.</p></details>
+
+<h2 id="ov-reminders">Reminders</h2>
+<p>Below the allowance is a list of things that need attention. It shows up to <strong>four</strong>, with the most urgent first. If nothing needs attention, the list is not there.</p>
+<p>Tap a reminder to open the section where you can deal with it. You cannot dismiss one. It goes away when the cause does, and any others waiting then move up.</p>
+<table>
+<thead><tr><th>Icon</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Red circle with !</td><td>Late or over a limit</td></tr>
+<tr><td>Amber triangle</td><td>Needs attention soon</td></tr>
+<tr><td>Blue circle with i</td><td>Good to know</td></tr>
+<tr><td>Green tick</td><td>Good news</td></tr>
+</tbody>
+</table>
+
+<h3>Payments and money owed</h3>
+<table>
+<thead><tr><th>Reminder</th><th>When it appears</th><th>Colour</th></tr></thead>
+<tbody>
+<tr><td>A bill is due</td><td>From the number of days before that you set on the item (3 at first)</td><td>Blue, amber on the day, red when late</td></tr>
+<tr><td>Income or a repayment to you is expected</td><td>The same</td><td>Blue, amber when late</td></tr>
+<tr><td>A card bill is due</td><td>While any of the last statement is unpaid</td><td>Blue, amber within 7 days, red when late</td></tr>
+<tr><td>Someone still owes you</td><td>A reimbursement is past its expected date</td><td>Amber</td></tr>
+<tr><td>A loan is past its due date</td><td>After its final due date, if anything is left</td><td>Red if you owe it, amber if you lent it</td></tr>
+<tr><td>A deposit is due back</td><td>From 30 days before the expected date</td><td>Blue, amber when late</td></tr>
+</tbody>
+</table>
+<p>Each recurring item gets one reminder, about its earliest unpaid date. If several are missed, it says how many. The minimum shown for a card is an estimate, because banks add fees and taxes.</p>
+
+<h3>Budgets and spending</h3>
+<table>
+<thead><tr><th>Reminder</th><th>When it appears</th><th>Colour</th></tr></thead>
+<tbody>
+<tr><td>A budget is part used</td><td>At your alert levels: 50, 75, 90 and 100% at first</td><td>Blue, amber from 75%</td></tr>
+<tr><td>A budget is exceeded</td><td>When more is spent than was available</td><td>Red</td></tr>
+<tr><td>Spending is more, or less, than at this point last month</td><td>From the 7th, if the gap is at least ₹500 and at least 20%</td><td>Amber if more, green if less</td></tr>
+<tr><td>A category is unusually high</td><td>This month is already at least ₹500 and 25% above a usual full month</td><td>Amber</td></tr>
+<tr><td>You saved a smaller share of your income</td><td>Last month's savings rate fell by 10 points or more</td><td>Amber</td></tr>
+<tr><td>Not enough history yet</td><td>Until 14 days after your first expense</td><td>Blue</td></tr>
+</tbody>
+</table>
+<p>A “usual” month is the average of up to three full months before this one. A month counts as full only if your first entry in the app is dated on or before its 1st. So these comparisons take a while to start.</p>
+
+<h3>Other notices</h3>
+<table>
+<thead><tr><th>Reminder</th><th>When it appears</th><th>Colour</th></tr></thead>
+<tbody>
+<tr><td>A subscription costs more than before</td><td>For 90 days after you change its price upwards</td><td>Blue</td></tr>
+<tr><td>A warranty ends soon</td><td>In its last 30 days</td><td>Amber</td></tr>
+<tr><td>No expenses recorded</td><td>After 5 days without one</td><td>Blue</td></tr>
+</tbody>
+</table>
+<div class="note warn"><p>There is <strong>no backup reminder here</strong>. The warning about an old backup appears only under <b class="ui">Backup &amp; settings</b>, on the <b class="ui">Backup</b> tab.</p></div>
+
+<h2 id="ov-period">Your month in four figures</h2>
+<p>The next card has its own row of periods at the top. Swipe the row sideways to see them all.</p>
+<table>
+<thead><tr><th>Period</th><th>Covers</th></tr></thead>
+<tbody>
+<tr><td>This month</td><td>The whole current month</td></tr>
+<tr><td>Last month</td><td>The whole month before</td></tr>
+<tr><td>Year to date</td><td>1 January to today, not the financial year</td></tr>
+<tr><td>All time</td><td>From the month of your first entry to today</td></tr>
+<tr><td>Custom</td><td>Any two dates you choose</td></tr>
+</tbody>
+</table>
+<div class="note key"><p>The period changes <strong>this card only</strong>: the four figures and Spending by category. Nothing else on the page moves with it.</p></div>
+<p>If the start date is after the end date, the app says so and shows this month until you fix it. The period returns to <b class="ui">This month</b> when you come back to the page.</p>
+<ul>
+<li><strong>Income</strong>: money earned, such as salary and interest. Refunds, transfers and loans you take are not income.</li>
+<li><strong>Spending</strong>: expenses, loan interest and write-offs, minus refunds and reimbursements. (A write-off is a deposit or loan you accept you will not get back.)</li>
+<li><strong>Saved</strong>: income minus spending. It is not the amount you moved to a savings account.</li>
+<li><strong>Savings rate</strong>: Saved as a share of Income. With no income it shows “–”.</li>
+</ul>
+<div class="example"><p>You earn ₹45,000 and spend ₹36,000. Saved is ₹9,000 and the savings rate is 9,000 ÷ 45,000 = <strong>20%</strong>. If you spend ₹50,000, Saved is −₹5,000 and the rate is −11.1%.</p></div>
+
+<h3 id="ov-categories">Spending by category</h3>
+<p>The largest category comes first. Subcategories are added to their main category, so “Metro and bus” is inside Transportation.</p>
+<figure><img src="img/overview-month.webp" alt="Spending by category as a list of names, amounts and horizontal bars, longest first. Below it, Recent activity lists the latest transactions with date, category and account."><figcaption>Spending by category, and recent activity below it.</figcaption></figure>
+<ul>
+<li>Each bar is compared with the <strong>largest category</strong>, not with your total. The top bar is always full.</li>
+<li>Up to seven rows are shown. If there are more, you see the top six and a row called Other, which adds up the rest.</li>
+<li>Refunds are already taken off. A category that comes to zero or less is not shown.</li>
+<li>Tap a category to see its transactions for the same period. The Other row cannot be tapped.</li>
+</ul>
+
+<h2 id="ov-recent">Recent activity</h2>
+<p>Your six latest entries, by date. Tap one to edit it. <b class="ui">View all</b> opens Transactions.</p>
+<ul>
+<li>A minus sign means money left an account. A green figure with a plus means money came in.</li>
+<li>Transfers and card payments have no sign, because the money stays yours.</li>
+<li>An entry marked <strong>Pending</strong> is listed here, but is not in your balances yet.</li>
+</ul>
+
+<h2 id="ov-budget">The budget card</h2>
+<p>This card is always about the current month.</p>
+<figure><img src="img/overview-budget.webp" alt="The monthly budget card with Remaining and Budget, an overall bar, and a bar for each category budget, one of them amber with a warning triangle. Below it, Coming up lists bills with Pay and Received buttons."><figcaption>The budget for the month, and what is coming up.</figcaption></figure>
+<ul>
+<li><strong>Budget</strong>: what you may spend this month, including anything carried over from earlier months.</li>
+<li><strong>Remaining</strong>: Budget minus what you have spent. It goes below zero when you overspend.</li>
+<li><strong>The first bar</strong>: how much of it is used.</li>
+<li><strong>The bars below</strong>: each monthly category budget, with what is left or how much it is over.</li>
+</ul>
+<p>If you have an overall monthly budget, the top figures use only that. If not, they add up your monthly category budgets. A budget for a subcategory is not added again when its main category has one.</p>
+<p>Weekly, annual and custom budgets are on the Budgets page, not here. They can still raise a reminder.</p>
+<table>
+<thead><tr><th>Bar</th><th>Used</th></tr></thead>
+<tbody>
+<tr><td>Green</td><td>Less than 90%</td></tr>
+<tr><td>Amber with a triangle</td><td>90% to 100%</td></tr>
+<tr><td>Red with a circle</td><td>Over 100%. A small notch marks where the limit was.</td></tr>
+</tbody>
+</table>
+
+<h2 id="ov-coming">Coming up</h2>
+<p>Recurring items that are overdue or due in the <strong>next 14 days</strong>, earliest first. At most six are shown. <b class="ui">View all</b> opens Recurring, which looks further ahead.</p>
+<ol class="steps">
+<li>Pay the bill in your bank or UPI app as usual.</li>
+<li>Tap <b class="ui">Pay</b>. For income, the button is <b class="ui">Received</b>.</li>
+<li>Check the amount, account and date. Everything is filled in, and the date is today.</li>
+<li>Tap <b class="ui">Save</b>. The item leaves the list.</li>
+</ol>
+<p>Nothing is recorded by itself, even on the due date. To skip a payment, open <b class="ui">Recurring</b> and use the skip button there.</p>
+<p>The line at the bottom, such as “4 active commitments, about ₹12,206 a month”, covers <strong>all</strong> your active schedules that take money out, not only the ones listed. A yearly bill counts as one twelfth. Regular income, card bills and loans already repaid are left out.</p>
+<div class="example"><p>Rent of ₹9,500 a month and insurance of ₹6,000 a year make 2 active commitments, about ₹10,000 a month.</p></div>
+
+<h2 id="ov-goals">Savings goals</h2>
+<p>Your first four goals that are not archived. Each shows what you have saved, the target, and a bar.</p>
+<p>The saved amount has three parts: what you had already saved when you created the goal, what you set aside for it, and transfers you marked as going towards it. <b class="ui">View all</b> opens Savings goals.</p>
+
+<h2 id="ov-pace">Spending pace</h2>
+<p>This chart shows whether you are spending faster than last month. Each line is a <strong>running total</strong>: the height on the 10th is everything spent from the 1st to the 10th.</p>
+<figure><img src="img/overview-charts.webp" alt="Two charts. Spending pace has a blue line for this month ending in a dot, and a grey line for last month. Income and spending has pairs of green and blue bars for six months, with a box showing one month's exact amounts."><figcaption>Both charts. Touching a chart shows the exact amounts.</figcaption></figure>
+<h3>How to read it</h3>
+<ul>
+<li>The <strong>blue line</strong> with shading is this month. It stops at today, marked by a dot.</li>
+<li>The <strong>grey line</strong> is the whole of last month.</li>
+<li>Numbers along the bottom are days of the month.</li>
+<li>Blue above grey means you have spent more than by the same day last month. Below means less.</li>
+<li>A steep step is one large payment, such as rent. A flat stretch is days with no spending. A dip is a refund.</li>
+</ul>
+<div class="note tip"><p>If rent went out on the 1st last month and the 5th this month, the lines will be far apart for four days. Compare them after the big bills are paid in both months.</p></div>
+
+<h3 id="ov-estimate">Estimated month-end spending</h3>
+<p>The sentence under the chart estimates your total spending for the whole month. It adds three things:</p>
+<ol>
+<li>What you have spent this month.</li>
+<li>Bills still due by the end of the month, including overdue ones, and pending payments.</li>
+<li>Your average everyday spending, for each day <strong>after</strong> today.</li>
+</ol>
+<p>The average leaves out recurring payments, so rent is not counted twice. It uses the last 60 days, or fewer if you started more recently.</p>
+<div class="example"><p>On 20 June you have spent ₹18,000. A ₹600 bill is still due. Your everyday average is ₹400 and 10 days remain after today. The estimate is 18,000 + 600 + (10 × 400) = <strong>₹22,600</strong>.</p></div>
+<p>It is an estimate, not a promise. A trip or a large purchase in the last 60 days raises the average. Until 14 days after your first expense, a sentence says that there is not enough history.</p>
+
+<h2 id="ov-income">Income and spending</h2>
+<p>The last chart compares what came in with what went out, over <strong>six months</strong> including this one. Use it to see whether you usually live within your income.</p>
+<ul>
+<li><strong>Green bar</strong>: income in that month.</li>
+<li><strong>Blue bar</strong>: spending in that month.</li>
+<li>Green taller than blue: you kept some of your income. The gap is what you saved.</li>
+<li>Blue taller than green: you spent more than you earned.</li>
+</ul>
+<p>The last pair is the current month, so it is not finished. Early in the month it can look worse or better than it will be.</p>
+<h3>Reading either chart</h3>
+<ul>
+<li><strong>Tap or slide a finger across</strong> to see the exact figures. On a laptop, point with the mouse.</li>
+<li>The scale on the left is shortened: ₹20K is ₹20,000, ₹1.5L is ₹1,50,000 and ₹2Cr is ₹2,00,00,000.</li>
+<li>Some months or days along the bottom have no label, to save space. Their data is still there.</li>
+<li>“Nothing to show yet.” means there is nothing recorded in those months.</li>
+<li><b class="ui">View all</b> opens Reports, with more charts and tables.</li>
+</ul>
+
+<h2 id="ov-empty">If your Overview looks empty</h2>
+<p>With no accounts, the page shows only <strong>Add your first account</strong> and an <b class="ui">Add account</b> button. The cards appear once you save one.</p>
+<p>After that, each card says what it is waiting for: a budget, a goal, a recurring item or a first transaction.</p>

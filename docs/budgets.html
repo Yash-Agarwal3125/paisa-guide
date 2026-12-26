@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Budgets – Paisa guide</title>
+<meta name="description" content="Set limits for all spending or one category, carry leftovers forward, and see what is left.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Budgets</span></nav>
+<main>
+<h1>Budgets</h1>
+<p class="lead">Set limits for all spending or one category, carry leftovers forward, and see what is left.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#budgets-first">Set your first budget</a></li><li><a href="#budgets-scope">Overall and category budgets</a></li><li><a href="#budgets-periods">The four periods</a></li><li><a href="#budgets-rollover">At the end of each period</a></li><li><a href="#budgets-cards">Reading a budget card</a></li><li><a href="#budgets-alerts">Alert levels and colours</a></li><li><a href="#budgets-change">Change a limit without rewriting the past</a></li><li><a href="#budgets-past">Look at past months</a></li><li><a href="#budgets-history">The history table</a></li><li><a href="#budgets-plan">How the month’s plan is chosen</a></li><li><a href="#budgets-questions">Questions</a></li></ol></details>
+
+<p>A budget is a spending limit for a period, such as ₹30,000 a month. Paisa adds up what you record and shows how much of the limit is left.</p>
+<p>A budget never blocks a payment and never moves money. It is a measuring line.</p>
+<p>To open the page, tap <b class="ui">Budgets</b> in the bottom bar.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/budgets.webp" alt="The Budgets page: a row of months at the top, four summary figures, then one card for each budget with a bar showing how much is used"><figcaption>The Budgets page. Each card is one budget.</figcaption></figure>
+
+<h2 id="budgets-first">Set your first budget</h2>
+<p>Start with one overall monthly limit. Add category limits later, only where you tend to overspend.</p>
+<ol class="steps">
+<li>Tap <b class="ui">Budgets</b>, then <b class="ui">Add budget</b>.</li>
+<li>Enter the <b class="ui">Limit</b>, for example 30000.</li>
+<li>Leave <b class="ui">Applies to</b> on <b class="ui">All spending (overall budget)</b>.</li>
+<li>Leave <b class="ui">Repeats</b> on <b class="ui">Monthly</b>.</li>
+<li>Check <b class="ui">Starts</b>. It is filled in with the 1st of this month.</li>
+<li>Choose what happens <b class="ui">At the end of each period</b>.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/budget-form.webp" alt="The budget form with fields for limit, what it applies to, how it repeats, start date and what happens at the end of each period"><figcaption>The budget form.</figcaption></figure>
+
+<h3>Every field</h3>
+<div class="scroll"><table>
+<tr><th>Field</th><th>What it does</th></tr>
+<tr><td>Limit</td><td>The most you plan to spend in one period. It must be more than zero.</td></tr>
+<tr><td>Applies to</td><td>All spending, or one expense category or subcategory.</td></tr>
+<tr><td>Repeats</td><td>Monthly, Weekly, Annual or Custom period.</td></tr>
+<tr><td>Starts</td><td>The first period is the one containing this date.</td></tr>
+<tr><td>Ends</td><td>The last day. Shown, and required, only for a custom period.</td></tr>
+<tr><td>At the end of each period</td><td>What happens to money left over or overspent. Not shown for a custom period.</td></tr>
+</table></div>
+<p>There is no name field. A budget is called after its category.</p><p>The overall budget is called “All spending” on this page and “Overall” in Overview notices.</p>
+
+<h2 id="budgets-scope">Overall and category budgets</h2>
+<p>An <strong>overall budget</strong> counts all your spending, whatever the category.</p>
+<p>A <strong>category budget</strong> counts one category only. You can have both. A category budget is then a slice of the overall one, not extra money.</p>
+<div class="example"><p>You set ₹30,000 for all spending and ₹6,000 for Food and dining. You buy dinner for ₹800.</p><p>Both budgets count ₹800 as spent. Your plan for the month is still ₹30,000, not ₹36,000.</p></div>
+
+<h3>Subcategories</h3>
+<p>A budget on a main category includes its subcategories. A budget on a subcategory counts only that subcategory.</p>
+<div class="example"><p>Transportation contains Metro and bus, and Auto and cab. A ₹2,500 budget on Transportation counts all three.</p><p>You can also set ₹1,000 on Auto and cab alone. A ₹200 cab ride then appears in both budgets.</p></div>
+
+<h3>What counts as spent</h3>
+<ul>
+<li>Expenses count on the date of the transaction.</li>
+<li>Purchases on a credit card count on the day you buy. Paying the card bill does not count again.</li>
+<li>Refunds and reimbursements reduce the amount spent, on the day the money arrives.</li>
+<li>The interest part of a loan repayment counts. The principal does not.</li>
+<li>A deposit or loan you write off counts as spending.</li>
+<li>Transfers, deposits paid and money you lend do not count.</li>
+<li>Pending transactions and those in the bin do not count.</li>
+</ul>
+
+<h3>One budget per category and period</h3>
+<p>You cannot have two monthly budgets for the same category at the same time.</p><p>The app says “There is already a budget for this category and period. Edit that one instead.”</p>
+<p>A weekly and a monthly budget for the same category is allowed. So are two custom budgets whose dates do not overlap.</p>
+
+<h2 id="budgets-periods">The four periods</h2>
+<div class="scroll"><table>
+<tr><th>Repeats</th><th>What one period covers</th></tr>
+<tr><td>Monthly</td><td>The 1st to the last day of the month.</td></tr>
+<tr><td>Weekly</td><td>Monday to Sunday.</td></tr>
+<tr><td>Annual</td><td>12 full months, from the 1st of the month you start in.</td></tr>
+<tr><td>Custom period</td><td>Exactly from Starts to Ends, once.</td></tr>
+</table></div>
+<p>The first three always cover whole periods, whatever day you pick as the start.</p>
+<div class="example"><p>You start a monthly budget on 18 June. June is counted from 1 June, not from the 18th.</p><p>You start an annual budget on 10 April 2026. It runs from 1 April 2026 to 31 March 2027, then repeats.</p></div>
+<p>Use a custom period for something that happens once, such as a ₹15,000 trip from 12 to 20 October. It does not repeat and nothing is carried forward.</p>
+<p>A repeating budget has no end date and no pause. It continues until you delete it.</p>
+
+<h2 id="budgets-rollover">At the end of each period</h2>
+<p>This setting decides what the next period starts with. There are three options.</p>
+<p>In each example the limit is ₹5,000 a month. In one case you spend ₹4,200, so ₹800 is left. In the other you spend ₹5,600, so you are ₹600 over.</p>
+
+<h3>Start fresh each period</h3>
+<p>Every period begins with the plain limit. This is the default and the simplest.</p>
+<div class="example"><p>After spending ₹4,200: next month you have <strong>₹5,000</strong>.</p><p>After spending ₹5,600: next month you have <strong>₹5,000</strong>.</p></div>
+
+<h3>Carry forward unused amount</h3>
+<p>Money you did not use is added to the next period. Overspending is forgotten.</p>
+<div class="example"><p>After spending ₹4,200: next month you have ₹5,000 + ₹800 = <strong>₹5,800</strong>.</p><p>After spending ₹5,600: next month you have <strong>₹5,000</strong>.</p></div>
+<p>This suits costs that come in lumps, such as clothing.</p>
+
+<h3>Carry forward unused and overspent amounts</h3>
+<p>Leftovers are added and overspending is taken away. Over time it all evens out.</p>
+<div class="example"><p>After spending ₹4,200: next month you have ₹5,000 + ₹800 = <strong>₹5,800</strong>.</p><p>After spending ₹5,600: next month you have ₹5,000 − ₹600 = <strong>₹4,400</strong>.</p></div>
+
+<h3>Leftovers build up</h3>
+<p>Carried amounts continue from period to period, with no upper limit.</p>
+<div class="example"><p>With either carry option you spend ₹4,200 in April and ₹4,500 in May.</p><p>May has ₹5,800, so ₹1,300 is left. June has ₹5,000 + ₹1,300 = ₹6,300.</p></div>
+<div class="note warn"><p>Do not set the start date before you began recording expenses.</p><p>Earlier months have no spending, so their whole limit would be carried forward as unused.</p></div>
+<p>When something was carried, the card says so, for example “includes +₹800 carried forward”.</p>
+
+<h2 id="budgets-cards">Reading a budget card</h2>
+<ul>
+<li><strong>Name and period</strong>, such as “Shopping, Monthly · Jun 2026”.</li>
+<li><strong>The large figure</strong> is what is left, or how much you are over.</li>
+<li><strong>The bar</strong> shows how much is used. Under it is the amount spent of the amount available.</li>
+<li><strong>A badge</strong> at the top right shows the highest alert level you have passed.</li>
+<li><b class="ui">History</b>, a pencil to edit and a bin to delete are at the bottom.</li>
+</ul>
+
+<h2 id="budgets-alerts">Alert levels and colours</h2>
+<p>Alert levels are percentages of the budget. At first they are 50, 75, 90 and 100. They apply to every budget.</p>
+<p>The badge, the bar and the Overview notice each follow their own rule.</p>
+
+<h3>The badge on the card</h3>
+<div class="scroll"><table>
+<tr><th>Badge</th><th>When</th></tr>
+<tr><td>None</td><td>You have not reached your lowest alert level.</td></tr>
+<tr><td>Grey, “Passed 50%”</td><td>You reached a level below 90.</td></tr>
+<tr><td>Amber, “Passed 90%”</td><td>You reached a level of 90 or more.</td></tr>
+<tr><td>Red, “Over budget”</td><td>You spent more than was available.</td></tr>
+</table></div>
+
+<h3>The bar</h3>
+<div class="scroll"><table>
+<tr><th>Colour</th><th>Used</th></tr>
+<tr><td>Green</td><td>Below 90%.</td></tr>
+<tr><td>Amber, warning icon</td><td>90% to 100%.</td></tr>
+<tr><td>Red, alert icon</td><td>Above 100%. A small notch marks where the limit was.</td></tr>
+</table></div>
+<p>The bar’s colours are fixed. Changing your alert levels does not change them.</p>
+
+<h3>The notice on Overview</h3>
+<p>Once a budget reaches your lowest alert level, Overview can show a notice such as “Shopping budget is 90% used”.</p><p>It is for information below 75%, a warning from 75%, and red once you are over.</p>
+<p>Overview shows at most four notices, the most urgent first. A mild budget notice may not fit.</p>
+<div class="note tip"><p>These alerts appear only inside the app. Paisa does not send phone notifications.</p></div>
+
+<h3>Change the alert levels</h3>
+<ol class="steps">
+<li>Tap <b class="ui">More</b>, then <b class="ui">Backup &amp; settings</b>.</li>
+<li>Open the <b class="ui">Preferences</b> tab.</li>
+<li>Under “Defaults and safe spending”, tap <b class="ui">Change</b>.</li>
+<li>Edit <b class="ui">Budget alerts (%)</b>. Separate the numbers with commas, for example 60, 80, 100.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<p>You can have one to eight levels. Each is a whole number from 1 to 500.</p>
+
+<h2 id="budgets-change">Change a limit without rewriting the past</h2>
+<ol class="steps">
+<li>Tap the pencil on the budget’s card.</li>
+<li>Type the new <b class="ui">Limit</b>.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<p>The new limit applies from the start of the <strong>current</strong> period. Earlier periods keep the limit they had.</p>
+<div class="example"><p>Your food budget is ₹5,000. On 15 June you raise it to ₹6,000.</p><p>All of June now uses ₹6,000, including 1 to 14 June. April and May still show ₹5,000.</p></div>
+<p>This is true even if you are looking at a past month when you tap the pencil. You cannot change the limit of a past period on its own.</p>
+<div class="note warn"><p>Only the limit is protected this way. If you change the category, the start date or the end-of-period option, past periods are worked out again.</p><p>If you change <b class="ui">Repeats</b>, the old limits are lost and the new limit applies to every period from the start date.</p></div>
+
+<h3>Delete a budget</h3>
+<p>Tap the bin on the card, then <b class="ui">Delete budget</b>. Its limits and history are removed. Your transactions stay. This cannot be undone.</p>
+
+<h2 id="budgets-past">Look at past months</h2>
+<p>The row at the top has this month and the five before it. Swipe the row sideways to reach the older ones.</p>
+<p>For a past month, each card shows the final result of that month. Other kinds of budget follow these rules:</p>
+<ul>
+<li><strong>Weekly:</strong> the week containing the last day of that month.</li>
+<li><strong>Annual:</strong> the whole budget year, including spending after that month.</li>
+<li><strong>Custom:</strong> shown if any part of it had begun and it had not ended before that month.</li>
+</ul>
+<p>Budgets that had not started, or had already ended, are listed under “Not active in” that month.</p><p>There you can open <b class="ui">History</b> or delete them, but not edit them. To edit one, choose a month in which it was active. One that has not started yet cannot be edited until it does.</p>
+
+<h2 id="budgets-history">The history table</h2>
+<p>Tap <b class="ui">History</b> on a card to compare plan and result. It shows up to 12 periods, newest first.</p><p>The top row is the current period, so it is not finished yet.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/budget-history.webp" alt="The budget history table with one row for each period and columns for limit, carried, spent, left and used"><figcaption>Planned and actual, period by period. Swipe the table sideways to see every column.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td>Period</td><td>The month. For other kinds, the first and last day.</td></tr>
+<tr><td>Limit</td><td>The limit in force in that period.</td></tr>
+<tr><td>Carried</td><td>Brought in from the period before. Negative after overspending, if you chose to carry that.</td></tr>
+<tr><td>Spent</td><td>What you spent, less refunds and reimbursements.</td></tr>
+<tr><td>Left</td><td>Limit + Carried − Spent. Green above zero, red below.</td></tr>
+<tr><td>Used</td><td>Spent as a share of Limit + Carried.</td></tr>
+</table></div>
+<div class="example"><p>Limit ₹5,000, Carried ₹800, Spent ₹4,640.</p><p>Left is ₹5,000 + ₹800 − ₹4,640 = ₹1,160. Used is ₹4,640 of ₹5,800, which is 80%.</p></div>
+<p>If earlier overspending has used up the whole limit, Used shows 100% even before you spend anything.</p>
+
+<h2 id="budgets-plan">How the month’s plan is chosen</h2>
+<p>The four figures at the top of the page describe your plan for the month:</p>
+<ul>
+<li><strong>Planned:</strong> the limit plus anything carried forward.</li>
+<li><strong>Spent:</strong> the spending that this plan covers.</li>
+<li><strong>Remaining:</strong> Planned minus Spent.</li>
+<li><strong>Used:</strong> Spent as a percentage of Planned.</li>
+</ul>
+<p>Overview and safe-to-spend use the same plan. Paisa chooses it like this:</p>
+<ol class="flow">
+<li><b>Only monthly budgets</b> Weekly, annual and custom budgets are left out.</li>
+<li><b>Is there an overall budget?</b> If so, it alone is the plan. The hint says “Overall budget”.</li>
+<li><b>If not, add the categories</b> The hint says “Total of category budgets”.</li>
+<li><b>Avoid counting twice</b> A subcategory budget is not added if its main category also has one.</li>
+<li><b>No monthly budget at all?</b> The four figures are hidden.</li>
+</ol>
+<div class="example"><p>You have no overall budget. You have monthly budgets for Food and dining ₹8,000, Transportation ₹3,000 and Auto and cab ₹1,500.</p><p>Auto and cab is inside Transportation, so Planned is ₹8,000 + ₹3,000 = ₹11,000.</p></div>
+<div class="note key"><p>Without an overall budget, spending in categories that have no budget is not in the plan.</p><p>A ₹4,000 hospital bill would not change Remaining. An overall budget catches everything.</p></div>
+
+<h2 id="budgets-questions">Questions</h2>
+<details><summary>Why is my budget lower than the limit I set?</summary><p>You probably chose to carry overspent amounts forward. The card shows how much was carried. Open <b class="ui">History</b> to see where it came from.</p></details>
+<details><summary>Does a pending payment use up the budget?</summary><p>Not on this page. It counts once you mark it completed. Safe-to-spend does set it aside in advance.</p></details>
+<details><summary>Can I set a budget for income?</summary><p>No. Budgets work only with expense categories.</p></details>
+<details><summary>Do upcoming bills reduce what is left?</summary><p>Not on this page. It shows only what you have recorded. Safe-to-spend on Overview subtracts bills that are still due this month.</p></details>
+<nav class="next" aria-label="Chapters"><a href="accounts.html"><small>Previous</small>Accounts</a><a href="recurring.html"><small>Next</small>Bills, rent, subscriptions and regular income</a></nav>
+</main>
+</body>
+</html>

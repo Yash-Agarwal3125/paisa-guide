@@ -1,0 +1,244 @@
+<!-- title: Bills, rent, subscriptions and regular income | summary: List everything that repeats, see what is due, and confirm each payment in two taps. -->
+<p>Anything that comes round again belongs here: rent, Wi-Fi, recharges, insurance, EMIs, card bills, subscriptions and your salary or stipend.</p>
+<p>You describe it once. Paisa works out the dates, reminds you inside the app, and sets the money aside in its estimates.</p>
+<p>To open the page, tap <b class="ui">More</b>, then <b class="ui">Recurring</b>. The page itself is headed “Recurring payments”.</p>
+<div class="note key"><p>Nothing is recorded by itself. A schedule is only a plan. A transaction exists only after you tap <b class="ui">Pay</b> or <b class="ui">Received</b> and save.</p><p>Paisa also never pays anyone: pay in your bank or UPI app as usual.</p></div>
+
+<h2 id="recurring-tabs">The four tabs</h2>
+<table>
+<tr><th>Tab</th><th>What it shows</th></tr>
+<tr><td>Upcoming</td><td>Everything unpaid up to 45 days ahead, plus anything overdue.</td></tr>
+<tr><td>All schedules</td><td>Every schedule, including paused and cancelled ones.</td></tr>
+<tr><td>Subscriptions</td><td>Only the kind Subscription, with totals.</td></tr>
+<tr><td>Rent and home</td><td>Only the kinds Rent, Bill or recharge, and Deposit.</td></tr>
+</table>
+<p>Upcoming is grouped into <strong>Overdue</strong>, <strong>Due today</strong> and <strong>Coming up</strong>. A monthly bill can appear twice, because two due dates can fall within 45 days.</p>
+<figure><img src="img/recurring.webp" alt="The Upcoming tab with a list of payments, each with its date, amount, a skip icon and a Pay or Received button"><figcaption>Upcoming: the date on the left, the buttons on the right.</figcaption></figure>
+<p>The other three tabs list schedules, not dates. Each row shows the next due date, how often it repeats and the kind.</p><p>If it is not monthly, the row also shows what it costs a month.</p>
+<figure><img src="img/schedules.webp" alt="The All schedules tab listing each recurring item with its next date, frequency, kind and amount"><figcaption>All schedules, with the next one due first.</figcaption></figure>
+
+<h2 id="recurring-add">Add a schedule</h2>
+<ol class="steps">
+<li>Tap <b class="ui">Add</b>. On the Subscriptions tab the form starts as a subscription. On Rent and home it starts as rent.</li>
+<li>Choose the <b class="ui">Kind</b> first. It decides which other fields appear.</li>
+<li>Enter the name, the amount and the first due date.</li>
+<li>Choose how often it <b class="ui">Repeats</b>, the account and the category.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<figure><img src="img/recurring-form.webp" alt="The form for a recurring payment with kind, name, amount, due date, repeats, account and category"><figcaption>The form. Fields appear and disappear with the kind.</figcaption></figure>
+<div class="note tip"><p>For something you already pay, enter the <strong>next unpaid</strong> date as the first due date. If you enter an old date, every date since then is shown as overdue.</p></div>
+
+<h3>What each kind records</h3>
+<table>
+<tr><th>Kind</th><th>When you confirm it</th></tr>
+<tr><td>Rent, Bill or recharge, Subscription, Insurance, Other</td><td>An expense. Counts as spending.</td></tr>
+<tr><td>Income</td><td>Income.</td></tr>
+<tr><td>Loan EMI</td><td>A loan repayment. Only the interest counts as spending, or as income if you lent the money.</td></tr>
+<tr><td>Credit card bill</td><td>A card payment. Not spending, because the purchases were already counted.</td></tr>
+<tr><td>Deposit</td><td>A refundable deposit paid. Not spending.</td></tr>
+<tr><td>Saving</td><td>A transfer between your accounts. Not spending.</td></tr>
+</table>
+<p>For an EMI, a card bill or a deposit, add the loan, card or deposit under <b class="ui">Cards &amp; loans</b> first. The form asks you to choose it.</p>
+
+<h3>Fields for every kind</h3>
+<table>
+<tr><th>Field</th><th>What to enter</th></tr>
+<tr><td>Name</td><td>What you call it, such as “Wi-Fi”.</td></tr>
+<tr><td>Amount in ₹</td><td>The usual amount. You can change it each time you pay.</td></tr>
+<tr><td>First due date</td><td>The first date to be paid. When you edit, it is called Next due date.</td></tr>
+<tr><td>Repeats</td><td>How often. See the next section.</td></tr>
+<tr><td>Ends</td><td>Optional. No payment falls due after this date.</td></tr>
+<tr><td>Account</td><td>The account the money leaves or enters. It can be a credit card.</td></tr>
+<tr><td>Payment method</td><td>UPI, Cash, Debit card, Credit card, Net banking, Bank transfer or Other.</td></tr>
+<tr><td>Remind me this many days before</td><td>0 to 60. It starts at 3.</td></tr>
+<tr><td>Notes</td><td>Optional. A customer number, for example.</td></tr>
+</table>
+
+<h3>Fields for some kinds only</h3>
+<table>
+<tr><th>Field</th><th>Shown for</th></tr>
+<tr><td>Every, and Unit</td><td>Repeats set to Custom.</td></tr>
+<tr><td>Category</td><td>Expenses and income. Required.</td></tr>
+<tr><td>Provider</td><td>Subscription. The company, if it differs from the name.</td></tr>
+<tr><td>Billing currency, Price in that currency</td><td>Subscription. See <a href="#recurring-foreign">foreign prices</a>.</td></tr>
+<tr><td>Loan, Category for interest</td><td>Loan EMI. With a category, Paisa suggests the interest part when you pay.</td></tr>
+<tr><td>Credit card</td><td>Credit card bill. The card being paid.</td></tr>
+<tr><td>Deposit</td><td>Deposit. Which deposit you are paying.</td></tr>
+<tr><td>Savings account, Towards goal</td><td>Saving. Where the money goes, and optionally which goal.</td></tr>
+</table>
+
+<h2 id="recurring-dates">How often, and odd dates</h2>
+<table>
+<tr><th>Repeats</th><th>Next date</th></tr>
+<tr><td>Daily</td><td>Every day</td></tr>
+<tr><td>Weekly</td><td>Every 7 days</td></tr>
+<tr><td>Fortnightly</td><td>Every 14 days</td></tr>
+<tr><td>Monthly</td><td>Same day each month</td></tr>
+<tr><td>Quarterly</td><td>Every 3 months</td></tr>
+<tr><td>Half-yearly</td><td>Every 6 months</td></tr>
+<tr><td>Yearly</td><td>Same date each year</td></tr>
+<tr><td>Custom</td><td>Every 1 to 999 days, weeks, months or years</td></tr>
+</table>
+<p>Custom is right for prepaid recharges. Choose <b class="ui">Every</b> 28 and <b class="ui">Unit</b> Days.</p>
+
+<h3>The 29th, 30th and 31st</h3>
+<p>If a month is too short, the payment falls on its last day. The next month returns to the original day.</p>
+<div class="example"><p>First due date 31 January 2027, monthly:</p><p>31 Jan, 28 Feb, 31 Mar, 30 Apr, 31 May.</p></div>
+<p>For “the last day of every month”, use a first due date on the 31st. If you start on 28 February, it stays on the 28th.</p>
+
+<h3>Leap years</h3>
+<p>A yearly payment first due on 29 February falls on 28 February in ordinary years. It returns to the 29th in the next leap year.</p>
+<p>Rules such as “the last working day” or “the second Tuesday” are not possible. Dates are not moved for Sundays or bank holidays.</p>
+
+<h2 id="recurring-pay">Pay or Received</h2>
+<p>Outgoing payments have a <b class="ui">Pay</b> button. Income, and repayments of money you lent, have <b class="ui">Received</b>.</p>
+<ol class="steps">
+<li>Pay the bill in your bank or UPI app, or check that the money has arrived.</li>
+<li>In Paisa, tap <b class="ui">Pay</b> or <b class="ui">Received</b>. A form opens, already filled in.</li>
+<li>Correct the amount or date if needed. You can also attach a receipt.</li>
+<li>Tap <b class="ui">Save</b>. That due date is settled and leaves the list.</li>
+</ol>
+<div class="note tip"><p>The date is filled in as <strong>today</strong>, not the due date. If you paid on another day, change it. The payment counts in the budget of the date you enter.</p></div>
+<div class="example"><p>Electricity is planned at ₹1,200, but this bill is ₹1,435. Tap <b class="ui">Pay</b>, change the amount to ₹1,435 and save. Next month is still planned at ₹1,200.</p></div>
+<ul>
+<li>For a credit card bill, the amount is what is due on the last statement, if there is one.</li>
+<li>For an EMI, the amount is never more than what is left to repay. Once a loan is repaid, its EMIs leave the Upcoming list.</li>
+</ul>
+
+<h3>“Counts as …, due …”</h3>
+<p>At the bottom of the form is a ticked box, for example “Counts as Wi-Fi, due 28 Jun 2026”. It links the payment to that due date.</p>
+<p>Leave it ticked. If you clear it, the payment is saved as an ordinary transaction and the bill stays unpaid in the list.</p>
+
+<h3>Good to know</h3>
+<ul>
+<li>The same due date cannot be paid twice. The app says “This payment is already recorded.”</li>
+<li>A payment saved as pending also settles the due date.</li>
+<li>If you move the payment to the bin, that date is due again.</li>
+<li>If you record a bill with the <b class="ui">+</b> button, it is not linked to the schedule. Use <b class="ui">Pay</b> instead.</li>
+<li>Card and loan payments that you record under <b class="ui">Cards &amp; loans</b> are linked for you, if the scheduled date is overdue or within 15 days.</li>
+</ul>
+
+<h2 id="recurring-skip">Skip</h2>
+<p>Skip one date when you do not owe it, such as a free month. It is the arrow icon beside <b class="ui">Pay</b>.</p>
+<ol class="steps">
+<li>On the Upcoming tab, tap the skip icon.</li>
+<li>Check the date and amount, then tap <b class="ui">Skip payment</b>.</li>
+</ol>
+<p>No transaction is created. Later dates are not affected.</p>
+<div class="note warn"><p>A skip cannot be undone.</p><p>If you skipped by mistake, record the payment with the <b class="ui">+</b> button. It counts in your balances and budgets, but not in this schedule’s history.</p></div>
+<p>The “Coming up” list on Overview has no skip icon.</p>
+
+<h2 id="recurring-overdue">Overdue payments and reminders</h2>
+<p>A payment is overdue from the day after its due date until you pay or skip it. It moves to the top of Upcoming with a red “Overdue” badge.</p>
+<p>If several are overdue, open the schedule. A button such as <b class="ui">Skip all 3 overdue payments</b> clears them in one go. It acts at once, without asking.</p>
+<p>Reminders appear on Overview, starting the number of days before that you chose:</p>
+<ul>
+<li>There is one notice per schedule, about its earliest unpaid date.</li>
+<li>An overdue bill is red. Late income is amber.</li>
+<li>At most four notices are shown, the most urgent first.</li>
+</ul>
+<p>The number on the <b class="ui">More</b> button, and on <b class="ui">Recurring</b> inside it, is how many payments are overdue or due today.</p>
+<p>Separately, “Coming up” on Overview lists up to six payments due in the next 14 days, including overdue ones.</p>
+<div class="note tip"><p>You see reminders only when you open the app. Paisa does not send phone notifications.</p></div>
+
+<h2 id="recurring-manage">Look at, pause or end a schedule</h2>
+<p>On any tab except Upcoming, tap a row to open the schedule.</p>
+<figure><img src="img/schedule-detail.webp" alt="The details of one schedule: amount, kind, next due date, last payment, yearly cost, payment history and files"><figcaption>One schedule, with its history and files.</figcaption></figure>
+<p>You see the next due date, the last payment, the yearly cost, any price changes, up to 24 past payments and the attached files.</p>
+<table>
+<tr><th>Button</th><th>What it does</th></tr>
+<tr><td>Edit</td><td>Change any detail.</td></tr>
+<tr><td>Pause</td><td>Stops it for now. It leaves Upcoming, reminders and forecasts.</td></tr>
+<tr><td>Cancel it</td><td>Ends it. Past payments stay recorded.</td></tr>
+<tr><td>Resume</td><td>Starts a paused or cancelled schedule again.</td></tr>
+<tr><td>Delete</td><td>Removes it and its files for good. Shown only if it was never paid.</td></tr>
+</table>
+<div class="note warn"><p>Cancelling here does not cancel anything with the provider. Do that on the provider’s site, or you will still be charged.</p></div>
+
+<h3>What happens when you resume</h3>
+<p>Dates that passed during the pause are skipped. Anything that was already overdue before the pause is still owed.</p>
+<div class="example"><p>Your gym is due on the 5th. You pause it on 20 March and resume on 10 June. April, May and June are skipped. The next date is 5 July.</p></div>
+
+<h3>Why Delete is missing</h3>
+<p>Once a payment has been recorded, the schedule is part of your history. This is true even if that payment is in the bin. Cancel the schedule instead.</p>
+
+<h3>Change the date or frequency</h3>
+<p>If you change <b class="ui">Next due date</b>, the schedule runs from the new date. Unpaid dates before it disappear.</p><p>If you change <b class="ui">Repeats</b>, it restarts from the next due date.</p>
+
+<h2 id="recurring-prices">Price changes</h2>
+<p>When the regular price changes, open the schedule, tap <b class="ui">Edit</b> and enter the new amount. If only one bill differs, change it when you pay instead.</p>
+<ul>
+<li>All unpaid dates use the new amount, including overdue ones.</li>
+<li>Past payments stay as they were.</li>
+<li>The schedule keeps a list under “Price changes”. Each change has the date on which you edited it.</li>
+<li>If a <strong>subscription</strong> got dearer, Overview can show “… costs more than before” for 90 days.</li>
+</ul>
+<div class="example"><p>A streaming plan goes from ₹199 to ₹249 a month. After you edit it, its yearly cost changes from ₹2,388 to ₹2,988.</p></div>
+
+<h3 id="recurring-foreign">Prices in a foreign currency</h3>
+<p>For a subscription charged in dollars, set <b class="ui">Billing currency</b> to USD. It needs a three-letter code. The field <b class="ui">Price in that currency</b> then appears.</p>
+<p>That price is only a note to yourself. Paisa does not look up exchange rates or convert anything. Every total uses <b class="ui">Amount in ₹</b>.</p>
+<div class="example"><p>A tool costs USD 10. Your bank usually charges about ₹880.</p><p>Enter 880 in <b class="ui">Amount in ₹</b>, USD as the currency and 10 as the price. When you pay, enter what the bank really took.</p></div>
+
+<h2 id="recurring-subscriptions">Subscription totals</h2>
+<figure><img src="img/subscriptions.webp" alt="The Subscriptions tab with monthly and yearly equivalents, the amounts paid this month and this year, and a list of subscriptions"><figcaption>What your subscriptions really cost.</figcaption></figure>
+<table>
+<tr><th>Figure</th><th>Meaning</th></tr>
+<tr><td>Monthly equivalent</td><td>The average cost a month of all active subscriptions.</td></tr>
+<tr><td>Yearly equivalent</td><td>The same for a year.</td></tr>
+<tr><td>Paid this month</td><td>Subscription payments recorded since the 1st.</td></tr>
+<tr><td>Paid this year</td><td>The same since 1 January.</td></tr>
+</table>
+<p>The first two are a plan. The last two are what happened. They count only payments linked to a subscription, which is what <b class="ui">Pay</b> does.</p>
+
+<h3>How the monthly equivalent works</h3>
+<p>Paisa takes the cost for a year and divides it by 12. A year has 365 days, 52 weeks or 12 months.</p>
+<table>
+<tr><th>Payment</th><th>Per month</th></tr>
+<tr><td>₹1,500 a year</td><td>₹125</td></tr>
+<tr><td>₹1,500 every 3 months</td><td>₹500</td></tr>
+<tr><td>₹300 a week</td><td>₹1,300</td></tr>
+<tr><td>₹299 every 28 days</td><td>₹324.81</td></tr>
+</table>
+
+<h2 id="recurring-receipts">Attach rent receipts</h2>
+<ol class="steps">
+<li>Open the <b class="ui">Rent and home</b> tab and tap your rent.</li>
+<li>Under Files, tap <b class="ui">Attach rent receipt or agreement</b>.</li>
+<li>Choose one or more files. They are saved at once.</li>
+</ol>
+<p>Files can be PDF, JPG, PNG or WebP, up to 20 MB each. For other kinds of schedule the button is called <b class="ui">Attach file</b>.</p>
+<p>These files belong to the schedule as a whole. To keep a receipt with one month’s payment, use <b class="ui">Attach receipt</b> in the form when you tap <b class="ui">Pay</b>.</p>
+<p>Both also appear under <b class="ui">Documents</b>. Files attached to the rent schedule have the kind “Rent receipt”, so you can filter for them there.</p>
+
+<h2 id="recurring-estimates">Safe-to-spend and the forecast</h2>
+<p>Active schedules feed three estimates. Paused and cancelled ones are left out.</p>
+
+<h3>Safe to spend today</h3>
+<p>Everything unpaid up to the last day of this month is set aside first, including overdue payments. What remains is shared over the days left.</p>
+<ul>
+<li>The <strong>cash</strong> limit sets aside all money going out of your everyday accounts: bills, EMIs and transfers to savings.</li>
+<li>The <strong>budget</strong> limit sets aside only what will count as spending in your budget.</li>
+<li>Expected income is <strong>not</strong> added until you record it with <b class="ui">Received</b>.</li>
+</ul>
+<div class="example"><p>Your budget has ₹12,000 left, 10 days remain and you have spent nothing today. Rent of ₹7,000 is still due this month.</p><p>Safe-to-spend by budget is (₹12,000 − ₹7,000) ÷ 10 = ₹500 a day.</p></div>
+<p>You can turn this off with <b class="ui">Set aside upcoming bills</b> in <b class="ui">Backup &amp; settings</b>, <b class="ui">Preferences</b>.</p>
+
+<h3>Forecast</h3>
+<p>Open <b class="ui">Reports</b>, then the <b class="ui">Forecast</b> tab.</p>
+<ul>
+<li><strong>Estimated spending this month</strong> adds up what you spent, the bills still due and your usual everyday spending. It needs 14 days of recorded expenses.</li>
+<li><strong>Estimated balance, next 90 days</strong> places each payment and each income on its due date. Anything overdue is assumed to happen today.</li>
+<li>A bill charged to a credit card is taken on the card’s due date instead.</li>
+</ul>
+<p>Credit card bill schedules are not used in the 90-day balance. It already assumes that you pay each card in full on its due date.</p>
+<div class="note tip"><p>Always use <b class="ui">Pay</b> for a scheduled bill. If you add it with <b class="ui">+</b>, the forecast treats it as everyday spending and still expects the scheduled bill as well.</p></div>
+
+<h3>Commitments on Overview</h3>
+<p>Under “Coming up”, Overview says how many active commitments you have and what they cost a month.</p><p>Income, card bills and repaid loans are not included.</p>
+
+<h2 id="recurring-questions">Questions</h2>
+<details><summary>My bill has autopay. Do I still tap Pay?</summary><p>Yes. Paisa is not connected to your bank and cannot see the payment. Confirm it once the money has left.</p></details>
+<details><summary>I recorded a bill with + by mistake. How do I link it?</summary><p>You cannot link it afterwards. Either skip that due date, or move the transaction to the bin and record it again with <b class="ui">Pay</b>.</p></details>
+<details><summary>Can I pay early?</summary><p>Yes, up to 45 days ahead. Tap <b class="ui">Pay</b> on the future date. The payment is recorded with today’s date and settles that due date.</p></details>
+<details><summary>Can I pay part of a bill?</summary><p>There is no part payment. Any amount you save settles the due date in full. Record the rest later with the <b class="ui">+</b> button.</p></details>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Inside a backup file – Paisa guide</title>
+<meta name="description" content="How a .lifeos file is built, how it is checked, and why a restore cannot leave you with half your data.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Inside a backup file</span></nav>
+<main>
+<h1>Inside a backup file</h1>
+<p class="lead">How a .lifeos file is built, how it is checked, and why a restore cannot leave you with half your data.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#bak-layout">The file from start to end</a></li><li><a href="#bak-key">Its own passphrase and key</a></li><li><a href="#bak-verify">Checked before you get it</a></li><li><a href="#bak-checks">Every check during a restore</a></li><li><a href="#bak-restore">Why a restore writes a second copy</a></li><li><a href="#bak-versions">Versions and older backups</a></li><li><a href="#bak-exports">Readable exports are not backups</a></li></ol></details>
+
+<p>A backup is one encrypted file that holds all your records, settings and attached files. Its name ends in <code>.lifeos</code>. It does not depend on the device that made it: the file and its passphrase are enough to restore it elsewhere.</p>
+<div class="example"><p>A backup made on 27 December 2026 at 9:30 in the evening is called <code>finance-2026-12-27-2130.lifeos</code>. The time is Indian time.</p></div>
+
+<h2 id="bak-layout">The file from start to end</h2>
+<p>Think of a sealed parcel. The outside says what kind of parcel it is and how its lock works. Inside is a packing list with all the records, followed by the attached files in sealed envelopes.</p>
+<ol class="flow">
+<li><b>Magic text</b> The 8 letters <code>LIFEOSBK</code>. They show that this is a Paisa backup.</li>
+<li><b>Header</b> Its length (4 bytes), then short readable text: format version, key recipe, number of rounds and salt.</li>
+<li><b>Frame 0: the manifest</b> Encrypted. The summary and every record.</li>
+<li><b>Frame 1</b> Encrypted. The first attached file.</li>
+<li><b>Frame 2, 3 and so on</b> Encrypted. One frame for each further file.</li>
+<li><b>End</b> The file must stop exactly here.</li>
+</ol>
+<h3>What a frame is</h3>
+<p>A <strong>frame</strong> is one sealed envelope. It has three parts: its length (4 bytes), a fresh random number called a nonce (12 bytes), and the encrypted content with its 16-byte seal.</p>
+<p>The seal covers more than the content. It also covers the header, the frame's position and its id. So nobody can swap two frames, replace one, or move one in from another backup without being noticed.</p>
+<h3>What the manifest holds</h3>
+<ul>
+<li>When the backup was made, and by which app version.</li>
+<li>The data version (see <a href="#bak-versions">versions</a>).</li>
+<li>The number of records in each table, and your net worth.</li>
+<li>The list of attached files, with the size of each.</li>
+<li>Every record: settings, accounts, categories, transactions (including those in the bin), budgets, recurring items, goals, loans, deposits, claims, purchases and document details.</li>
+</ul>
+<h3>What is not in it</h3>
+<ul>
+<li>Your passphrase, or the key of the device.</li>
+<li>The light or dark theme choice, which belongs to each device.</li>
+<li>The app itself.</li>
+</ul>
+<h3>What a stranger can see</h3>
+<p>Without the passphrase, someone can see the header, the total size, the number of attached files and the size of each. The file name shows the date and time. Names, amounts and contents stay hidden.</p>
+
+<h2 id="bak-key">Its own passphrase and key</h2>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/create-backup.webp" alt="The Create backup window with the fields Backup passphrase and Repeat passphrase"><figcaption>The backup passphrase is typed each time.</figcaption></figure>
+<p>You type a passphrase for every backup. It may be the same as the one for the app, and must follow the same rules: at least 12 characters, some variety, not only digits.</p>
+<p>The app mixes it with a new random salt and runs it through PBKDF2-SHA-256 with at least 600,000 rounds. The result is a key for this one file. Everything after the header is encrypted with it, using AES-256-GCM.</p>
+<ul>
+<li>Even with the same passphrase, every backup has a different key.</li>
+<li>Changing the app's passphrase does not change backups you already have.</li>
+<li>If you forget a backup's passphrase, that file cannot be opened.</li>
+</ul>
+<div class="note tip"><p>If you use different passphrases over time, note in your password manager which one belongs to which date.</p></div>
+
+<h2 id="bak-verify">Checked before you get it</h2>
+<p>When you tap <b class="ui">Create backup</b>, the button changes to <b class="ui">Encrypting and checking…</b>. The app does the following:</p>
+<ol class="steps">
+<li>It collects all records and works out the counts and your net worth.</li>
+<li>It encrypts the records, then the attached files one at a time.</li>
+<li>It opens the finished file again with your passphrase and runs every check described below.</li>
+<li>It compares the counts and net worth with those from step 1.</li>
+</ol>
+<p>Only then do you see <b class="ui">Backup verified</b> and can share or save the file. If an attached file is damaged, no backup is made and you are told which one. If the app locks before the file is written, no backup is made either.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/backup-ready.webp" alt="The Save your backup window with the note Backup verified, a summary of the contents, the file name and buttons to share or save"><figcaption>The summary is read back from the finished file.</figcaption></figure>
+<p>This proves that the file was good when it left the app. It cannot prove that a copy arrived. That is why <b class="ui">Save file</b> asks "Did the file arrive?" and records the backup only when you confirm.</p>
+<p>To test a stored copy, use <b class="ui">Check a backup file</b> in <b class="ui">Backup &amp; settings</b>, <b class="ui">Backup</b>. It runs all the checks and does not change your records. It only notes the date as <b class="ui">Last restore check</b>.</p>
+
+<h2 id="bak-checks">Every check during a restore</h2>
+<p>A file can be cut off, damaged, or made by someone who wants to harm you. The app trusts nothing in it. These checks run in this order, before anything is written:</p>
+<ol class="steps">
+<li><strong>Is it a backup?</strong> The file must begin with <code>LIFEOSBK</code>.</li>
+<li><strong>Is the header sensible?</strong> At most 1 KB, a known format version, the expected key recipe, a 16-byte salt, and between 600,000 and 10,000,000 rounds.</li>
+<li><strong>Is the manifest a possible size?</strong> At most 128 MB, and it must fit in the file.</li>
+<li><strong>Does the passphrase open it?</strong> The key is worked out and the manifest is decrypted.</li>
+<li><strong>Is the data version known?</strong> Data from a newer app is refused with advice to update.</li>
+<li><strong>Does the summary have the right form,</strong> and does the number of records in each table match it?</li>
+<li><strong>Is every record valid?</strong> Older data is first brought up to date. Then every field of every record is checked. Unknown tables, missing tables or more than one settings record are refused. File names are cleaned.</li>
+<li><strong>Do the records fit together?</strong> Duplicate ids are refused. Other problems, such as a link to a missing record, become warnings.</li>
+<li><strong>Can the app work with it?</strong> Net worth, safe to spend and a 90-day forecast are calculated as a trial. Totals too large to be exact are refused.</li>
+<li><strong>Does the file list match the document records?</strong> Same files, same order, same sizes.</li>
+<li><strong>Is the net worth the same?</strong> If this version of the app calculates a different figure, you get a warning.</li>
+<li><strong>Does the file end where it should?</strong> Too short means that something is missing. Too long means that something was added.</li>
+<li><strong>Is every attached file good?</strong> Each is decrypted, and its first bytes must match its stated type.</li>
+</ol>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/restore-summary.webp" alt="The restore window with the note Backup verified and a table of the date, size, net worth and number of records in the file"><figcaption>You see what is in the file before anything is replaced.</figcaption></figure>
+<h3>Why some problems are only warnings</h3>
+<p>If the app refused every small flaw, a person whose data already has one could be left without any usable backup. So the app shows up to three such problems, says how many more there are, and lets you decide.</p>
+<h3>Limits against hostile files</h3>
+<div class="scroll"><table>
+<thead><tr><th>Trick</th><th>Protection</th></tr></thead>
+<tbody>
+<tr><td>Claim a huge size to fill the memory</td><td>Every length is compared with the real file size before reading</td></tr>
+<tr><td>Ask for billions of rounds to freeze the phone</td><td>At most 10,000,000 rounds</td></tr>
+<tr><td>Ask for very few rounds to weaken the key</td><td>At least 600,000 rounds</td></tr>
+<tr><td>Disguise a web page as a receipt</td><td>Only real PDF, JPEG, PNG and WebP files, 20 MB each</td></tr>
+<tr><td>Hide a misleading file name</td><td>Folders, invisible characters and wrong endings are removed</td></tr>
+<tr><td>Switch off automatic locking</td><td>If the app is unlocked, this device's lock settings are kept</td></tr>
+</tbody>
+</table></div>
+<div class="note warn"><p>These checks show that a file is complete and well formed. They cannot tell who made it. Do not restore a file that someone else sent you with a passphrase of their own.</p></div>
+<h3>What the messages mean</h3>
+<div class="scroll"><table>
+<thead><tr><th>Message</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>"This file is not a backup of this app."</td><td>Choose the file that ends in .lifeos.</td></tr>
+<tr><td>"The passphrase is wrong, or the backup file is damaged."</td><td>Check the passphrase, then try another copy. The encryption cannot tell the two apart.</td></tr>
+<tr><td>"This backup is incomplete…"</td><td>The copy was cut off. Copy it again.</td></tr>
+<tr><td>"The file could not be read…"</td><td>If it is in iCloud or another cloud folder, download it to the device first.</td></tr>
+<tr><td>"This backup was made by a newer version…"</td><td>Update the app and try again.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="bak-restore">Why a restore writes a second copy</h2>
+<p>The simple way would be to delete your data and then write the backup in its place. If that failed half way, you would have nothing. So the app never works on your existing data. It builds a new database next to it.</p>
+<ol class="flow">
+<li><b>Backup checked</b> You see the summary. If this device already has data, you type REPLACE to confirm.</li>
+<li><b>Second database</b> A new, empty, encrypted database is created and marked "being built".</li>
+<li><b>Records and files</b> Records are written in groups of up to 500. Files follow one at a time, and each is read back.</li>
+<li><b>Read back</b> All records are loaded again and compared with the backup, one by one. The list of files and the net worth are compared too.</li>
+<li><b>Switch</b> One small entry that says which database is in use is changed.</li>
+<li><b>Clean up</b> The old database is deleted.</li>
+</ol>
+<p>If anything fails before the switch, the new copy is thrown away. You see "Your existing data has not been changed."</p>
+<div class="note key"><p>For a short time the device holds two copies, so it needs enough free space for both. If there is too little, the restore stops and your data stays as it was.</p></div>
+<h3>If the phone dies half way</h3>
+<div class="scroll"><table>
+<thead><tr><th>It stops while…</th><th>When you open the app again</th></tr></thead>
+<tbody>
+<tr><td>checking the file</td><td>Nothing had been written. Your old data opens.</td></tr>
+<tr><td>writing or comparing the second copy</td><td>Your old data opens. The unfinished copy is removed.</td></tr>
+<tr><td>switching</td><td>The switch happens completely or not at all. You get all the old data or all the new.</td></tr>
+<tr><td>deleting the old copy</td><td>The restored data opens. The app tries the deletion again.</td></tr>
+</tbody>
+</table></div>
+<p>If a restore was interrupted, simply start it again. This behaviour is covered by automated tests with simulated failures, not by cutting the power on a real phone.</p>
+<h3>Other things that can happen</h3>
+<ul>
+<li><strong>The app locks during the restore.</strong> The restore still finishes, but the app stays locked.</li>
+<li><strong>You open the app in another window.</strong> The restore may stop with a message to close the other window. Your old data is kept.</li>
+</ul>
+<h3>Which passphrase applies afterwards</h3>
+<div class="scroll"><table>
+<thead><tr><th>You restored from</th><th>Passphrase for this device</th></tr></thead>
+<tbody>
+<tr><td><b class="ui">Backup &amp; settings</b>, with the app unlocked</td><td>Stays the same as before</td></tr>
+<tr><td>The Unlock screen</td><td>The backup's passphrase</td></tr>
+<tr><td>The first screen on a new device</td><td>The backup's passphrase</td></tr>
+</tbody>
+</table></div>
+<p>A restore replaces everything. It does not merge two sets of records.</p>
+<div class="example"><p>You back up on Sunday and record ₹1,200 for groceries on Monday. If you restore Sunday's file on Tuesday, the ₹1,200 is gone and must be entered again.</p></div>
+<p>After a restore, <b class="ui">Last backup</b> can show an earlier date than the file you used. The file was made before its own date could be noted in it.</p>
+
+<h2 id="bak-versions">Versions and older backups</h2>
+<p>Three version numbers are involved:</p>
+<div class="scroll"><table>
+<thead><tr><th>Number</th><th>What it describes</th></tr></thead>
+<tbody>
+<tr><td>Format version, now 1</td><td>How the file is laid out</td></tr>
+<tr><td>Data version, now 1</td><td>Which fields the records have</td></tr>
+<tr><td>App version, now 1.0.0</td><td>Which release made the file. For information only</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Older backup, newer app:</strong> designed to work. When the records change shape, the app gets an upgrade step, and the same step is used for old backups. No such step has been needed so far, because this is still data version 1.</li>
+<li><strong>Newer backup, older app:</strong> refused, with advice to update. Nothing is changed.</li>
+<li><strong>Different calculation:</strong> if a newer app works out net worth differently, the old backup still opens and you see both figures.</li>
+</ul>
+
+<h2 id="bak-exports">Readable exports are not backups</h2>
+<p>Paisa can also write files for other programs. They are <strong>not encrypted</strong> and <strong>cannot be restored</strong>.</p>
+<h3>JSON: everything as text</h3>
+<p><b class="ui">Export JSON</b> is in <b class="ui">Backup &amp; settings</b>, <b class="ui">Backup</b>. JSON is a plain text format that programs can read. The app warns you first.</p>
+<ul>
+<li><strong>Contains:</strong> every table, including settings, notes and the bin, and the names, types and sizes of your documents.</li>
+<li><strong>Does not contain:</strong> the receipts and documents themselves, your passphrase or any key.</li>
+<li>Amounts are in paise, so ₹1,250.50 appears as <code>125050</code>.</li>
+</ul>
+<h3>CSV: transactions for a spreadsheet</h3>
+<p><b class="ui">Export CSV</b> on the <b class="ui">Transactions</b> page writes the transactions that match your current search and filters. CSV is a simple table that Excel, Google Sheets and similar programs open.</p>
+<ul>
+<li><strong>Columns:</strong> date, time, type, status, payee, description, category, subcategory, account, to account, payment method, amount, interest, tags and notes.</li>
+<li><strong>Amounts</strong> are in rupees, as seen from the account in the Account column. An expense of ₹250 appears as <code>-250.00</code>.</li>
+<li><strong>Does not contain:</strong> budgets, goals, loan details, documents or links between records, such as which expense a refund belongs to.</li>
+</ul>
+<h3>CSV: one report</h3>
+<p>The <b class="ui">CSV</b> button on the <b class="ui">Reports</b> page writes the report you are looking at, with its total row if it has one.</p>
+<div class="note"><p>In both CSV files, text that a spreadsheet could run as a formula, such as a payee that begins with <code>=</code>, gets an apostrophe in front. This is a safety measure and not an error in your data.</p></div>
+<div class="note warn"><p>Anyone who gets a CSV or JSON file can read it. Delete it when you no longer need it, also from Downloads, chats and email.</p></div>
+<div class="scroll"><table>
+<thead><tr><th></th><th>.lifeos backup</th><th>JSON or CSV</th></tr></thead>
+<tbody>
+<tr><td>Encrypted</td><td>Yes</td><td>No</td></tr>
+<tr><td>Can be restored</td><td>Yes</td><td>No</td></tr>
+<tr><td>Receipts included</td><td>Yes</td><td>No</td></tr>
+<tr><td>Opens in other programs</td><td>No</td><td>Yes</td></tr>
+</tbody>
+</table></div>
+<nav class="next" aria-label="Chapters"><a href="encryption.html"><small>Previous</small>How your data is protected</a><a href="calculations.html"><small>Next</small>How every figure is worked out</a></nav>
+</main>
+</body>
+</html>

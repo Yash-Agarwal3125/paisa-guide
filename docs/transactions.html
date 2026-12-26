@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Recording money – Paisa guide</title>
+<meta name="description" content="Add, find, fix, refund and delete every kind of transaction, and know what each one does to your figures.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Recording money</span></nav>
+<main>
+<h1>Recording money</h1>
+<p class="lead">Add, find, fix, refund and delete every kind of transaction, and know what each one does to your figures.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#tx-quick">Add an expense in three taps</a></li><li><a href="#tx-fields">Every field on the form</a></li><li><a href="#tx-help">Help while you type</a></li><li><a href="#tx-types">Every transaction type</a></li><li><a href="#tx-expense">Expense</a></li><li><a href="#tx-income">Income</a></li><li><a href="#tx-transfer">Transfer</a></li><li><a href="#tx-refund">Refund</a></li><li><a href="#tx-reimbursement">Reimbursement received</a></li><li><a href="#tx-card">Credit card payment</a></li><li><a href="#tx-repayment">Loan repayment</a></li><li><a href="#tx-advance">Borrow or lend</a></li><li><a href="#tx-deposit-paid">Deposit paid</a></li><li><a href="#tx-deposit-back">Deposit returned</a></li><li><a href="#tx-write-off">Write-off</a></li><li><a href="#tx-adjustment">Balance adjustment</a></li><li><a href="#tx-open">Open, edit and duplicate</a></li><li><a href="#tx-refunding">Record a refund</a></li><li><a href="#tx-delete">Delete, restore and the bin</a></li><li><a href="#tx-list">Read the list</a></li><li><a href="#tx-search">Search</a></li><li><a href="#tx-filters">Filters</a></li><li><a href="#tx-select">Change several at once</a></li><li><a href="#tx-csv">Export CSV</a></li><li><a href="#tx-questions">Common questions</a></li></ol></details>
+
+<p>A <strong>transaction</strong> is one movement of money: a lunch, a salary, a transfer to savings. Everything else in Paisa (balances, budgets, reports, forecasts) is worked out from your transactions.</p>
+<p>So there are two habits to learn. Record each payment once, and give it the right type. This chapter covers both.</p>
+
+<h2 id="tx-quick">Add an expense in three taps</h2>
+<p>Paisa fills in the account, the date and the payment method for you. For most payments you only give the amount and the category.</p>
+<ol class="steps">
+<li>Tap the round <b class="ui">+</b> in the middle of the bottom bar. It is there on every page.</li>
+<li>Type the amount. The cursor is already in the <b class="ui">Amount</b> box.</li>
+<li>Tap one of the category buttons under the amount. These are the categories you used most recently.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/add.webp" alt="The Add transaction form with Expense chosen, an amount of 250, a row of recent category buttons, and fields for category, account, date, paid to and payment method"><figcaption>The form opens on Expense, with today’s date and an account already filled in.</figcaption></figure>
+<p>A short message such as “Expense of ₹250 saved” confirms it. Balances, budgets and charts are up to date straight away.</p>
+<p>The recent category buttons appear once you have saved an expense with a category. Until then, choose from the <b class="ui">Category</b> list.</p>
+<div class="note tip"><p>On a laptop, press <strong>Alt+N</strong> on any page while you are not typing in a box, or use <b class="ui">Add transaction</b> in the side menu. The Transactions page also has an <b class="ui">Add</b> button.</p></div>
+
+<h3>What is filled in for you</h3>
+<div class="scroll"><table>
+<tr><th>Field</th><th>Starts as</th></tr>
+<tr><td>Type</td><td>Expense</td></tr>
+<tr><td>Date</td><td>Today</td></tr>
+<tr><td>Account</td><td>Your default account. Without one, the account of your latest expense. Failing that, your first account.</td></tr>
+<tr><td>Payment method</td><td>The one on your latest expense. If you have none yet, the default from Preferences (UPI, unless you changed it).</td></tr>
+</table></div>
+<p>You can change any of them before you save.</p>
+
+<h2 id="tx-fields">Every field on the form</h2>
+<p>The form changes with the type, so you only see fields that apply. Fields marked “(optional)” can stay empty.</p>
+
+<h3>Type</h3>
+<p><b class="ui">Expense</b>, <b class="ui">Income</b> and <b class="ui">Transfer</b> are buttons at the top. The nine rarer types are in the <b class="ui">Other type…</b> list below them.</p>
+<p>For every type except Expense and Income, one line under the list says what it does. <a href="#tx-types">All twelve are explained below</a>.</p>
+
+<h3>Amount</h3>
+<p>Rupees, with up to two decimals for paise. <code>1250</code>, <code>1,250.50</code> and <code>₹99</code> are all accepted.</p>
+<p>The amount must be more than zero, and you never type a minus sign. The type decides whether money comes in or goes out. The largest amount allowed is ₹1,000 crore.</p>
+
+<h3>Category</h3>
+<p>What the money was for. Tap a recent button (up to six are offered) or use the list, where subcategories sit under their main category.</p>
+<p>Spending types offer spending categories. Income offers income categories. Transfers, card payments, borrowing or lending, deposits and balance adjustments have no category at all.</p>
+
+<h3>Account</h3>
+<p>Which of your accounts the money left or entered. The label becomes <b class="ui">Into account</b> for income, refunds, reimbursements and returned deposits, and <b class="ui">From account</b> for a transfer or card payment.</p>
+<div class="note key"><p>To record a credit card purchase, choose the <strong>card</strong> as the account. The spending counts today, and what you owe on the card goes up.</p></div>
+
+<h3>Date</h3>
+<p>The day the payment happened. Past dates are fine, but not earlier than the opening date of the account.</p>
+<p>A future date is allowed only when you also tick <b class="ui">Pending</b>. Otherwise Paisa refuses: “A completed transaction cannot be in the future. Mark it pending.”</p>
+
+<h3>Paid to, or From</h3>
+<p>The shop, person or employer (the “payee”). Names you have used before are offered as you type.</p>
+<p>It is optional but worth filling in. It becomes the title in your list, makes searching easy, and lets Paisa suggest the category next time. Transfers and balance adjustments do not have it.</p>
+
+<h3>Payment method</h3>
+<p>UPI, Cash, Debit card, Credit card, Net banking, Bank transfer or Other.</p>
+<p>This is a label for searching and filtering. It moves no money. Choosing “Credit card” here does <strong>not</strong> put the purchase on your card; only the <b class="ui">Account</b> field does that.</p>
+
+<h3>More details</h3>
+<p>Tap <b class="ui">More details</b> to open five extra fields. When you edit a saved transaction, they are open already.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/add-details.webp" alt="The More details part of the form with Description, Time, Tags, a Pending tick box, Notes and the Attach receipt box"><figcaption>More details, with Attach receipt below it.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Field</th><th>Use it for</th></tr>
+<tr><td>Description</td><td>A short line about the payment, up to 200 characters. It becomes the title in the list when there is no payee.</td></tr>
+<tr><td>Time</td><td>The time of day. It also puts payments of the same day in order.</td></tr>
+<tr><td>Tags</td><td>Your own labels, separated by commas, such as <code>goa trip, office</code>. Up to 20 tags of 40 characters each.</td></tr>
+<tr><td>Pending</td><td>A payment that has not gone through yet.</td></tr>
+<tr><td>Notes</td><td>Anything longer, up to 5,000 characters.</td></tr>
+</table></div>
+<div class="note tip"><p>A category says what kind of spending it was. A tag can cut across categories. Tag train, hotel and food with <code>goa trip</code>, then search for that tag to see what the trip cost.</p></div>
+
+<h3>Pending</h3>
+<p>Tick <b class="ui">Pending</b> for money that has not moved yet, such as a cheque that has not cleared or a payment you plan for next week.</p>
+<p>A pending transaction shows a <strong>Pending</strong> badge. It changes no balance, budget, spending or income. The safe spending figure and the forecast do set the money aside.</p>
+<p>It does not complete itself on its date. When the money moves, open it, tap <b class="ui">Edit</b>, untick <b class="ui">Pending</b>, correct the date if needed, and save.</p>
+
+<h3>Attach receipt</h3>
+<p>Tap <b class="ui">Attach receipt</b> at the bottom of the form and pick one or more files. They are saved, encrypted, when you save the transaction.</p>
+<ul>
+<li>Allowed: PDF, JPG, PNG and WebP, up to 20 MB each.</li>
+<li>HEIC photos are refused. Paisa then suggests attaching a screenshot of the photo, or sharing it as a JPEG first.</li>
+<li>If a file is refused, the transaction itself is still saved. You can attach another file later.</li>
+</ul>
+<p>To add a receipt afterwards, tap the transaction in the list and use <b class="ui">Attach receipt</b> there. The Edit form does not have it.</p>
+
+<h3>Counts as a scheduled payment</h3>
+<p>When you open the form from a bill that is due, a tick box appears, such as “Counts as PG rent, due 5 Jan 2027”. Leave it ticked and that due date is settled.</p>
+<p>Untick it if this payment is something separate. The bill then stays due. Paisa refuses to record the same due date twice.</p>
+
+<h3>Leaving the form</h3>
+<p>The <b class="ui">×</b> at the top asks “Discard what you entered?” if you have typed something. <b class="ui">Cancel</b> closes at once, without asking.</p>
+
+<h2 id="tx-help">Help while you type</h2>
+<h3>Category suggested from the payee</h3>
+<p>Type a payee you have used before, then move to another field. If you have not picked a category yet, Paisa fills in the one you used last time for that payee.</p>
+<ul>
+<li>The name must be the same as before. Capital letters do not matter.</li>
+<li>It looks only at transactions of the same type.</li>
+<li>It never replaces a category you chose yourself.</li>
+</ul>
+<div class="example"><p>Last week you saved ₹340 to “Udupi Canteen” under Food and dining. Today you type “udupi canteen” and the category becomes Food and dining.</p></div>
+
+<h3>Possible duplicate</h3>
+<p>Before it saves a new entry, Paisa looks for the same payment entered twice. It warns you when another transaction has:</p>
+<ul>
+<li>the same amount, type and account,</li>
+<li>a date no more than one day apart, and</li>
+<li>the same payee, or no payee on one of the two.</li>
+</ul>
+<p>Tap <b class="ui">Save anyway</b> if both are real, such as two metro rides of ₹40. Tap <b class="ui">Cancel</b> to go back to the form. The check does not run when you edit.</p>
+
+<h2 id="tx-types">Every transaction type</h2>
+<p>The type decides three things: what happens to your balances, whether it counts as spending, and whether it counts as income. Start here:</p>
+<div class="scroll"><table>
+<tr><th>What happened</th><th>Type to use</th></tr>
+<tr><td>You bought or paid for something</td><td><a href="#tx-expense">Expense</a></td></tr>
+<tr><td>You earned money</td><td><a href="#tx-income">Income</a></td></tr>
+<tr><td>You moved your own money</td><td><a href="#tx-transfer">Transfer</a></td></tr>
+<tr><td>A shop gave money back</td><td><a href="#tx-refund">Refund</a></td></tr>
+<tr><td>Someone paid back their share</td><td><a href="#tx-reimbursement">Reimbursement received</a></td></tr>
+<tr><td>You paid your card bill</td><td><a href="#tx-card">Credit card payment</a></td></tr>
+<tr><td>You borrowed or lent money</td><td><a href="#tx-advance">Borrow or lend</a></td></tr>
+<tr><td>A loan was repaid, fully or partly</td><td><a href="#tx-repayment">Loan repayment</a></td></tr>
+<tr><td>You paid a refundable deposit</td><td><a href="#tx-deposit-paid">Deposit paid</a></td></tr>
+<tr><td>A deposit came back</td><td><a href="#tx-deposit-back">Deposit returned</a></td></tr>
+<tr><td>Money owed to you is lost</td><td><a href="#tx-write-off">Write-off</a></td></tr>
+<tr><td>A balance is wrong and you cannot find why</td><td><a href="#tx-adjustment">Balance adjustment</a></td></tr>
+</table></div>
+<div class="note key"><p>Money counts as spending once, on the day you buy. Moving your own money, paying a card bill, or lending to a friend is never spending.</p></div>
+
+<h2 id="tx-expense">Expense</h2>
+<p>Money you spent and will not get back: food, rent, a recharge, a cab.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>Goes down. On a credit card, what you owe goes up.</td></tr>
+<tr><td>Spending</td><td>Goes up, in the category you choose</td></tr>
+<tr><td>Income</td><td>No change</td></tr>
+</table></div>
+<div class="example"><p>You have ₹20,000 in the bank and pay ₹600 for groceries. The bank shows ₹19,400, and Groceries goes up by ₹600.</p></div>
+
+<h2 id="tx-income">Income</h2>
+<p>New money you earned or were given: salary, stipend, freelance work, bank interest, a gift.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>Goes up</td></tr>
+<tr><td>Spending</td><td>No change</td></tr>
+<tr><td>Income</td><td>Goes up, in an income category</td></tr>
+</table></div>
+<div class="example"><p>Your salary of ₹45,000 arrives. The bank balance and this month’s income both go up by ₹45,000.</p></div>
+<div class="note warn"><p>Do not use Income for a refund, for a friend paying you back, or for a deposit coming back. Each has its own type. Income would make you look richer than you are.</p></div>
+
+<h2 id="tx-transfer">Transfer</h2>
+<p>Your own money moving between two of your accounts: bank to savings, cash from an ATM, topping up a wallet.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>One account goes down, the other goes up by the same amount</td></tr>
+<tr><td>Spending</td><td>No change</td></tr>
+<tr><td>Income</td><td>No change</td></tr>
+</table></div>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/transfer.webp" alt="The form with Transfer chosen, an amount of 5000, From account, To account, Date, Towards goal and Payment method"><figcaption>A transfer needs two different accounts and no category.</figcaption></figure>
+<p>If you have savings goals, <b class="ui">Towards goal</b> links the transfer to one, and the goal’s progress goes up. If the money leaves the goal’s own account, it counts as a withdrawal and progress goes down.</p>
+<div class="example"><p>You withdraw ₹2,000 at an ATM: transfer ₹2,000 from Salary account to Cash. When you then pay ₹150 for a chai and snack, record that as an Expense from Cash.</p></div>
+
+<h2 id="tx-refund">Refund</h2>
+<p>A shop or service gave back money you had spent: a returned shirt, a cancelled ticket.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>Goes up</td></tr>
+<tr><td>Spending</td><td>Goes down, in the category you choose, on the day the refund arrives</td></tr>
+<tr><td>Income</td><td>No change</td></tr>
+</table></div>
+<p>The best way is to open the original expense and tap <b class="ui">Refund</b>, which links the two (<a href="#tx-refunding">see the steps</a>). Choosing Refund from <b class="ui">Other type…</b> also works, but creates no link.</p>
+<div class="example"><p>In March you bought shoes for ₹2,400 and returned them. The ₹2,400 arrives on 3 April. March keeps ₹2,400 of Clothing, and April’s Clothing goes down by ₹2,400.</p></div>
+
+<h2 id="tx-reimbursement">Reimbursement received</h2>
+<p>Another person or your employer paid you back for something you had paid: a shared dinner, a work trip.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>Goes up</td></tr>
+<tr><td>Spending</td><td>Goes down, in the category you choose</td></tr>
+<tr><td>Income</td><td>No change</td></tr>
+</table></div>
+<p>If you are tracking the amount under <strong>Cards &amp; loans → Reimbursements</strong>, pick it in <b class="ui">Settles claim</b>. What they still owe you goes down. You cannot receive more than the claim is for.</p>
+<p>Easier still, open the claim there and tap <b class="ui">Money received</b>. The form then opens with the person and the amount filled in. The category is filled in too if the claim is linked to the original expense.</p>
+<div class="example"><p>You pay ₹1,800 for a dinner for three and record it as an Expense. Two friends send you ₹1,200. Record that as Reimbursement received, in Food and dining. Your spending on the dinner ends up at ₹600.</p></div>
+
+<h2 id="tx-card">Credit card payment</h2>
+<p>Paying your card bill from a bank account.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>The bank goes down, and what you owe on the card goes down by the same amount</td></tr>
+<tr><td>Spending</td><td>No change. The purchases were already counted.</td></tr>
+<tr><td>Income</td><td>No change</td></tr>
+</table></div>
+<p>Choose <b class="ui">From account</b> and <b class="ui">Credit card</b>. Only cards are offered in the second list. A quicker way is <b class="ui">Record payment</b> on the card, under <strong>Cards &amp; loans → Credit cards</strong>.</p>
+<div class="example"><p>You bought ₹3,000 of clothes on the card. That was ₹3,000 of spending that day. When you pay the ₹3,000 bill, the bank goes down by ₹3,000, the card is back to ₹0 owed, and spending stays at ₹3,000.</p></div>
+
+<h2 id="tx-repayment">Loan repayment</h2>
+<p>Paying back a loan you took, or getting back money you lent. Each loan must first exist under <strong>Cards &amp; loans → Loans</strong>. Paisa knows from the loan which way the money goes.</p>
+<div class="scroll"><table>
+<tr><th>If you are repaying</th><th>If they repay you</th></tr>
+<tr><td>Your balance goes down</td><td>Your balance goes up</td></tr>
+<tr><td>What you owe goes down</td><td>What they owe you goes down</td></tr>
+<tr><td>Only interest is spending</td><td>Only interest is income</td></tr>
+</table></div>
+<p>Put the interest part in <b class="ui">Interest included</b>. A category is asked for only once you enter interest. The rest is <strong>principal</strong>, the borrowed money itself. You cannot repay more principal than is outstanding.</p>
+<div class="example"><p>You pay an EMI of ₹5,000, of which ₹800 is interest. The bank goes down by ₹5,000, the loan goes down by ₹4,200, and spending goes up by ₹800.</p></div>
+
+<h2 id="tx-advance">Borrow or lend</h2>
+<p>New money you borrow, or money you hand to someone who will pay you back. Choose the <b class="ui">Loan</b>; whether it is “I owe” or “they owe me” decides the direction.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>Goes up if you borrow, down if you lend</td></tr>
+<tr><td>Spending</td><td>No change</td></tr>
+<tr><td>Income</td><td>No change</td></tr>
+</table></div>
+<p>What is owed on the loan goes up by the same amount, so your net worth does not change.</p>
+<div class="example"><p>You lend a friend ₹4,000. Your bank goes down by ₹4,000, and “Owed to me” goes up by ₹4,000. You are not poorer, so it is not spending.</p></div>
+
+<h2 id="tx-deposit-paid">Deposit paid</h2>
+<p>A refundable deposit, such as for a PG or a rented flat. Add the deposit first under <strong>Cards &amp; loans → Deposits</strong>, then pick it in the <b class="ui">Deposit</b> list.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>Goes down. The amount held for you goes up.</td></tr>
+<tr><td>Spending</td><td>No change, because you expect it back</td></tr>
+<tr><td>Income</td><td>No change</td></tr>
+</table></div>
+<div class="example"><p>You pay a PG deposit of ₹15,000. The bank goes down by ₹15,000, the deposit shows ₹15,000 held, and net worth is the same.</p></div>
+
+<h2 id="tx-deposit-back">Deposit returned</h2>
+<p>Some or all of a deposit came back to you.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>Goes up. The amount held goes down.</td></tr>
+<tr><td>Spending</td><td>No change</td></tr>
+<tr><td>Income</td><td>No change. It was always your money.</td></tr>
+</table></div>
+<p>You cannot record more coming back than is still held.</p>
+<div class="example"><p>The PG returns ₹13,000 of your ₹15,000. The bank goes up by ₹13,000 and the deposit still shows ₹2,000 held. If they keep that ₹2,000, record a write-off.</p></div>
+
+<h2 id="tx-write-off">Write-off</h2>
+<p>Money owed to you that you will not get back: part of a deposit the landlord kept, or a loan to a friend that will never be repaid.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>No account changes. The deposit or loan goes down.</td></tr>
+<tr><td>Spending</td><td>Goes up, in the category you choose</td></tr>
+<tr><td>Income</td><td>No change</td></tr>
+</table></div>
+<p>Choose either <b class="ui">Loan written off</b> or <b class="ui">Deposit</b>, not both. Only loans you gave can be written off. There is no account and no payment method, because no cash moves today.</p>
+<p>The same form opens from <b class="ui">Amount deducted</b> on a deposit and <b class="ui">Will not be repaid</b> on a loan.</p>
+<div class="example"><p>The landlord keeps ₹2,000 for painting. Write off ₹2,000 against the deposit, in Rent and accommodation. Spending goes up by ₹2,000 on that date, and the deposit is back to ₹0.</p></div>
+
+<h2 id="tx-adjustment">Balance adjustment</h2>
+<p>A correction, for when an account does not match reality and you cannot find the missing entry. Choose <b class="ui">Increase balance</b> or <b class="ui">Decrease balance</b>.</p>
+<div class="scroll"><table>
+<tr><td>Balance</td><td>Goes up or down, as you chose</td></tr>
+<tr><td>Spending</td><td>No change</td></tr>
+<tr><td>Income</td><td>No change</td></tr>
+</table></div>
+<p>It has no category and no payee. The easiest way to make one is <b class="ui">Correct balance</b> on the Accounts page, which works out the difference for you.</p>
+<div class="example"><p>Paisa says you have ₹850 in cash, but your wallet holds ₹800. A decrease of ₹50 fixes the balance and leaves your spending figures alone.</p></div>
+
+<h2 id="tx-open">Open, edit and duplicate</h2>
+<p>Tap a transaction on the Transactions page to see its details, exact to the paisa. Files attached to it are at the bottom, each with buttons to preview, download or delete it.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/detail.webp" alt="Details of one expense with its type, date, account and category, an attached receipt, and buttons to delete, duplicate, refund and edit"><figcaption>Details of one expense, with its actions along the bottom.</figcaption></figure>
+<p>A deleted file is gone for good. Files do not go to the bin; only transactions do.</p>
+
+<h3>Edit</h3>
+<p>Tap <b class="ui">Edit</b>, change anything, including the type, and tap <b class="ui">Save</b>. All figures follow. Under <strong>Recent activity</strong> on Overview, tapping a transaction opens this form directly.</p>
+<p>If you change the category of an expense that has linked refunds, they move to the new category with it.</p>
+<p>If the same entry was changed in another window after you opened it, Paisa refuses to save over that change. Close the form and edit the newer version.</p>
+
+<h3>Duplicate</h3>
+<p>Tap the copy icon to start a new entry with the same amount, payee, category, account and tags. It is dated today, and nothing is saved until you tap <b class="ui">Save</b>.</p>
+<p>The time and receipts are not copied. Neither is a link to a bill, a refund or a claim, so a copy never settles the same bill twice.</p>
+
+<h2 id="tx-refunding">Record a refund</h2>
+<ol class="steps">
+<li>Open the original expense and tap <b class="ui">Refund</b>.</li>
+<li>Check the form. The amount, account, category and shop are filled in from the expense, and the date is today.</li>
+<li>For a partial refund, lower the amount.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/refund.webp" alt="The Record refund form with the amount, category, account and shop filled in from the original expense"><figcaption>A refund starts with everything copied from the purchase.</figcaption></figure>
+<p>The expense keeps its amount and gains a <strong>Refunded</strong> line. You can record several part refunds. Paisa offers what is left each time and refuses more than you paid. When all of it is refunded, the button goes away.</p>
+<p>Only expenses have this button. If the purchase is still pending, mark it completed first.</p>
+<div class="example"><p>An order of ₹1,500 has one item worth ₹400 returned. Tap Refund, change 1500 to 400, and save. That order now counts as ₹1,100 of spending in total.</p></div>
+
+<h2 id="tx-delete">Delete, restore and the bin</h2>
+<h3>Delete</h3>
+<p>Open the transaction, tap the bin icon, and confirm with <b class="ui">Delete</b>. It moves to the bin and stops counting everywhere. Refunds linked to a deleted expense go to the bin with it.</p>
+
+<h3>Find the bin and restore</h3>
+<ol class="steps">
+<li>On Transactions, tap <b class="ui">Filters</b>.</li>
+<li>Set <b class="ui">Show</b> to <b class="ui">Bin</b>. The page title changes to “Bin”.</li>
+<li>Tap a transaction, then <b class="ui">Restore</b>.</li>
+</ol>
+<p>It returns with its links and receipts, and the figures update. Refunds deleted together with an expense come back with it. Restoring a refund also restores its expense.</p>
+<p>The bin never empties itself. To leave it, set <b class="ui">Show</b> back to <b class="ui">Completed and pending</b>, or tap <b class="ui">Clear all filters</b>.</p>
+
+<h3>Delete permanently</h3>
+<ol class="steps">
+<li>In the bin, tap <b class="ui">Select</b> and tick the transactions, or tap <b class="ui">Select all</b>.</li>
+<li>Tap <b class="ui">Delete permanently</b> and confirm.</li>
+</ol>
+<div class="note warn"><p>This cannot be undone, and the attached receipts are deleted too. A claim or purchase linked to the transaction is kept but loses the link.</p></div>
+
+<h2 id="tx-list">Read the list</h2>
+<p>The Transactions page shows everything, newest first. On a phone it is grouped by day; on a laptop it is one table. Money in has a plus sign and is green. Money out has a minus. Transfers and card payments have no sign, because the money stays yours. Write-offs have none either.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/transactions.webp" alt="The Transactions page with a search box, Filters button, totals line, sort list, Select button, and transactions grouped by day"><figcaption>The totals line under the search box follows whatever you search or filter.</figcaption></figure>
+<p>The line above the list, such as “202 transactions · ₹2,70,000 in · ₹1,42,787 spent”, covers everything that matches, not only the rows on screen.</p>
+<ul>
+<li><strong>In</strong> is income only. Transfers and refunds are not in it.</li>
+<li><strong>Spent</strong> is spending after refunds and reimbursements.</li>
+<li>Pending items are included in the count but not in the two amounts.</li>
+</ul>
+<p>The list shows 100 at a time. Tap <b class="ui">Show more</b> at the end for the next 100.</p>
+
+<h2 id="tx-search">Search</h2>
+<p>Type in the box at the top. Results narrow as you type, and capital letters do not matter. Search looks in:</p>
+<ul>
+<li>payee, description, notes and tags</li>
+<li>category, and its main category</li>
+<li>account names, on both sides of a transfer</li>
+<li>the date, written as <code>21 Dec 2026</code> or <code>2026-12-21</code></li>
+<li>the amount</li>
+</ul>
+<p>With several words, <strong>every</strong> word must match somewhere in the same transaction, in any order.</p>
+<div class="scroll"><table>
+<tr><th>Type this</th><th>To find</th></tr>
+<tr><td><code>udupi 255</code></td><td>The ₹255 payment to Udupi Canteen</td></tr>
+<tr><td><code>1250</code></td><td>₹1,250 and also ₹1,250.50</td></tr>
+<tr><td><code>1250.50</code></td><td>Exactly ₹1,250.50</td></tr>
+<tr><td><code>groceries 2026-12</code></td><td>Groceries in December 2026</td></tr>
+<tr><td><code>transportation</code></td><td>Its subcategories too, such as Metro and bus</td></tr>
+</table></div>
+<p>Search does not look at the type, the payment method or the names of attached files. Use the filters for the first two.</p>
+
+<h2 id="tx-filters">Filters</h2>
+<p>Tap <b class="ui">Filters</b> to open the panel. Results change as you choose, and all filters work together with the search.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/filters.webp" alt="The filter panel with From, To, Type, Category, Account, Payment method, Minimum amount, Maximum amount, Show, and Clear all filters"><figcaption>Every filter. You can choose one option in each list.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Filter</th><th>What it keeps</th></tr>
+<tr><td>From, To</td><td>Dates in this range, both days included. You can fill in only one.</td></tr>
+<tr><td>Type</td><td>One of the twelve types</td></tr>
+<tr><td>Category</td><td>One category. A main category includes its subcategories.</td></tr>
+<tr><td>Account</td><td>One account, on either side of a transfer. Archived accounts are listed too.</td></tr>
+<tr><td>Payment method</td><td>One method</td></tr>
+<tr><td>Minimum amount, Maximum amount</td><td>Amounts in this range, both ends included</td></tr>
+<tr><td>Show</td><td>Completed and pending, Completed only, Pending only, or Bin</td></tr>
+</table></div>
+<p>The button shows how many filters are on, such as “Filters (2)”. The two dates count as one filter, and so do the two amounts. <b class="ui">Clear all filters</b> also clears the search.</p>
+<p>Filters last until you leave the page. Some places open this page with filters already set: tapping an account, for example, or a spending category on Overview.</p>
+<div class="example"><p>How much went on cabs in November? From 1 Nov, To 30 Nov, Category “Auto and cab”. The totals line gives the answer.</p></div>
+
+<h3>Sort</h3>
+<p>The list above the transactions offers <b class="ui">Newest first</b>, <b class="ui">Oldest first</b>, <b class="ui">Largest first</b> and <b class="ui">Smallest first</b>. When sorted by amount, days are not grouped and each row shows its own date. Money in and money out are ranked together.</p>
+
+<h2 id="tx-select">Change several at once</h2>
+<ol class="steps">
+<li>Search or filter first, so that only what you want is listed.</li>
+<li>Tap <b class="ui">Select</b> and tick transactions, or tap <b class="ui">Select all</b>.</li>
+<li>Choose an action in the bar that stays at the top.</li>
+<li>Tap <b class="ui">Done</b> to leave without doing anything.</li>
+</ol>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/select.webp" alt="Two transactions ticked, with a bar offering Select all, Set category and Delete"><figcaption>The bar stays in view while you scroll and tick.</figcaption></figure>
+<div class="scroll"><table>
+<tr><th>Action</th><th>What it does</th></tr>
+<tr><td>Set category…</td><td>Moves all of them to one category</td></tr>
+<tr><td>Delete</td><td>Moves all of them to the bin</td></tr>
+<tr><td>Restore</td><td>In the bin only: brings them back</td></tr>
+<tr><td>Delete permanently</td><td>In the bin only: removes them for good</td></tr>
+</table></div>
+<p><b class="ui">Set category…</b> needs transactions of one kind: all income, or all expenses, refunds, reimbursements and write-offs. With a transfer or a loan repayment among them it is greyed out.</p>
+<div class="note warn"><p><b class="ui">Select all</b> takes everything that matches, including rows you have not scrolled to. Check the number selected before you delete. Changing the search or a filter clears your ticks.</p></div>
+<p>You cannot change the account, date or tags of several transactions at once. Edit them one by one.</p>
+
+<h2 id="tx-csv">Export CSV</h2>
+<p>A CSV file is a plain table that Excel, Google Sheets and Numbers can open. Use it for your own calculations or to give someone a list.</p>
+<ol class="steps">
+<li>Search or filter to choose what goes in. With no filters, everything outside the bin is exported.</li>
+<li>Tap <b class="ui">Export CSV</b>.</li>
+<li>On an iPhone, choose where to send it in the share sheet. On a computer it is downloaded.</li>
+</ol>
+<p>The file has every matching transaction, in the order shown, not only the first 100. Ticked rows make no difference. It is named like <code>finance-export-2026-12-27.csv</code>.</p>
+<p>The columns are Date, Time, Type, Status, Payee, Description, Category, Subcategory, Account, To account, Payment method, Amount (INR), Interest (INR), Tags and Notes.</p>
+<p>Amounts have a minus when money left the account, so a transfer is negative, as seen from the account it came from. Receipts are not included.</p>
+<div class="note warn"><p>A CSV file is <strong>not encrypted</strong>. Anyone who gets it can read it. It is also not a backup: Paisa cannot read it back in. Use <strong>Backup &amp; settings → Create backup</strong> for that.</p></div>
+
+<h2 id="tx-questions">Common questions</h2>
+<details><summary>It says a transaction is before the opening date of the account. Why?</summary><p>The opening balance already covers everything up to the day you started that account, so an earlier payment would be counted twice. Use a later date, or edit the account and choose an earlier opening date with the balance of that day.</p></details>
+<details><summary>I bought something for a friend. Is it an expense?</summary><p>Record the payment as an Expense and add what you are owed under Cards &amp; loans → Reimbursements. When the friend pays, record it as Reimbursement received. If you handed over cash as a loan, use Borrow or lend instead.</p></details>
+<details><summary>I paid by UPI from my bank. Which account do I choose?</summary><p>The bank account, with UPI as the payment method. Choose a UPI wallet account only if the money was stored in the wallet itself.</p></details>
+<details><summary>Can I split one payment across two categories?</summary><p>There is no split option. Save two transactions, for example ₹700 for Groceries and ₹300 for Personal care.</p></details>
+<details><summary>Can I record a payment in dollars?</summary><p>No. All transactions are in rupees. Enter the rupee amount your bank or card charged.</p></details>
+<details><summary>Does Paisa read my bank messages or UPI app?</summary><p>No. It records only what you enter.</p></details>
+<nav class="next" aria-label="Chapters"><a href="overview.html"><small>Previous</small>The Overview screen, line by line</a><a href="accounts.html"><small>Next</small>Accounts</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How Paisa works: the big picture – Paisa guide</title>
+<meta name="description" content="Why there is no server, which part of the app does each job, and what happens when you open Paisa or tap Save.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>How Paisa works: the big picture</span></nav>
+<main>
+<h1>How Paisa works: the big picture</h1>
+<p class="lead">Why there is no server, which part of the app does each job, and what happens when you open Paisa or tap Save.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#arch-no-server">What “no server” means</a></li><li><a href="#arch-map">Who does each job</a></li><li><a href="#arch-layers">The layers</a></li><li><a href="#arch-save">What happens when you tap Save</a></li><li><a href="#arch-open">What happens when you open the app</a></li><li><a href="#arch-memory">Why everything is in memory while unlocked</a></li><li><a href="#arch-windows">Two windows open at once</a></li><li><a href="#arch-tech">What it is built with</a></li><li><a href="#arch-folders">Map of the source code</a></li><li><a href="#arch-questions">Common questions</a></li></ol></details>
+
+<div class="note key"><p><strong>Paisa has no server.</strong> The “back end”, meaning the part that stores, checks and calculates, runs inside your phone, in the same app as the screens.</p></div>
+<p>This chapter explains the parts, how they fit together, and what happens when you use them. Function and file names are given exactly as they appear in the code, so you can look them up. You can skip them and still follow the story.</p>
+
+<h2 id="arch-no-server">What “no server” means</h2>
+<p>A <strong>server</strong> is a computer on the internet that does work for an app. In a typical finance app, your phone shows the screens and a company's server keeps your records, checks your password and adds up your totals.</p>
+<p>Paisa has two separate things instead:</p>
+<ul>
+<li><strong>The app files.</strong> Screens, styles and program code. They are the same for everyone and contain no personal data. They come from an ordinary web host at <code>https://paisa-e04.pages.dev</code> and are then kept on your device.</li>
+<li><strong>Your data.</strong> It is created on your device, encrypted on your device and stored on your device. There is no code that sends it anywhere.</li>
+</ul>
+<p>The host only hands out files. It has no database and runs no code for Paisa. It can see that a browser asked for the app files, as any website can, but it never receives an amount, a payee or your passphrase.</p>
+<p>Two things in the project guard this:</p>
+<ul>
+<li>A code check (ESLint) rejects direct calls to <code>fetch</code> and <code>XMLHttpRequest</code>, the usual ways for a web page to send data.</li>
+<li>The host sends a security rule with the app, called a Content Security Policy. It tells the browser to let the page connect only to the app's own address, not to any other.</li>
+</ul>
+
+<h2 id="arch-map">Who does each job</h2>
+<p>The jobs of a server still have to be done. This is where each one went.</p>
+<div class="scroll"><table>
+<thead><tr><th>In a normal app</th><th>In Paisa</th></tr></thead>
+<tbody>
+<tr><td>Account and login on a server</td><td>No account. A passphrase unlocks the data on this device</td></tr>
+<tr><td>Password reset by email</td><td>Not possible. Nobody else has the key</td></tr>
+<tr><td>Database in a data centre</td><td>IndexedDB, a database built into the browser</td></tr>
+<tr><td>Server program that handles requests</td><td>Functions in <code>src/services</code></td></tr>
+<tr><td>Server checks what you send</td><td>Schemas and integrity checks on the device</td></tr>
+<tr><td>Server calculates totals</td><td>Functions in <code>src/domain</code></td></tr>
+<tr><td>Company makes backups</td><td>You make them, as an encrypted <code>.lifeos</code> file</td></tr>
+<tr><td>Sync between devices</td><td>None. You move a backup file by hand</td></tr>
+<tr><td>Push notifications</td><td>None. Reminders appear when the app is open</td></tr>
+<tr><td>Bank connection</td><td>None. You enter transactions yourself</td></tr>
+<tr><td>Usage tracking</td><td>None</td></tr>
+</tbody>
+</table></div>
+<div class="note warn"><p>The price of this design is responsibility. If the phone is lost or the browser's storage is cleared, only a backup file can bring your records back.</p></div>
+
+<h2 id="arch-layers">The layers</h2>
+<p>The code is arranged in layers. Each layer has one job and mostly talks to the one below it. Think of a shop: the counter, the clerk, the rule book, the ledger on the desk, the safe, and the room the safe stands in.</p>
+<ol class="flow">
+<li><b>Screens</b> What you see and tap. <code>src/pages</code>, <code>src/components</code></li>
+<li><b>Services</b> Every action that changes something, such as “save” or “move to the bin”. <code>src/services</code></li>
+<li><b>Session (state)</b> Holds the unlocked data and lets one change through at a time. <code>src/state/session.ts</code></li>
+<li><b>Vault</b> Encrypts records and reads or writes them. <code>src/db/vault.ts</code></li>
+<li><b>IndexedDB</b> The browser's database on your device. It holds encrypted rows.</li>
+</ol>
+<p>Two more layers stand beside this chain and are used by several of the steps:</p>
+<ul>
+<li><strong>Domain rules</strong> (<code>src/domain</code>): all the finance logic, such as balances, budgets, due dates and forecasts.</li>
+<li><strong>Validation</strong> (<code>src/validation/schema.ts</code>): the exact shape every record must have.</li>
+</ul>
+
+<h3>Which layer may use which</h3>
+<ul>
+<li><strong>Screens</strong> read the unlocked data from the session, ask the domain rules for figures, and call a service to change records. They do not open the database or encrypt.</li>
+<li><strong>Services</strong> use the session, the database layer and the domain rules. The backup service also uses the encryption code.</li>
+<li><strong>The session</strong> uses the vault, the encryption code and the domain rules.</li>
+<li><strong>The vault</strong> uses the encryption code and validation. It also uses the integrity rules once, after upgrading old data.</li>
+<li><strong>Domain rules</strong> know nothing about screens or storage. They receive data and today's date, and return an answer.</li>
+<li><strong>Encryption</strong> (<code>src/security</code>) uses only what the browser provides.</li>
+</ul>
+<p>There are two small shortcuts. The setup and security screens call the encryption file's check for weak passphrases directly, and the About tab reads the data version number from the database folder. Neither touches your records.</p>
+<p>The layer rule is a convention written in the project's documents. No tool enforces it.</p>
+<h3>Why bother with layers</h3>
+<p>If each screen did its own sums, two screens could show different balances. Here, one function, <code>effects</code> in <code>src/domain/ledger.ts</code>, decides what each type of transaction does to your money. Balances, budgets and reports all rely on it.</p>
+
+<h2 id="arch-save">What happens when you tap Save</h2>
+<p>Suppose you spend ₹250 on lunch. You tap the plus button, type <code>250</code>, choose <strong>Food and dining</strong> and your bank account, and tap <b class="ui">Save</b>.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/add.webp" alt="The Add transaction form with the amount, category, account and date fields and the Save button"><figcaption>One form, <code>TransactionForm.tsx</code>, records every kind of transaction.</figcaption></figure>
+<ol class="flow">
+<li><b>Form</b> Turns what you typed into a record</li>
+<li><b>Validation</b> Checks each field</li>
+<li><b>Records service</b> Receives the record and asks for the change</li>
+<li><b>Mutate</b> Waits its turn, applies the rules for new entries and builds the new version of your data</li>
+<li><b>Integrity check</b> Checks all records together</li>
+<li><b>Ledger recompute</b> Works out every balance again</li>
+<li><b>Vault write</b> Encrypts and saves in one step</li>
+<li><b>Screen</b> Redraws with the new figures</li>
+</ol>
+
+<h3>Step by step, with the real names</h3>
+<ol class="steps">
+<li><strong>The form builds a record.</strong> <code>buildTransaction</code> in <code>transactionDraft.ts</code> collects the fields. <code>parseMoney</code> turns the text “250” into the whole number <code>25000</code>, because Paisa counts in paise.</li>
+<li><strong>The record is validated.</strong> <code>transactionSchema</code> checks it. If the category is missing, you see “Choose a category” by the field, and nothing goes further.</li>
+<li><strong>A duplicate check runs.</strong> <code>likelyDuplicates</code> looks for a very similar entry. If it finds one, you are asked whether to <b class="ui">Save anyway</b>.</li>
+<li><strong>The service is called.</strong> The form calls <code>saveTransactions</code> in <code>src/services/records.ts</code>. A payment of a scheduled due date uses <code>payOccurrence</code> instead, which also refuses to pay the same due date twice.</li>
+<li><strong>The change joins a queue.</strong> <code>mutate</code> in <code>session.ts</code> is the only way to change a record in the open app. It runs one change at a time, so two quick taps cannot mix.</li>
+<li><strong>Rules for new entries run.</strong> <code>assertEntry</code> refuses, for example, a completed transaction dated in the future. The service also stamps the time of the change on the record.</li>
+<li><strong>The record is validated again.</strong> <code>parseRecord</code> uses the same schema. This protects the data even if a form had a mistake.</li>
+<li><strong>A new version of the data is prepared.</strong> <code>applyChanges</code> makes a copy with your lunch in it. The current version stays as it is until the save succeeds.</li>
+<li><strong>Everything is checked together.</strong> <code>newIssues</code> in <code>src/domain/integrity.ts</code> compares before and after. If your change would create a contradiction, it is refused.</li>
+<li><strong>The ledger is recomputed.</strong> <code>computeLedger</code> goes through all transactions once and works out every balance. This happens before saving, so totals that are too large to be exact stop the save.</li>
+<li><strong>The vault writes.</strong> <code>Vault.commit</code> encrypts the record first, then writes it in one database transaction, which either happens completely or not at all.</li>
+<li><strong>The screen updates.</strong> The session publishes the new data. Every open screen that uses it redraws. You see “Expense of ₹250 saved” and the form closes.</li>
+</ol>
+<div class="example"><p>If the account held ₹10,000, the ledger now gives ₹9,750. The figure 9,750 is not saved anywhere. What was saved is one encrypted record saying “₹250, expense, this account, this category, this day”.</p></div>
+<p>If you attached a receipt, it is saved after the transaction, as a separate write for each file. If a file is refused, the transaction itself is still saved and a message tells you what went wrong with the file.</p>
+<details><summary>What if something fails halfway?</summary><p>Before the vault write, nothing has been stored, so nothing needs undoing. During the write, the browser cancels the whole database transaction. The form stays open with your entries, and a message explains the problem.</p></details>
+
+<h2 id="arch-open">What happens when you open the app</h2>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/unlock.webp" alt="The Unlock screen with a passphrase field and an Unlock button"><figcaption>Until you unlock, the app holds none of your records in readable form.</figcaption></figure>
+<ol class="flow">
+<li><b>Load the app files</b> From the copy on the device, or from the web on the first visit</li>
+<li><b>Look for a vault</b> Is there data on this device?</li>
+<li><b>Ask for the passphrase</b> Or show setup if there is none</li>
+<li><b>Turn it into a key</b> Open the vault</li>
+<li><b>Decrypt every record</b> Into memory</li>
+<li><b>Upgrade and check</b> Every record must have the right shape</li>
+<li><b>Compute the ledger</b> All balances at once</li>
+<li><b>Show Overview</b> The app is ready</li>
+</ol>
+<h3>Step by step, with the real names</h3>
+<ol class="steps">
+<li><strong>The page starts.</strong> <code>index.html</code> loads <code>theme.js</code>, which sets light or dark colours before anything is drawn. Then <code>src/main.tsx</code> starts the app and calls <code>startSession</code>.</li>
+<li><strong>Leftovers are cleared.</strong> <code>cleanUpInterruptedBuild</code> marks any half-finished setup or restore for deletion. Your active data is never touched by this.</li>
+<li><strong>The app picks a screen.</strong> <code>activeVaultName</code> looks up which database is in use. <code>App.tsx</code> then shows the setup screen, the <strong>Unlock</strong> screen, or “Storage is not available” if the browser blocks storage.</li>
+<li><strong>You enter the passphrase.</strong> <code>unlock</code> calls <code>Vault.unlock</code>, which turns the passphrase into the key. This is slow on purpose, to slow down anyone guessing.</li>
+<li><strong>Records are decrypted.</strong> <code>Vault.load</code> reads all the tables and decrypts each record.</li>
+<li><strong>Records are checked.</strong> <code>migrate</code> upgrades old data if needed, and <code>parseDataset</code> validates each record.</li>
+<li><strong>The ledger is computed</strong> by <code>computeLedger</code>, and the session's status becomes <code>ready</code>.</li>
+<li><strong>The app appears.</strong> <code>UnlockedApp</code> starts the automatic lock timer (<code>useAutoLock</code>) and shows the page for the current address.</li>
+</ol>
+<p>After you unlock, the app also asks the browser to protect its storage from automatic clearing. The browser may say no.</p>
+<p>If the passphrase is right but some records cannot be read, the app says that part of the data is damaged. You can restore a backup, or choose <b class="ui">Open what is readable</b>, which removes the damaged records for good.</p>
+
+<h2 id="arch-memory">Why everything is in memory while unlocked</h2>
+<p><strong>Memory</strong> is the phone's fast, temporary workspace. <strong>Storage</strong> is where things stay when the app is closed. When you unlock, Paisa decrypts all your records into memory and works from there.</p>
+<h3>Why it is done this way</h3>
+<ul>
+<li><strong>Encrypted fields cannot be searched.</strong> The database cannot find “all food expenses in May” when it only sees scrambled text. The app has to decrypt first.</li>
+<li><strong>Totals are always fresh.</strong> With all records at hand, every figure is worked out from the records themselves.</li>
+<li><strong>The code stays simple.</strong> Finance rules become plain calculations that are easy to test.</li>
+<li><strong>One person's records are small.</strong> A lifetime of entries is little data for a phone.</li>
+</ul>
+<h3>What it costs</h3>
+<ul>
+<li>Unlocking takes longer as records grow, because each one is decrypted.</li>
+<li>Each save checks the complete data and recomputes the balances, so it also grows slowly.</li>
+<li>The design suits tens of thousands of records, not millions.</li>
+<li>While the app is unlocked, your data is readable in the app's memory. That is why it locks itself after a while.</li>
+<li>If the phone closes the app in the background, you have to unlock again. A form you had not saved is lost.</li>
+</ul>
+<p>In a one-off test on a Windows laptop with 10,000 invented transactions, unlocking took about 2 seconds and saving an expense about 0.3 seconds in Chromium. These speeds have not been measured on an iPhone.</p>
+<p><strong>Receipts and documents are the exception.</strong> They are large, so each file stays encrypted in storage and is decrypted only when you open it. Creating a backup also reads the files.</p>
+<p>When you lock the app, the session lets go of the key and all the decrypted records, and the screen goes back to <strong>Unlock</strong>.</p>
+
+<h2 id="arch-windows">Two windows open at once</h2>
+<p>On a laptop you may have Paisa open in two windows. Both use the same stored data, but each one is unlocked separately and has its own copy in memory. Three things keep them from harming each other.</p>
+<ul>
+<li><strong>They talk.</strong> The windows send each other short messages: “changed”, “locked” or “replaced”. The messages contain no financial data. After “changed”, the other window reloads its data.</li>
+<li><strong>They count.</strong> The database has a <em>revision</em> number that goes up by one with each save. If a window tries to save based on an old number, the save is refused. The data is refreshed, and you are asked to try again.</li>
+<li><strong>Forms check freshness.</strong> If a record was changed in another window after you opened its form, the save is refused, so you cannot silently undo the other edit.</li>
+</ul>
+<p>Pressing <b class="ui">Lock</b> locks all windows. The automatic lock closes only the window that was idle, because you may still be using the other one. After a restore, the other windows lock, since their data has been replaced.</p>
+<div class="note warn"><p>This works only between windows of the same browser on the same device. Your iPhone and laptop do not know about each other. On an iPhone, Safari and the Home Screen app also keep separate data.</p></div>
+
+<h2 id="arch-tech">What it is built with</h2>
+<p>These are ready-made, widely used building blocks. The first group runs inside the app on your phone. The second group is used to make and test it.</p>
+<h3>In the app</h3>
+<div class="scroll"><table>
+<thead><tr><th>Technology</th><th>What it does and why</th></tr></thead>
+<tbody>
+<tr><td>React 19</td><td>Draws the screens and redraws them when data changes</td></tr>
+<tr><td>React Router 8</td><td>Connects addresses such as <code>/budgets</code> to screens, so Back works</td></tr>
+<tr><td>React Hook Form 7</td><td>Keeps track of what you type in forms and shows errors by the field</td></tr>
+<tr><td>Zod 4</td><td>Describes the exact shape of each record and rejects anything else</td></tr>
+<tr><td>Dexie 4</td><td>Makes the browser's IndexedDB database easier and safer to use</td></tr>
+<tr><td>Recharts 3</td><td>Draws the line and column charts</td></tr>
+<tr><td>Lucide</td><td>The icons</td></tr>
+<tr><td>Web Crypto</td><td>Encryption built into the browser, so no extra library is needed</td></tr>
+</tbody>
+</table></div>
+<h3>Used to build and test it</h3>
+<div class="scroll"><table>
+<thead><tr><th>Technology</th><th>What it does and why</th></tr></thead>
+<tbody>
+<tr><td>TypeScript 6</td><td>JavaScript with labels for each kind of data. Finds many mistakes before the app runs</td></tr>
+<tr><td>Vite 8</td><td>Packs the source code into a few files for the browser</td></tr>
+<tr><td>Tailwind CSS 4</td><td>Provides the styling: spacing, colours, layout</td></tr>
+<tr><td>vite-plugin-pwa 2</td><td>Makes the site installable and able to work offline</td></tr>
+<tr><td>Vitest and Playwright</td><td>Run the automated tests, for the logic and for the app in real browser engines</td></tr>
+<tr><td>ESLint and Prettier</td><td>Check the code for risky patterns and keep it tidy</td></tr>
+</tbody>
+</table></div>
+<p>A <strong>PWA</strong> (progressive web app) is a website that can be installed like an app and opened without internet. Paisa is one. It is not in the App Store.</p>
+<p>All screens are packed in one bundle on purpose. The device stores every file on the first visit anyway, and a screen can never be missing later when you are offline.</p>
+
+<h2 id="arch-folders">Map of the source code</h2>
+<p>Everything that makes up the app is in the <code>src</code> folder.</p>
+<ul>
+<li><code>main.tsx</code>: the starting point.</li>
+<li><code>App.tsx</code>: chooses between setup, unlock and the app, and lists all pages.</li>
+<li><code>labels.ts</code>: the names you see for stored codes, such as “UPI” for <code>upi</code>.</li>
+<li><code>index.css</code>: colours, fonts and basic styles.</li>
+<li><code>pages/</code>: one file per screen. <code>debts/</code> has the tabs of <strong>Cards &amp; loans</strong>, <code>settings/</code> those of <strong>Backup &amp; settings</strong>.</li>
+<li><code>components/</code>: reusable parts. <code>ui</code> for buttons and fields, <code>forms</code> for the entry forms, <code>charts</code>, <code>layout</code> for the menu, and <code>shared</code> for the rest.</li>
+<li><code>hooks/</code>: small helpers for screens, such as today's date and the automatic lock.</li>
+<li><code>services/</code>: actions. <code>records.ts</code> saves and deletes, <code>backup.ts</code> makes and restores backups, <code>attachments.ts</code> handles files, <code>download.ts</code> hands files to you, and <code>storage.ts</code> asks for storage protection.</li>
+<li><code>state/session.ts</code>: the unlocked session and the queue of changes.</li>
+<li><code>domain/</code>: the finance rules. Money, dates, ledger, budgets, cards, schedules, forecasts, reports, search and integrity.</li>
+<li><code>validation/</code>: the shape of every record, and a check for card numbers.</li>
+<li><code>db/</code>: the encrypted vault, checks on what is read, and data upgrades.</li>
+<li><code>security/crypto.ts</code>: all the encryption.</li>
+<li><code>pwa/</code>: installation and the “new version” notice.</li>
+</ul>
+<p>Outside <code>src</code>, <code>tests/</code> has the automated tests, <code>docs/</code> the technical notes, and <code>public/</code> the icons and the security rules for the host.</p>
+
+<h2 id="arch-questions">Common questions</h2>
+<details><summary>Can the maker of the app see my data?</summary><p>Not with the app as it is. No server receives your data, there is no tracking, and records leave the device only if you export or share a file yourself. But whoever controls the website could publish a changed app. The chapter on protection explains this risk.</p></details>
+<details><summary>What happens if the web address goes offline?</summary><p>If the app is already stored on your device, it keeps opening from there. You would not get updates, and you could not install it on a new device from that address. Your data is not on the host, so it is not affected.</p></details>
+<details><summary>Can my phone and laptop stay in sync?</summary><p>Not automatically. You can move a backup file from one to the other. Restoring replaces everything on the receiving device. It does not merge, so add new entries on one device only.</p></details>
+<details><summary>Could a server be added later?</summary><p>Nothing in the app prepares for it today. Because all changes go through one function, there is a clear place where it could be connected, but it would be a new feature.</p></details>
+<nav class="next" aria-label="Chapters"><a href="settings.html"><small>Previous</small>Settings, security and questions</a><a href="data.html"><small>Next</small>Where your data lives</a></nav>
+</main>
+</body>
+</html>

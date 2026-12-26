@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Where your data lives – Paisa guide</title>
+<meta name="description" content="The database inside your browser, what every record holds, the rules that protect it, and how space, deletion and upgrades work.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Where your data lives</span></nav>
+<main>
+<h1>Where your data lives</h1>
+<p class="lead">The database inside your browser, what every record holds, the rules that protect it, and how space, deletion and upgrades work.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#data-indexeddb">IndexedDB in plain words</a></li><li><a href="#data-databases">The two databases</a></li><li><a href="#data-tables">Every table and what a record holds</a></li><li><a href="#data-money">Money is counted in whole paise</a></li><li><a href="#data-dates">Dates are calendar days in Indian time</a></li><li><a href="#data-ids">Ids and links between records</a></li><li><a href="#data-derived">What is stored and what is calculated</a></li><li><a href="#data-checks">The checks before anything is saved</a></li><li><a href="#data-atomic">All or nothing: how a save is written</a></li><li><a href="#data-bin">Deleting and the bin</a></li><li><a href="#data-versions">Data version and upgrades</a></li><li><a href="#data-eviction">How safe the storage is</a></li><li><a href="#data-limits">Size limits</a></li></ol></details>
+
+<p>Everything you enter in Paisa is kept in a small database on your own device. This chapter opens that database and shows what is inside, what is only calculated, and what stops wrong or half-saved data.</p>
+<div class="note key"><p>In one sentence: Paisa stores the facts you enter, encrypted, and works out every total from them each time.</p></div>
+
+<h2 id="data-indexeddb">IndexedDB in plain words</h2>
+<p>A <strong>database</strong> is an organised store of records. <strong>IndexedDB</strong> is a database that is built into every modern browser, including Safari. A website can use it to keep data on your device, and it works without internet.</p>
+<ul>
+<li>It belongs to one web address in one browser. Other websites cannot read it.</li>
+<li>It stays after you close the app or restart the phone.</li>
+<li>It disappears if you clear the website's data, and the browser may clear it in some cases. See <a href="#data-eviction">how safe the storage is</a>.</li>
+<li>On an iPhone, Safari and the Home Screen app have separate stores. Records entered in one do not appear in the other.</li>
+</ul>
+<p>IndexedDB itself does not encrypt what a website puts in it. Paisa encrypts each record before storing it. The chapter on encryption explains how.</p>
+
+<h2 id="data-databases">The two databases</h2>
+<p>Paisa uses two databases. Think of a small card that says which safe to open, and the safe itself.</p>
+<h3>The registry: <code>finance-registry</code></h3>
+<p>A tiny list that says which vault is in use. It holds no financial data. Its entries are:</p>
+<ul>
+<li><code>active</code>: the vault that opens when you start the app.</li>
+<li><code>building:…</code>: a new vault being written during setup or a restore.</li>
+<li><code>stale:…</code>: an old vault waiting to be deleted.</li>
+</ul>
+<p>This is what makes a restore safe. The backup is written into a second vault and checked. Only then does <code>active</code> switch to it. Until that moment your old data is untouched.</p>
+<h3>The vault: <code>finance-vault-…</code></h3>
+<p>Your data. The name ends in a random code. Inside are 14 tables, which are like labelled drawers:</p>
+<ul>
+<li>12 tables for your records, described <a href="#data-tables">below</a>.</li>
+<li><code>blobs</code>: the contents of your receipts and documents, encrypted. “Blob” is the usual word for a block of file data.</li>
+<li><code>meta</code>: three technical entries. They are the encryption key in locked form with its settings, the revision number that counts saves, and the data version.</li>
+</ul>
+<h3>What one stored row looks like</h3>
+<div class="scroll"><table>
+<thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>A random identity code, readable</td></tr>
+<tr><td><code>iv</code></td><td>A random value used for the encryption, readable but useless alone</td></tr>
+<tr><td><code>data</code></td><td>The whole record, encrypted</td></tr>
+</tbody>
+</table></div>
+<p>Someone looking at the raw database could see the names of the tables, how many rows each has and how big they are. They could not see an amount, name, date or note.</p>
+<h3>Two small things kept elsewhere</h3>
+<ul>
+<li>Your choice of light or dark theme is in the browser's simple <code>localStorage</code>, unencrypted, so that the right colours appear before you unlock.</li>
+<li>The app's own files are in the browser's offline cache. They contain no personal data.</li>
+</ul>
+
+<h2 id="data-tables">Every table and what a record holds</h2>
+<p>The exact definition of every record is in one file, <code>src/validation/schema.ts</code>. The lists below say the same in plain words.</p>
+<p>Every record in every table also has three standard fields: its <strong>id</strong>, the moment it was <strong>created</strong>, and the moment it was last <strong>changed</strong>.</p>
+
+<h3>Settings (<code>settings</code>)</h3>
+<p>One single record with your preferences.</p>
+<ul>
+<li>Default account and default payment method (UPI at first).</li>
+<li>Budget alert levels in percent. At first 50, 75, 90 and 100. You can have 1 to 8 levels.</li>
+<li>Minutes without use before locking (5 at first) and seconds in the background before locking (60 at first).</li>
+<li>After how many days to remind you to back up (7 at first).</li>
+<li>Safe-to-spend choices: based on budget, cash or both, the amount to keep in reserve, whether savings count, and whether bills and card dues are set aside.</li>
+<li>Facts about the last backup (time, size, number of transactions and files) and the time of the last backup check.</li>
+</ul>
+
+<h3>Accounts (<code>accounts</code>)</h3>
+<p>Each place where you hold money, and each credit card.</p>
+<ul>
+<li>Name, and the bank or provider.</li>
+<li>Type: bank account, savings account, cash, UPI wallet, credit card, or investment or other.</li>
+<li>Balance on the opening date, and that date. It can be negative.</li>
+<li>Notes, and whether the account is active or archived.</li>
+<li>Only for credit cards: credit limit, statement day, payment due day and minimum due in percent.</li>
+</ul>
+<p>The current balance is <strong>not</strong> in the record. There is also no field for a card number, and the account form refuses text that looks like a full one.</p>
+<div class="example"><p>A credit card on which you owed ₹500 at the start is stored with an opening balance of −₹500, because it is money you owe.</p></div>
+
+<h3>Categories (<code>categories</code>)</h3>
+<ul>
+<li>Name and icon.</li>
+<li>Kind: spending or income.</li>
+<li>Parent category, if it sits inside another one. Only one level is allowed.</li>
+<li>Type of spending: essential or discretionary (nice to have).</li>
+<li>Whether it is archived.</li>
+</ul>
+<p>Setup creates 31 categories: 24 for spending, including 7 subcategories, and 7 for income.</p>
+
+<h3>Transactions (<code>transactions</code>)</h3>
+<p>Every movement of money. This is the most important table.</p>
+<ul>
+<li><strong>Type.</strong> One of 12: expense, income, transfer, refund, reimbursement received, loan repayment, credit card payment, balance adjustment, deposit paid, deposit returned, borrow or lend, write-off.</li>
+<li><strong>Amount.</strong> Always above zero. The type decides whether money comes in or goes out.</li>
+<li><strong>Date</strong>, and a time if you add one.</li>
+<li><strong>Status:</strong> completed or pending.</li>
+<li><strong>Account</strong>, and the destination account for a transfer or card payment.</li>
+<li><strong>Category</strong>, where the type needs one.</li>
+<li><strong>Direction</strong> (in or out), only for adjustments, borrowing or lending, and loan repayments.</li>
+<li><strong>Interest</strong>, the part of a loan repayment that is interest.</li>
+<li><strong>Payee, description, payment method, tags and notes.</strong></li>
+<li><strong>Links</strong> to a loan, deposit, claim, goal, recurring payment, or the original expense of a refund.</li>
+<li><strong>Due date settled</strong>, if it pays a scheduled payment.</li>
+<li><strong>Deleted at</strong>, filled in while the transaction is in the bin.</li>
+</ul>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/detail.webp" alt="The detail view of one transaction with its amount, date, account, category and other fields"><figcaption>One transaction as you see it. Names such as the account come from linked records.</figcaption></figure>
+
+<h3>Budgets (<code>budgets</code>)</h3>
+<ul>
+<li>Period: weekly, monthly, annual or custom.</li>
+<li>Category, or empty for an overall budget on all spending.</li>
+<li>Start date, and an end date for custom budgets.</li>
+<li>A list of limits, each with the date from which it applies. Raising your limit in June therefore leaves May's result unchanged.</li>
+<li>What happens at the end of a period: start fresh, carry forward what is unused, or carry forward unused and overspent amounts.</li>
+</ul>
+
+<h3>Recurring payments (<code>recurring</code>)</h3>
+<p>Bills, rent, subscriptions, EMIs, insurance, savings and regular income share one table.</p>
+<ul>
+<li>Name, kind, and the type of transaction it creates.</li>
+<li>Expected amount, account and category.</li>
+<li>How often it repeats, including custom steps such as every 45 days.</li>
+<li>First due date, and an end date if there is one. Later due dates are calculated from the first.</li>
+<li>Reminder days, payment method, and status: active, paused or cancelled.</li>
+<li>The due dates you skipped.</li>
+<li>Links to a destination account, loan, deposit or goal.</li>
+<li>For subscriptions: provider, billing currency and price in that currency. These are for information only. Totals use the rupee amount.</li>
+<li>Price history and notes.</li>
+</ul>
+
+<h3>Loans (<code>loans</code>)</h3>
+<ul>
+<li>Name, and the person or lender.</li>
+<li>Direction: you borrowed or you lent.</li>
+<li>Amount already outstanding when you began tracking, and the date.</li>
+<li>Yearly interest rate, instalment, final due date and notes.</li>
+<li>Whether it is closed.</li>
+</ul>
+
+<h3>Deposits (<code>deposits</code>)</h3>
+<ul>
+<li>Name, and who holds the money.</li>
+<li>Amount already paid when you began tracking, and the date.</li>
+<li>When you expect it back, notes, and whether it is closed.</li>
+</ul>
+
+<h3>Claims (<code>claims</code>)</h3>
+<p>Money that someone should pay back to you.</p>
+<ul>
+<li>Who will pay you back, and the kind: work, shared, travel, friend, pending refund or other.</li>
+<li>Amount, date paid, reason, and the date you expect the money.</li>
+<li>A link to the original expense, if you recorded it.</li>
+<li>Whether you gave up on it, and notes.</li>
+</ul>
+
+<h3>Savings goals (<code>goals</code>)</h3>
+<ul>
+<li>Name, kind and priority.</li>
+<li>Target amount and target date.</li>
+<li>Amount already saved at the start, and the account where it is kept.</li>
+<li>A list of amounts you set aside or released, each with a date and a note. These do not move money between accounts.</li>
+<li>Notes, and whether it is archived.</li>
+</ul>
+
+<h3>Purchases (<code>assets</code>)</h3>
+<ul>
+<li>Item, kind, price paid, purchase date and seller.</li>
+<li>The account it was paid from, and a link to the expense. The purchase record alone never counts as spending.</li>
+<li>Warranty in months, or an exact end date that replaces it.</li>
+<li>Serial number, service centre and notes.</li>
+<li>Service history: date, what was done and what it cost.</li>
+</ul>
+
+<h3>Documents and receipts (<code>attachments</code>)</h3>
+<ul>
+<li>File name, file type and size.</li>
+<li>Kind: receipt, invoice, warranty, rent receipt or other.</li>
+<li>What it belongs to: a transaction, purchase, claim, deposit, recurring payment or loan. Or nothing, for a standalone document.</li>
+</ul>
+<p>The file's content is in <code>blobs</code> under the same id. Because the two are separate, the app can list your documents without decrypting each file.</p>
+
+<h2 id="data-money">Money is counted in whole paise</h2>
+<p>Paisa never stores “250.50 rupees”. It stores <code>25050</code> paise.</p>
+<p>The reason is that computers cannot represent many decimal fractions exactly. In most programming languages, 0.1 + 0.2 gives 0.30000000000000004. Over thousands of entries, such errors could make a balance wrong by a paisa. Whole numbers do not have this problem.</p>
+<div class="scroll"><table>
+<thead><tr><th>You type</th><th>Stored</th></tr></thead>
+<tbody>
+<tr><td><code>250</code></td><td>25000</td></tr>
+<tr><td><code>1,250.50</code></td><td>125050</td></tr>
+<tr><td><code>₹99</code></td><td>9900</td></tr>
+<tr><td><code>.5</code></td><td>50</td></tr>
+<tr><td><code>10.555</code></td><td>Refused: a rupee has 100 paise, so at most two decimals</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>The text is converted directly to a whole number by <code>parseMoney</code> in <code>src/domain/money.ts</code>. Rupee signs, commas and spaces are ignored.</li>
+<li>When a calculation must round, such as interest, halves are rounded away from zero, in one single place (<code>mulDiv</code>).</li>
+<li>Amounts are shown with Indian grouping, such as ₹1,00,000. Paise appear only if they are not zero.</li>
+<li>Interest rates are also stored as whole numbers: 10.5% is 1050.</li>
+<li>Accounts and transactions are in rupees only.</li>
+</ul>
+
+<h2 id="data-dates">Dates are calendar days in Indian time</h2>
+<p>A transaction date is stored as plain text for a day, such as <code>2026-03-31</code>. It is not a moment on a world clock.</p>
+<p>This matters because a moment can fall on different days in different countries. If you pay at 1:00 am on 1 April in India, it is still 31 March in London. A moment stored in world time could land in the wrong month. A plain day cannot shift.</p>
+<ul>
+<li><strong>“Today” always means today in India</strong> (<code>Asia/Kolkata</code>), even if the phone is set to another time zone.</li>
+<li><strong>Weeks start on Monday.</strong></li>
+<li><strong>Short months are handled.</strong> A payment due on the 31st falls on the last day of a shorter month and returns to the 31st after it.</li>
+<li><strong>Years from 1900 to 2200</strong> are accepted.</li>
+</ul>
+<p>The “created”, “changed” and “deleted” times are real moments, stored in world time (UTC).</p>
+
+<h2 id="data-ids">Ids and links between records</h2>
+<p>Each new record gets a random id of 36 characters, such as <code>3f2b8c1e-…</code>. It is made on your device by the browser. The chance of getting the same one twice is practically zero, so no central counter is needed. Only the settings record has a fixed id.</p>
+<p>Records point to each other by id. An expense does not contain the word “Groceries”. It contains the id of that category.</p>
+<div class="example"><p>If you rename “Groceries” to “Kitchen”, one record changes. Every old expense shows the new name at once, because all of them point to the same category.</p></div>
+<p>The main links are:</p>
+<ul>
+<li>A transaction points to its accounts, category, loan, deposit, claim, goal, recurring payment, or refunded expense.</li>
+<li>A budget points to a category. A subcategory points to its parent.</li>
+<li>A recurring payment points to accounts, a category, a loan, a deposit or a goal.</li>
+<li>A claim and a purchase can point to the expense.</li>
+<li>A document points to its owner.</li>
+</ul>
+<p>A link to a record that does not exist is not allowed. That is why you cannot delete a loan that still has repayments.</p>
+
+<h2 id="data-derived">What is stored and what is calculated</h2>
+<p>If a total were stored, it could become wrong when you edit an old transaction. So Paisa stores no running totals. It works them out from the records.</p>
+<div class="scroll"><table>
+<thead><tr><th>Always calculated</th><th>From</th></tr></thead>
+<tbody>
+<tr><td>Account balance</td><td>Opening balance and transactions</td></tr>
+<tr><td>Net worth</td><td>Accounts, deposits and loans</td></tr>
+<tr><td>Card dues and available limit</td><td>Card purchases, payments and limit</td></tr>
+<tr><td>Loan and deposit outstanding</td><td>Opening amount and linked transactions</td></tr>
+<tr><td>Claim status</td><td>Claim amount and money received</td></tr>
+<tr><td>Goal progress</td><td>Starting amount, money set aside, linked transfers</td></tr>
+<tr><td>Budget spent and left</td><td>Limits and transactions</td></tr>
+<tr><td>Next due date</td><td>First due date, payments and skipped dates</td></tr>
+<tr><td>Warranty end</td><td>Purchase date and months, unless you set a date</td></tr>
+<tr><td>Safe to spend, forecasts, reports, charts</td><td>All of the above</td></tr>
+</tbody>
+</table></div>
+<div class="example"><p>An account opens with ₹20,000. You record ₹5,000 income and a ₹1,200 expense. The balance shows ₹23,800. If you correct the expense to ₹1,500, the balance becomes ₹23,500 without a separate step.</p></div>
+<p>Transactions in the bin are left out of everything. Pending ones are left out of balances, budgets and spending totals, but safe to spend and the forecasts take them into account.</p>
+
+<h2 id="data-checks">The checks before anything is saved</h2>
+<p>A change passes up to three kinds of check. If one fails, nothing is saved and you see the reason.</p>
+<h3>1. Is the record itself correct?</h3>
+<p>The schema checks each field and how the fields fit together. The same schemas check forms, saves, loading and backups. They refuse, for example:</p>
+<ul>
+<li>an amount of zero or below, or one that is too large</li>
+<li>a date that does not exist, such as 30 February</li>
+<li>an expense without a category or account</li>
+<li>a transfer from an account to itself</li>
+<li>interest that is higher than the repayment</li>
+<li>card details on an account that is not a credit card</li>
+<li>unknown extra fields</li>
+</ul>
+<h3>2. Is the new entry sensible?</h3>
+<p>These rules in <code>src/services/records.ts</code> apply only when you save an entry. They refuse:</p>
+<ul>
+<li>a completed transaction dated in the future (mark it pending instead)</li>
+<li>a loan or deposit entry from before the date you began tracking it</li>
+<li>a completed refund of a purchase that is still pending</li>
+<li>a second payment for a due date that is already paid</li>
+<li>an edit to a record that was changed in another window in the meantime</li>
+</ul>
+<h3>3. Does everything still fit together?</h3>
+<p>The integrity check, <code>findIssues</code> in <code>src/domain/integrity.ts</code>, looks at all records as they would be after the change. It refuses changes that would cause:</p>
+<ul>
+<li>two records with the same id, or a link to a missing record</li>
+<li>a transaction before its account's opening date</li>
+<li>an expense with an income category, or the reverse</li>
+<li>a budget on an income category</li>
+<li>a credit card payment to an account that is not a card</li>
+<li>a subcategory inside another subcategory</li>
+<li>a refund larger than the purchase</li>
+<li>a loan repaid, a deposit returned or a claim settled beyond what is due</li>
+</ul>
+<div class="example"><p>You paid ₹2,000 for shoes and recorded a refund of ₹1,500. If you add another refund of ₹800, the total would be ₹2,300. The save is refused, because refunds cannot exceed the ₹2,000 paid.</p></div>
+<p>Only problems that your change <strong>introduces</strong> are refused. If old data already has a problem, it does not block your other work.</p>
+<details><summary>Can Paisa catch every mistake?</summary><p>No. It can refuse what is impossible, not what is merely wrong. If you type ₹520 for a ₹250 lunch, it will be saved. Compare your balances with your bank from time to time.</p></details>
+
+<h2 id="data-atomic">All or nothing: how a save is written</h2>
+<p>Some actions change several records. Recording a purchase together with its expense creates two. If the phone died between them, you would have half an entry.</p>
+<p>Paisa avoids this with a <strong>transaction</strong> in the database sense: a group of writes that either all happen or none do. This is called an <strong>atomic</strong> write.</p>
+<ol class="flow">
+<li><b>Encrypt</b> All changed records are encrypted first, in memory</li>
+<li><b>Open one transaction</b> For all affected tables</li>
+<li><b>Check the revision</b> Has another window saved something? Then stop</li>
+<li><b>Write and delete</b> All records, and any files</li>
+<li><b>Add one to the revision</b> In the same transaction</li>
+<li><b>Done</b> Or, on any error, nothing is changed</li>
+</ol>
+<p>If the device is full, you see: “This device does not have enough free storage. Nothing was changed; free some space.”</p>
+<p>Receipts that you add in the <strong>Add transaction</strong> form are saved just after the transaction, one by one. Each file and its description are written together.</p>
+
+<h2 id="data-bin">Deleting and the bin</h2>
+<p>Deleting a transaction does not erase it. It gets a “deleted at” time and moves to the bin. This is called a <strong>soft delete</strong>. From then on, no total counts it, but it can come back.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/filters.webp" alt="The filter panel on the Transactions screen, including the Show field"><figcaption>To open the bin, go to Transactions, tap Filters and set Show to Bin.</figcaption></figure>
+<ul>
+<li><strong>Refunds go along.</strong> If you delete an expense, its refunds go to the bin too. Restoring brings them back together.</li>
+<li><strong>Links and receipts are kept</strong> while the transaction is in the bin.</li>
+<li><strong>The bin does not empty itself.</strong> Things stay until you select them there and delete them permanently.</li>
+<li><strong>Permanent deletion</strong> removes the record and its receipts and clears links to it. A purchase or claim that pointed to it stays, without the link.</li>
+<li><strong>Restoring is checked too.</strong> It is refused if it would, for example, pay a due date twice.</li>
+</ul>
+<h3>Other records have no bin</h3>
+<div class="scroll"><table>
+<thead><tr><th>What you delete</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Account or category in use</td><td>Archived, so history keeps its name</td></tr>
+<tr><td>Account or category never used</td><td>Deleted for good</td></tr>
+<tr><td>Loan, deposit, claim, goal, purchase, recurring payment</td><td>Deleted for good, with any attached files. Refused if other records point to it</td></tr>
+<tr><td>Budget</td><td>Deleted for good</td></tr>
+<tr><td>Document or receipt</td><td>Deleted for good</td></tr>
+</tbody>
+</table></div>
+<p>A transaction in the bin still counts as a link. If a loan cannot be deleted, look for its transactions in the bin as well.</p>
+
+<h2 id="data-versions">Data version and upgrades</h2>
+<p>A future version of Paisa may need a new field or a new table. Your existing records must then be converted. This is called a <strong>migration</strong>.</p>
+<p>The vault stores a <strong>data version</strong> number. It is currently <strong>1</strong>, the first one, so no conversion has been needed yet. You can see it in <strong>Backup &amp; settings</strong>, at the bottom of the <strong>About</strong> tab, next to the app version.</p>
+<p>If the number ever goes up, this happens at your next unlock:</p>
+<ol class="steps">
+<li>All records are decrypted into memory.</li>
+<li>Each upgrade step runs in order: version 1 to 2, 2 to 3, and so on.</li>
+<li>The result is checked with the schemas and the integrity check.</li>
+<li>Everything is written back in one transaction. If anything fails, the old data stays as it was.</li>
+</ol>
+<ul>
+<li><strong>Old backups work the same way.</strong> They go through the same steps when you restore them.</li>
+<li><strong>Newer data is refused.</strong> An old version of the app will not guess at data from a newer one. It asks you to update the app.</li>
+</ul>
+
+<h2 id="data-eviction">How safe the storage is</h2>
+<p>Browser storage is reliable day to day, but the browser is in charge of it. It may delete a website's data when the device runs short of space, or when a site has not been opened for a while. This is called <strong>eviction</strong>.</p>
+<p>Paisa asks the browser to protect its data: after setup, after a restore and each time you unlock. The browser can accept or decline.</p>
+<figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/backup.webp" alt="The Backup tab with the Create backup button and the Backup health table"><figcaption>The Backup health table shows whether storage is protected and how much space is used.</figcaption></figure>
+<p>In <strong>Backup &amp; settings</strong>, the <strong>Backup health</strong> table has two lines about this:</p>
+<ul>
+<li><strong>Space used on this device:</strong> the browser's estimate, or “Not reported”.</li>
+<li><strong>Protected from automatic clearing:</strong> Yes, No, or “Not reported by this browser”. If it says No, there is a button <b class="ui">Ask for protection</b>.</li>
+</ul>
+<h3>What removes your data for certain</h3>
+<ul>
+<li>Clearing the website data for Paisa in the browser's settings.</li>
+<li>Resetting or losing the device.</li>
+<li>Restoring a backup, which replaces everything with the contents of the file.</li>
+</ul>
+<div class="note warn"><p>Protection lowers the risk, but it does not remove it. Automatic clearing on a real iPhone has not been tested. Only a backup kept in another place protects you.</p></div>
+<div class="note tip"><p>On an iPhone, add Paisa to the Home Screen first and enter your data there, not in Safari.</p></div>
+
+<h2 id="data-limits">Size limits</h2>
+<p>You are unlikely to meet these limits. They exist so that a mistake or a damaged file cannot upset the app.</p>
+<div class="scroll"><table>
+<thead><tr><th>What</th><th>Limit</th></tr></thead>
+<tbody>
+<tr><td>One amount</td><td>₹1,000 crore</td></tr>
+<tr><td>Names</td><td>120 characters</td></tr>
+<tr><td>Payee, description and other short text</td><td>200 characters</td></tr>
+<tr><td>Service centre</td><td>500 characters</td></tr>
+<tr><td>Notes</td><td>5,000 characters</td></tr>
+<tr><td>Tags</td><td>20 per transaction, 40 characters each</td></tr>
+<tr><td>One receipt or document</td><td>20 MB</td></tr>
+<tr><td>File types</td><td>PDF, JPEG, PNG, WebP</td></tr>
+<tr><td>Amounts set aside</td><td>5,000 per goal</td></tr>
+<tr><td>Skipped due dates</td><td>5,000 per recurring payment</td></tr>
+<tr><td>Services</td><td>500 per purchase</td></tr>
+<tr><td>Limit changes</td><td>1,000 per budget</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Number of records.</strong> There is no fixed limit. The design suits tens of thousands, because all of them are loaded when you unlock.</li>
+<li><strong>Total space.</strong> The browser decides how much the app may use. Receipts take far more space than records.</li>
+<li><strong>Restoring needs extra room.</strong> For a short time the old and the new data are both on the device.</li>
+<li><strong>File types are checked by content.</strong> Renaming a file to <code>.pdf</code> does not make it acceptable. HEIC photos are refused, with advice to use a JPEG or a screenshot.</li>
+</ul>
+<nav class="next" aria-label="Chapters"><a href="architecture.html"><small>Previous</small>How Paisa works: the big picture</a><a href="encryption.html"><small>Next</small>How your data is protected</a></nav>
+</main>
+</body>
+</html>
