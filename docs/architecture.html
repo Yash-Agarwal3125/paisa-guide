@@ -117,7 +117,7 @@
 <li><strong>The screen updates.</strong> The session publishes the new data. Every open screen that uses it redraws. You see “Expense of ₹250 saved” and the form closes.</li>
 </ol>
 <div class="example"><p>If the account held ₹10,000, the ledger now gives ₹9,750. The figure 9,750 is not saved anywhere. What was saved is one encrypted record saying “₹250, expense, this account, this category, this day”.</p></div>
-<p>If you attached a receipt, it is saved after the transaction, as a separate write for each file. If a file is refused, the transaction itself is still saved and a message tells you what went wrong with the file.</p>
+<p>If you attached a receipt, it is saved after the transaction, as a separate write for each file. A large photo is made smaller first. If a file is refused, the transaction itself is still saved and a message tells you what went wrong with the file.</p>
 <details><summary>What if something fails halfway?</summary><p>Before the vault write, nothing has been stored, so nothing needs undoing. During the write, the browser cancels the whole database transaction. The form stays open with your entries, and a message explains the problem.</p></details>
 
 <h2 id="arch-open">What happens when you open the app</h2>
@@ -135,16 +135,17 @@
 <h3>Step by step, with the real names</h3>
 <ol class="steps">
 <li><strong>The page starts.</strong> <code>index.html</code> loads <code>theme.js</code>, which sets light or dark colours before anything is drawn. Then <code>src/main.tsx</code> starts the app and calls <code>startSession</code>.</li>
-<li><strong>Leftovers are cleared.</strong> <code>cleanUpInterruptedBuild</code> marks any half-finished setup or restore for deletion. Your active data is never touched by this.</li>
+<li><strong>Leftovers are cleared.</strong> <code>cleanUpInterruptedBuild</code> marks any half-finished setup, restore or clean-up for deletion. Your active data is never touched by this.</li>
 <li><strong>The app picks a screen.</strong> <code>activeVaultName</code> looks up which database is in use. <code>App.tsx</code> then shows the setup screen, the <strong>Unlock</strong> screen, or “Storage is not available” if the browser blocks storage.</li>
 <li><strong>You enter the passphrase.</strong> <code>unlock</code> calls <code>Vault.unlock</code>, which turns the passphrase into the key. This is slow on purpose, to slow down anyone guessing.</li>
 <li><strong>Records are decrypted.</strong> <code>Vault.load</code> reads all the tables and decrypts each record.</li>
 <li><strong>Records are checked.</strong> <code>migrate</code> upgrades old data if needed, and <code>parseDataset</code> validates each record.</li>
 <li><strong>The ledger is computed</strong> by <code>computeLedger</code>, and the session's status becomes <code>ready</code>.</li>
 <li><strong>The app appears.</strong> <code>UnlockedApp</code> starts the automatic lock timer (<code>useAutoLock</code>) and shows the page for the current address.</li>
+<li><strong>Garbage is collected.</strong> In the background, <code>collectGarbage</code> deletes stored files that no record refers to. It never touches a record. The chapter “Where your data lives” explains it.</li>
 </ol>
 <p>After you unlock, the app also asks the browser to protect its storage from automatic clearing. The browser may say no.</p>
-<p>If the passphrase is right but some records cannot be read, the app says that part of the data is damaged. You can restore a backup, or choose <b class="ui">Open what is readable</b>, which removes the damaged records for good.</p>
+<p>If the passphrase is right but some records cannot be read, the app says that part of the data is damaged. You can restore a backup, or choose <b class="ui">Open what is readable</b>, which removes the damaged records for good, and any file whose own record was lost.</p>
 
 <h2 id="arch-memory">Why everything is in memory while unlocked</h2>
 <p><strong>Memory</strong> is the phone's fast, temporary workspace. <strong>Storage</strong> is where things stay when the app is closed. When you unlock, Paisa decrypts all your records into memory and works from there.</p>
@@ -174,7 +175,7 @@
 <li><strong>They count.</strong> The database has a <em>revision</em> number that goes up by one with each save. If a window tries to save based on an old number, the save is refused. The data is refreshed, and you are asked to try again.</li>
 <li><strong>Forms check freshness.</strong> If a record was changed in another window after you opened its form, the save is refused, so you cannot silently undo the other edit.</li>
 </ul>
-<p>Pressing <b class="ui">Lock</b> locks all windows. The automatic lock closes only the window that was idle, because you may still be using the other one. After a restore, the other windows lock, since their data has been replaced.</p>
+<p>Pressing <b class="ui">Lock</b> locks all windows. The automatic lock closes only the window that was idle, because you may still be using the other one. After a restore or <b class="ui">Clean up now</b>, the other windows lock, since the database has been replaced.</p>
 <div class="note warn"><p>This works only between windows of the same browser on the same device. Your iPhone and laptop do not know about each other. On an iPhone, Safari and the Home Screen app also keep separate data.</p></div>
 
 <h2 id="arch-tech">What it is built with</h2>
@@ -218,7 +219,7 @@
 <li><code>pages/</code>: one file per screen. <code>debts/</code> has the tabs of <strong>Cards &amp; loans</strong>, <code>settings/</code> those of <strong>Backup &amp; settings</strong>.</li>
 <li><code>components/</code>: reusable parts. <code>ui</code> for buttons and fields, <code>forms</code> for the entry forms, <code>charts</code>, <code>layout</code> for the menu, and <code>shared</code> for the rest.</li>
 <li><code>hooks/</code>: small helpers for screens, such as today's date and the automatic lock.</li>
-<li><code>services/</code>: actions. <code>records.ts</code> saves and deletes, <code>backup.ts</code> makes and restores backups, <code>attachments.ts</code> handles files, <code>download.ts</code> hands files to you, and <code>storage.ts</code> asks for storage protection.</li>
+<li><code>services/</code>: actions. <code>records.ts</code> saves and deletes, <code>backup.ts</code> makes and restores backups, <code>attachments.ts</code> handles files, <code>images.ts</code> makes photos smaller, <code>cleanup.ts</code> frees space, <code>download.ts</code> hands files to you, and <code>storage.ts</code> asks for storage protection.</li>
 <li><code>state/session.ts</code>: the unlocked session and the queue of changes.</li>
 <li><code>domain/</code>: the finance rules. Money, dates, ledger, budgets, cards, schedules, forecasts, reports, search and integrity.</li>
 <li><code>validation/</code>: the shape of every record, and a check for card numbers.</li>

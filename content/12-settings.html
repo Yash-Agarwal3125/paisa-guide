@@ -1,13 +1,63 @@
 <!-- title: Settings, security and questions | summary: Every setting explained, what the lock protects, and answers to common questions. -->
-<p>On the iPhone, tap <b class="ui">More</b>, then <b class="ui">Backup &amp; settings</b>. The page has five tabs. On a phone, swipe the row of tabs to reach the last ones.</p>
+<p>On the iPhone, tap <b class="ui">More</b>, then <b class="ui">Backup &amp; settings</b>. The page has six tabs. On a phone, swipe the row of tabs to reach the last ones.</p>
 <table>
 <tr><th>Tab</th><th>What is there</th></tr>
 <tr><td>Backup</td><td>Has its own chapter: “Backup, restore and moving to your laptop”</td></tr>
+<tr><td><a href="#storage">Storage</a></td><td>What takes space, and how to free it</td></tr>
 <tr><td><a href="#security">Security</a></td><td>Automatic lock and passphrase</td></tr>
 <tr><td><a href="#preferences">Preferences</a></td><td>Theme, defaults, alerts and safe spending</td></tr>
 <tr><td><a href="#categories">Categories</a></td><td>Names, icons and types of spending</td></tr>
 <tr><td><a href="#about">About</a></td><td>Installing, how figures work, and the version</td></tr>
 </table>
+
+<h2 id="storage">Storage: keeping the app small</h2>
+<p>This tab shows what takes up space and lets you free it. Most of the work happens by itself, so you rarely need it.</p>
+<figure><img src="img/storage.webp" alt="Storage tab with the cards Space used, Photos, Bin and Automatic clean-up"><figcaption>The Storage tab.</figcaption></figure>
+<h3>How much space to expect</h3>
+<table>
+<tr><th>What</th><th>Typical size</th></tr>
+<tr><td>One record, such as a transaction</td><td>About half a KB, and up to about 1 KB once encrypted and stored</td></tr>
+<tr><td>10,000 transactions</td><td>A few MB, 10 at most</td></tr>
+<tr><td>A phone photo as taken</td><td>2 to 4 MB</td></tr>
+<tr><td>The same photo made smaller</td><td>A few hundred KB</td></tr>
+<tr><td>A PDF</td><td>Its own size. PDFs are not changed.</td></tr>
+</table>
+<div class="example"><p>You attach 20 receipts a month, each a 3 MB photo. In a year that would be about 720 MB. At 300 KB each, it is about 72 MB.</p></div>
+<h3>Space used</h3>
+<ul>
+<li><strong>Photos</strong> and <strong>PDF files</strong>: how many you have and their total size, including those of transactions in the bin.</li>
+<li><strong>Records</strong>: how many there are. They take very little space.</li>
+<li><strong>Everything, with the app itself</strong>: the browser’s own estimate. It is not exact, and it can stay high for a while after you delete something.</li>
+</ul>
+<h3>Photos</h3>
+<p><b class="ui">Make new photos smaller</b> is on at the start. A new photo over 300 KB is then stored as a JPEG with a short side of at most 1,500 pixels. That is enough to read a receipt.</p>
+<p>The smaller copy has no hidden details, such as the place where the photo was taken. The original in your photo library stays as it is.</p>
+<div class="note"><p>A photo that is 300 KB or less, or would shrink by less than a fifth, is stored unchanged. It then <strong>keeps</strong> its hidden details.</p></div>
+<p>Switch it off to store originals. The switch applies to new photos on this device only, and is not in a backup.</p>
+<p><b class="ui">Shrink … already stored</b> appears when you have stored photos over 300 KB. It makes them smaller one by one and shows the progress. Keep the app open until it finishes. If it is interrupted, each photo is either as it was or finished.</p>
+<div class="note warn"><p>Shrinking replaces the full-size photos in Paisa for good. Create a backup first if you may need them.</p></div>
+<p>The button may still be there afterwards, because some photos stay above 300 KB. “These photos are already small enough” means there is nothing more to gain.</p>
+<h3>Bin</h3>
+<p>This card shows how many deleted transactions are in the bin and how large their receipts are. They stay there until you remove them.</p>
+<p><b class="ui">Empty bin</b> asks first, then deletes all of them and their receipts. This cannot be undone. To delete only some, use the bin on the Transactions page.</p>
+<h3>Automatic clean-up</h3>
+<p>When you open and unlock the app, it removes:</p>
+<ul>
+<li>stored files that no record uses any more</li>
+<li>the remains of a setup or restore that was interrupted</li>
+<li>old versions of the app itself.</li>
+</ul>
+<p>It <strong>never</strong> deletes a record, a receipt that belongs to one, or anything in the bin. It also does not shrink photos you have already stored.</p>
+<h3>Clean up now</h3>
+<p>On an iPhone, the app’s database does not get smaller by itself. When you delete something, its space stays reserved for the app and is used for later entries, but it does not go back to the phone.</p>
+<p><b class="ui">Clean up now</b> copies everything into a fresh database, checks the copy, switches to it and deletes the old one. That returns the unused space.</p>
+<ul>
+<li>Your records and passphrase stay the same. The button shows “Copying and checking…”, so keep the app open.</li>
+<li>For a moment it needs <strong>free space for a second copy</strong>. If there is too little, or anything else fails, the present database stays in use.</li>
+<li>At the end you see how much was freed, or only “Clean-up finished” if it was very little or the browser does not say.</li>
+<li>If Paisa is open in another window, that window locks.</li>
+</ul>
+<p>You need it only after deleting a lot. After <b class="ui">Empty bin</b> or shrinking has freed 5 MB or more, the app does this by itself.</p>
 
 <h2 id="security">Security</h2>
 <figure><img src="img/security.webp" alt="Security tab with two lock settings, Lock now and the change passphrase form"><figcaption>The Security tab.</figcaption></figure>
@@ -76,7 +126,7 @@
 <tr><td>Default account</td><td>The account already chosen in a new entry. <strong>Last used</strong> picks the one from your latest entry of the same type.</td></tr>
 <tr><td>Default payment method</td><td>Used for new recurring items and purchases, and for your first entry of each type. After that, a new transaction suggests the method you used last.</td></tr>
 <tr><td>Budget alerts (%)</td><td>When a budget starts to show an alert. See below.</td></tr>
-<tr><td>Remind me to back up after (days)</td><td>1 to 365; 7 at the start. The reminder appears on the Backup tab only.</td></tr>
+<tr><td>Remind me to back up after (days)</td><td>1 to 365; 7 at the start. The reminder appears on the Backup tab and, from 5 transactions, on the Overview.</td></tr>
 <tr><td>Safe spending is based on</td><td>Which limit “safe to spend” uses. See below.</td></tr>
 <tr><td>Always keep in reserve</td><td>Money that is never shown as safe to spend. It is also the reserve line in the forecast.</td></tr>
 <tr><td>Count savings accounts as spendable</td><td>Off at the start, so savings are left alone.</td></tr>
@@ -133,11 +183,12 @@
 <p>To bring one back, tap its pencil, untick <b class="ui">Archived</b> and save. Do this for each subcategory as well.</p>
 
 <h2 id="about">About</h2>
-<figure><img src="img/about.webp" alt="About tab with installation help, rules for figures and the version number"><figcaption>Installation status, the rules behind the figures, and the version.</figcaption></figure>
+<figure><img src="img/about.webp" alt="About tab with the version number, the Check for updates button and installation help"><figcaption>The version, a check for updates, and installation help.</figcaption></figure>
 <ul>
+<li><strong>Version</strong> shows which version is running. <b class="ui">Check for updates</b> asks at once whether there is a newer one, and says so. You do not have to use it: the app also checks each time it starts.</li>
 <li><strong>Install the app</strong> tells you whether it is installed on this device and ready to work without internet. If not, it shows the steps.</li>
 <li><strong>How figures are worked out</strong> lists the main rules in short: when card purchases count, how refunds work, and what net worth includes.</li>
-<li>The last line shows the app version and the data version. Quote both if you ask someone for help.</li>
+<li>The last line shows the data version. Quote it and the app version if you ask someone for help.</li>
 </ul>
 
 <h2 id="faq-money">Questions about your money</h2>
@@ -148,10 +199,12 @@
 <details><summary>Can Paisa read my bank account or SMS messages?</summary><p>No. There is no bank connection and it cannot read messages. You add each payment yourself. In return, nobody else holds your banking details or your spending history.</p></details>
 <details><summary>Can Paisa make payments?</summary><p>No. It only records them. If you mark a bill as paid, no money moves. Pay in your bank or UPI app, then record it here.</p></details>
 <details><summary>Why does “safe to spend” ask for a budget?</summary><p>It normally uses the lower of your budget and your cash, so it needs a monthly budget. Add one, or choose <strong>Cash only</strong> under <a href="#preferences">Preferences</a>.</p></details>
-<details><summary>I deleted something by mistake. Can I get it back?</summary><p>A deleted transaction goes to the bin on the Transactions page, where you can restore it. Other records are deleted for good after you confirm, but the app refuses if a transaction, even one in the bin, still points to it. An older backup may still have it, but restoring replaces everything, including newer entries.</p></details>
+<details><summary>I deleted something by mistake. Can I get it back?</summary><p>A deleted transaction goes to the bin on the Transactions page, where you can restore it until you empty the bin. Other records are deleted for good after you confirm, but the app refuses if a transaction, even one in the bin, still points to it. An older backup may still have it, but restoring replaces everything, including newer entries.</p></details>
 <details><summary>Can I use another currency?</summary><p>No. Every balance and total is in rupees. For a purchase in another currency, enter the rupee amount your bank charged.</p></details>
 
 <h2 id="faq-devices">Questions about devices</h2>
+<details><summary>Will the app fill my phone?</summary><p>Not with normal use. Thousands of entries take only a few MB. Photos take the most, so new ones are made smaller, and leftovers are removed each time you unlock.</p><p>What can grow large is many PDFs, or photos if you chose to keep originals. Look at <a href="#storage">Storage</a> now and then. Backup files you saved to Files take space as well, so delete the oldest ones there.</p></details>
+<details><summary>Do I have to delete the app to get an update?</summary><p>No. Open the app with internet and it downloads a new version by itself. When you see <strong>A new version is ready</strong>, tap <b class="ui">Update now</b> and enter your passphrase.</p><p><strong>Never delete the icon for this, because that can delete your data.</strong> If the notice does not appear, close the app fully and open it again.</p><p>Only a new icon picture or a new name under the icon would need the app to be added again. Do that only after you have made a backup and saved it outside the app.</p></details>
 <details><summary>What if I lose my phone?</summary><p>Your records stay encrypted if Paisa was locked, and it normally locks itself within minutes. On the new phone, install the app and tap <b class="ui">Restore from a backup</b>. You lose what you added after that backup. Without a backup, the records are gone.</p></details>
 <details><summary>Does it work without internet?</summary><p>Yes. After the first visit, everything works offline, including backups and reports. You need internet only for the first visit and for updates. The About tab shows whether the installed app is ready for this.</p></details>
 <details><summary>Can I use it on two phones, or on phone and laptop?</summary><p>Yes, but each has its own separate data and nothing syncs. Add entries on one device only, and copy them to the other with a backup. A restore replaces what was there.</p></details>

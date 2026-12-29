@@ -19,7 +19,7 @@
 <main>
 <h1>Where your data lives</h1>
 <p class="lead">The database inside your browser, what every record holds, the rules that protect it, and how space, deletion and upgrades work.</p>
-<details class="toc"><summary>On this page</summary><ol><li><a href="#data-indexeddb">IndexedDB in plain words</a></li><li><a href="#data-databases">The two databases</a></li><li><a href="#data-tables">Every table and what a record holds</a></li><li><a href="#data-money">Money is counted in whole paise</a></li><li><a href="#data-dates">Dates are calendar days in Indian time</a></li><li><a href="#data-ids">Ids and links between records</a></li><li><a href="#data-derived">What is stored and what is calculated</a></li><li><a href="#data-checks">The checks before anything is saved</a></li><li><a href="#data-atomic">All or nothing: how a save is written</a></li><li><a href="#data-bin">Deleting and the bin</a></li><li><a href="#data-versions">Data version and upgrades</a></li><li><a href="#data-eviction">How safe the storage is</a></li><li><a href="#data-limits">Size limits</a></li></ol></details>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#data-indexeddb">IndexedDB in plain words</a></li><li><a href="#data-databases">The two databases</a></li><li><a href="#data-tables">Every table and what a record holds</a></li><li><a href="#data-money">Money is counted in whole paise</a></li><li><a href="#data-dates">Dates are calendar days in Indian time</a></li><li><a href="#data-ids">Ids and links between records</a></li><li><a href="#data-derived">What is stored and what is calculated</a></li><li><a href="#data-checks">The checks before anything is saved</a></li><li><a href="#data-atomic">All or nothing: how a save is written</a></li><li><a href="#data-bin">Deleting and the bin</a></li><li><a href="#data-space">Garbage collection and compaction</a></li><li><a href="#data-versions">Data version and upgrades</a></li><li><a href="#data-eviction">How safe the storage is</a></li><li><a href="#data-limits">Size limits</a></li></ol></details>
 
 <p>Everything you enter in Paisa is kept in a small database on your own device. This chapter opens that database and shows what is inside, what is only calculated, and what stops wrong or half-saved data.</p>
 <div class="note key"><p>In one sentence: Paisa stores the facts you enter, encrypted, and works out every total from them each time.</p></div>
@@ -40,7 +40,7 @@
 <p>A tiny list that says which vault is in use. It holds no financial data. Its entries are:</p>
 <ul>
 <li><code>active</code>: the vault that opens when you start the app.</li>
-<li><code>building:…</code>: a new vault being written during setup or a restore.</li>
+<li><code>building:…</code>: a new vault being written during setup, a restore or a clean-up.</li>
 <li><code>stale:…</code>: an old vault waiting to be deleted.</li>
 </ul>
 <p>This is what makes a restore safe. The backup is written into a second vault and checked. Only then does <code>active</code> switch to it. Until that moment your old data is untouched.</p>
@@ -61,9 +61,10 @@
 </tbody>
 </table></div>
 <p>Someone looking at the raw database could see the names of the tables, how many rows each has and how big they are. They could not see an amount, name, date or note.</p>
-<h3>Two small things kept elsewhere</h3>
+<h3>Three small things kept elsewhere</h3>
 <ul>
 <li>Your choice of light or dark theme is in the browser's simple <code>localStorage</code>, unencrypted, so that the right colours appear before you unlock.</li>
+<li>Your choice to keep photos at full size, if you made it, is there too.</li>
 <li>The app's own files are in the browser's offline cache. They contain no personal data.</li>
 </ul>
 
@@ -320,7 +321,7 @@
 <ul>
 <li><strong>Refunds go along.</strong> If you delete an expense, its refunds go to the bin too. Restoring brings them back together.</li>
 <li><strong>Links and receipts are kept</strong> while the transaction is in the bin.</li>
-<li><strong>The bin does not empty itself.</strong> Things stay until you select them there and delete them permanently.</li>
+<li><strong>The bin does not empty itself.</strong> Things stay until you select them there and delete them permanently, or tap <b class="ui">Empty bin</b> on the <b class="ui">Storage</b> tab.</li>
 <li><strong>Permanent deletion</strong> removes the record and its receipts and clears links to it. A purchase or claim that pointed to it stays, without the link.</li>
 <li><strong>Restoring is checked too.</strong> It is refused if it would, for example, pay a due date twice.</li>
 </ul>
@@ -336,6 +337,34 @@
 </tbody>
 </table></div>
 <p>A transaction in the bin still counts as a link. If a loan cannot be deleted, look for its transactions in the bin as well.</p>
+
+<h2 id="data-space">Garbage collection and compaction</h2>
+<p>Two different jobs keep the database small. One removes files nobody needs. The other gives the freed space back to the device.</p>
+<h3>Garbage collection: files without a record</h3>
+<p><strong>Garbage collection</strong> means finding and removing what nothing refers to any more. Here that is an encrypted file in <code>blobs</code> whose document record is gone. Normally both are deleted together, so there is rarely anything to find. It can happen when a damaged record had to be removed.</p>
+<ul>
+<li><code>collectGarbage</code> in <code>src/state/session.ts</code> runs after every unlock, in the background.</li>
+<li><code>Vault.removeOrphans</code> compares the ids of the stored files with the document records and deletes the files that are left over.</li>
+<li>It uses the same revision check as a save. If another window has saved something since, nothing is deleted, so a file just added there is safe.</li>
+<li>It never deletes a record. Files of transactions in the bin still have their record, so they stay.</li>
+<li>If it fails, nothing is lost. The next unlock tries again.</li>
+</ul>
+<p>Half-finished vaults from an interrupted setup, restore or clean-up are removed separately, when the app starts.</p>
+<h3>Compaction: a fresh database file</h3>
+<p>WebKit, the engine of Safari, does not make a database file smaller when things are deleted. The space is only reused inside the file. <strong>Compaction</strong> solves this by moving everything into a new file, as a restore does.</p>
+<ol class="flow">
+<li><b>Create</b> A new vault with the same key and passphrase, marked <code>building:…</code></li>
+<li><b>Copy</b> Rows and files are copied as they are, still encrypted</li>
+<li><b>Check</b> Every file is compared byte by byte, and every record of the copy is decrypted and validated</li>
+<li><b>Check the revision</b> Has another window saved something? Then stop</li>
+<li><b>Switch</b> <code>active</code> now points to the new vault</li>
+<li><b>Delete</b> The old vault is removed in the background</li>
+</ol>
+<p>The code is <code>Vault.compactCopy</code> and <code>compact</code>. It runs when you tap <b class="ui">Clean up now</b>, and by itself after <b class="ui">Empty bin</b> or shrinking photos has freed 5 MB or more.</p>
+<p>It needs room for a second copy for a moment. If anything fails before the switch, the copy is thrown away and the old vault stays in use.</p>
+<h3>Smaller photos</h3>
+<p><code>shrinkPhoto</code> in <code>src/services/images.ts</code> draws a photo over 300 KB again as a JPEG, with a short side of at most 1,500 pixels and quality 0.8. Location and other hidden details are not carried over.</p>
+<p>The result is used only if it is at least a fifth smaller. Otherwise the original is stored unchanged.</p>
 
 <h2 id="data-versions">Data version and upgrades</h2>
 <p>A future version of Paisa may need a new field or a new table. Your existing records must then be converted. This is called a <strong>migration</strong>.</p>
@@ -381,7 +410,7 @@
 <tr><td>Service centre</td><td>500 characters</td></tr>
 <tr><td>Notes</td><td>5,000 characters</td></tr>
 <tr><td>Tags</td><td>20 per transaction, 40 characters each</td></tr>
-<tr><td>One receipt or document</td><td>20 MB</td></tr>
+<tr><td>One receipt or document</td><td>20 MB, before a photo is made smaller</td></tr>
 <tr><td>File types</td><td>PDF, JPEG, PNG, WebP</td></tr>
 <tr><td>Amounts set aside</td><td>5,000 per goal</td></tr>
 <tr><td>Skipped due dates</td><td>5,000 per recurring payment</td></tr>
@@ -392,7 +421,7 @@
 <ul>
 <li><strong>Number of records.</strong> There is no fixed limit. The design suits tens of thousands, because all of them are loaded when you unlock.</li>
 <li><strong>Total space.</strong> The browser decides how much the app may use. Receipts take far more space than records.</li>
-<li><strong>Restoring needs extra room.</strong> For a short time the old and the new data are both on the device.</li>
+<li><strong>Restoring and cleaning up need extra room.</strong> For a short time the old and the new data are both on the device. See <a href="#data-space">compaction</a>.</li>
 <li><strong>File types are checked by content.</strong> Renaming a file to <code>.pdf</code> does not make it acceptable. HEIC photos are refused, with advice to use a JPEG or a screenshot.</li>
 </ul>
 <nav class="next" aria-label="Chapters"><a href="architecture.html"><small>Previous</small>How Paisa works: the big picture</a><a href="encryption.html"><small>Next</small>How your data is protected</a></nav>

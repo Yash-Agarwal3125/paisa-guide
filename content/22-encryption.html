@@ -75,7 +75,7 @@
 </tbody>
 </table>
 <div class="example"><p>They could learn that you have 1,240 transactions, 3 loans and a file of about 2 MB. They could not learn who the loans are with, how much they are, or what the file shows.</p></div>
-<p>Your light or dark theme choice is also stored unencrypted, because the app needs it before you unlock. The browser's own history can show which screens you opened and, if you followed a link from a chart, account or card to its transactions, the dates or the random category or account id in the address.</p>
+<p>Your light or dark theme choice is also stored unencrypted, because the app needs it before you unlock. So is the choice to keep photos at full size. The browser's own history can show which screens you opened and, if you followed a link from a chart, account or card to its transactions, the dates or the random category or account id in the address.</p>
 
 <h2 id="enc-lock">Locking</h2>
 <p>Tap <b class="ui">Lock now</b> in <b class="ui">Backup &amp; settings</b>, <b class="ui">Security</b>, or <b class="ui">Lock</b> under <b class="ui">More</b> (on a laptop, in the side menu). This locks every open window of the app in that browser.</p>
@@ -135,7 +135,7 @@
 <ol class="steps">
 <li>If you have a recent backup, choose <b class="ui">Restore from a backup instead</b>. This is the best way.</li>
 <li>Without one, tap <b class="ui">Open what is readable</b> and confirm.</li>
-<li>The app opens every healthy record, permanently removes the damaged ones, and tells you how many were lost in each table.</li>
+<li>The app opens every healthy record, permanently removes the damaged ones, and tells you how many were lost in each table. A file whose own record was lost is removed too.</li>
 <li>Compare your balances with your bank, then create a backup.</li>
 </ol>
 <p>If the damaged record was your settings, they return to the starting values.</p>
@@ -149,6 +149,7 @@
 <ul>
 <li>Receipts and documents are encrypted with the same data key, each with its own nonce and label.</li>
 <li>PDF, JPEG, PNG and WebP are accepted, up to 20 MB each. HEIC photos are refused.</li>
+<li>A photo over 300 KB is normally stored as a smaller JPEG. That copy does not contain hidden details such as the location. A photo stored unchanged keeps them.</li>
 <li>The app looks at the first bytes of the file to decide its type. It does not trust the name. A web page renamed to "bill.pdf" is refused.</li>
 <li>Names are cleaned: folders, invisible characters and wrong endings are removed.</li>
 <li>The type is checked again each time a file is opened.</li>

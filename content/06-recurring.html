@@ -14,7 +14,7 @@
 </table>
 <p>Upcoming is grouped into <strong>Overdue</strong>, <strong>Due today</strong> and <strong>Coming up</strong>. A monthly bill can appear twice, because two due dates can fall within 45 days.</p>
 <figure><img src="img/recurring.webp" alt="The Upcoming tab with a list of payments, each with its date, amount, a skip icon and a Pay or Received button"><figcaption>Upcoming: the date on the left, the buttons on the right.</figcaption></figure>
-<p>The other three tabs list schedules, not dates. Each row shows the next due date, how often it repeats and the kind.</p><p>If it is not monthly, the row also shows what it costs a month.</p>
+<p>The other three tabs list schedules, not dates. Each row shows the next due date, how often it repeats and the kind. If that date has passed unpaid, the row says “Was due” instead of “Next”.</p><p>If it is not monthly, the row also shows what it costs a month.</p>
 <figure><img src="img/schedules.webp" alt="The All schedules tab listing each recurring item with its next date, frequency, kind and amount"><figcaption>All schedules, with the next one due first.</figcaption></figure>
 
 <h2 id="recurring-add">Add a schedule</h2>
@@ -159,6 +159,8 @@
 <p>Dates that passed during the pause are skipped. Anything that was already overdue before the pause is still owed.</p>
 <div class="example"><p>Your gym is due on the 5th. You pause it on 20 March and resume on 10 June. April, May and June are skipped. The next date is 5 July.</p></div>
 
+<p>You can edit a schedule while it is paused, for example to enter a new price. Dates that have passed since you paused it stay skipped, also after you resume.</p>
+
 <h3>Why Delete is missing</h3>
 <p>Once a payment has been recorded, the schedule is part of your history. This is true even if that payment is in the bin. Cancel the schedule instead.</p>
 
@@ -207,7 +209,7 @@
 <li>Under Files, tap <b class="ui">Attach rent receipt or agreement</b>.</li>
 <li>Choose one or more files. They are saved at once.</li>
 </ol>
-<p>Files can be PDF, JPG, PNG or WebP, up to 20 MB each. For other kinds of schedule the button is called <b class="ui">Attach file</b>.</p>
+<p>Files can be PDF, JPG, PNG or WebP, up to 20 MB each. Large photos are made smaller when you add them. For other kinds of schedule the button is called <b class="ui">Attach file</b>.</p>
 <p>These files belong to the schedule as a whole. To keep a receipt with one month’s payment, use <b class="ui">Attach receipt</b> in the form when you tap <b class="ui">Pay</b>.</p>
 <p>Both also appear under <b class="ui">Documents</b>. Files attached to the rent schedule have the kind “Rent receipt”, so you can filter for them there.</p>
 

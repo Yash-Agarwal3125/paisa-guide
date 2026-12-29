@@ -95,13 +95,17 @@
 <table>
 <tr><th>Rule</th><th>Detail</th></tr>
 <tr><td>Types</td><td>PDF, JPG, PNG and WebP</td></tr>
-<tr><td>Size</td><td>Up to 20 MB for each file</td></tr>
+<tr><td>Size</td><td>Up to 20 MB for each file, measured before a photo is made smaller</td></tr>
 <tr><td>How many</td><td>You can choose several at once</td></tr>
 <tr><td>Not accepted</td><td>HEIC photos, Word or Excel files, videos, ZIP files, empty files</td></tr>
 </table>
 <p>The app looks at the content of a file, not its name. Renaming another kind of file to ".pdf" does not work.</p>
 <p>HEIC is a photo format that iPhones use. If one is refused, take a screenshot of the photo and attach that, or share the photo as a JPEG.</p>
-<p>Unusual characters in a file name are cleaned up, and very long names are shortened. The content is not changed. Images are not made smaller.</p>
+<p>Unusual characters in a file name are cleaned up, and very long names are shortened. The content of a PDF is never changed.</p>
+<h3>Photos are made smaller</h3>
+<p>A phone photo is often 2 to 4 MB. A photo over 300 KB is stored as a smaller JPEG, usually a few hundred KB, with a short side of at most 1,500 pixels. A receipt stays readable.</p>
+<p>Hidden details, such as where the photo was taken, are left out of the smaller copy. A photo that is small already, or would hardly shrink, is stored as it is, with its hidden details.</p>
+<p>The original in your photo library is not touched. To store full-size photos instead, switch off <b class="ui">Make new photos smaller</b> under <b class="ui">Backup &amp; settings</b>, <b class="ui">Storage</b>.</p>
 
 <h2 id="docs-attach">Attach to a record, or store alone</h2>
 <p>A file can belong to one record, or stand on its own.</p>
@@ -151,7 +155,7 @@
 <tr><th>If you delete</th><th>Its files</th></tr>
 <tr><td>A purchase, loan, deposit, reimbursement or recurring payment</td><td>Are deleted with it</td></tr>
 <tr><td>A transaction (moved to the bin)</td><td>Are kept, marked "(in bin)"</td></tr>
-<tr><td>A transaction from the bin, for good</td><td>Are deleted with it</td></tr>
+<tr><td>A transaction from the bin, for good, or all with <b class="ui">Empty bin</b></td><td>Are deleted with it</td></tr>
 </table>
 <p>An older backup still contains the files you had when you made it.</p>
 
@@ -160,7 +164,7 @@
 <p>So the files on your iPhone do not appear on your laptop by themselves. Clearing the app's data or losing the device means losing them, unless you have a backup.</p>
 <h3>Files are inside your backups</h3>
 <p>A backup made with <b class="ui">Create backup</b> contains every record, setting and file, all encrypted. Restoring it brings the files back, still attached to their records.</p>
-<p>Many large photos make a large backup. To keep it small, attach a screenshot or a PDF instead of a full-size photo.</p>
+<p>Photos and PDFs make up most of a backup. New photos are made smaller by themselves. For full-size photos you added earlier, use <b class="ui">Shrink … already stored</b> under <b class="ui">Backup &amp; settings</b>, <b class="ui">Storage</b>. PDFs keep their size.</p>
 <div class="note tip"><p>The plain exports are different. A spreadsheet or JSON export does not contain the files themselves. Only a backup does.</p></div>
 
 <h2 id="docs-questions">Common questions</h2>

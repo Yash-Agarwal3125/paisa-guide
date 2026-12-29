@@ -44,6 +44,7 @@
 <tr><td>App files</td><td>Public, the same for everyone. Replaced by an update.</td></tr>
 <tr><td>Database</td><td>Your records and receipts, encrypted. Not touched by an app update.</td></tr>
 <tr><td>Theme choice</td><td>Only “light”, “dark” or “system”, once you have chosen one.</td></tr>
+<tr><td>Photo choice</td><td>Only the word “original”, if you chose to keep full-size photos.</td></tr>
 </tbody>
 </table>
 
@@ -90,7 +91,8 @@
 <ul>
 <li>When you return to an app that has stayed open, it looks for a new version at most once an hour.</li>
 <li>If you have two windows open and update one, the other says “The app was updated in another window” and offers <b class="ui">Reload</b>. It does not reload by itself.</li>
-<li>An update replaces the app's files, not your records.</li>
+<li>An update replaces the app's files, not your records. The files of the old version are then removed.</li>
+<li>You never have to delete the app or its icon to update. Deleting the icon can delete your records.</li>
 <li>Without internet, the check fails silently and you keep using the version you have.</li>
 </ul>
 <div class="note tip"><p>Make a backup before you accept an update. You are unlikely to need it, but it takes a minute.</p></div>
@@ -110,6 +112,7 @@
 </tbody>
 </table>
 <p>The iPhone takes its Home Screen icon from a separate picture made for Apple devices.</p>
+<p>An update does not change the picture or name already on your Home Screen. For those alone you would have to add the app again, and only after making a backup. Everything else updates by itself.</p>
 <ol class="steps">
 <li>Open <code>https://paisa-e04.pages.dev</code> in Safari.</li>
 <li>Tap <b class="ui">Share</b>, then <b class="ui">Add to Home Screen</b>, then <b class="ui">Add</b>.</li>
@@ -193,13 +196,13 @@
 <tr><td><strong>Browser</strong> (end to end)</td><td>A robot opens the finished app, taps, types and checks what appears.</td></tr>
 </tbody>
 </table>
-<p>There are <strong>403 unit and integration tests</strong>. All of them passed in the last recorded full run, on 26 December 2026.</p>
+<p>There are <strong>429 unit and integration tests</strong>. All of them passed before version 1.1.0 was published, on 29 December 2026.</p>
 <p>The browser tests use two browser engines. An <strong>engine</strong> is the part of a browser that runs and draws a page.</p>
 <ul>
-<li><strong>Chromium</strong>, the engine of Chrome and Edge, at laptop size. 43 tests passed in that run.</li>
-<li><strong>WebKit</strong>, the engine family behind Safari, at iPhone 14 size (390 × 844). 19 tests passed in that run.</li>
+<li><strong>Chromium</strong>, the engine of Chrome and Edge, at laptop size. 45 tests passed in that run.</li>
+<li><strong>WebKit</strong>, the engine family behind Safari, at iPhone 14 size (390 × 844). 20 tests passed in that run.</li>
 </ul>
-<p>Those results are from before the current release. After the release of 27 December 2026, a further 23 browser tests passed on the live site.</p>
+<p>After that release, a further 26 browser tests passed on the live site.</p>
 <p>The WebKit number is smaller because checks that do not depend on the engine, or need a tool that only Chromium has, run once in Chromium. They are reported as skipped, not as passed.</p>
 <h3>Examples of what they check</h3>
 <ul>
@@ -245,7 +248,7 @@
 <ol class="steps">
 <li>See what is out of date with <code>npm outdated</code>, and known security problems with <code>npm audit --omit=dev</code>.</li>
 <li>Install the small updates.</li>
-<li>Run <code>npm run check</code>. It checks the code, runs the 403 tests and makes a build.</li>
+<li>Run <code>npm run check</code>. It checks the code, runs all the unit and integration tests and makes a build.</li>
 <li>Run <code>npm run build</code> and then <code>npm run test:e2e</code> for the browser tests.</li>
 <li>Make a backup on each device, then push to <code>main</code>.</li>
 <li>Open the app, accept the update and look at a few screens.</li>
@@ -256,7 +259,7 @@
 <details><summary>Does the app use mobile data?</summary><p>Very little. It downloads the app once, about 1.3 MB or less, and again when there is an update. Recording and viewing use none.</p></details>
 <details><summary>What if Cloudflare is down?</summary><p>An app that is already installed keeps working from its stored copy. Only a first visit or an update has to wait.</p></details>
 <details><summary>Do my iPhone and laptop stay in step?</summary><p>No. Each device has its own database. You move records with a backup file, and restoring replaces everything on that device. Use one device for entering data.</p></details>
-<details><summary>I do not see the new version. What can I do?</summary><p>Check that you are online, close the app fully and open it twice. The first opening downloads the version, and the second can use it.</p></details>
+<details><summary>I do not see the new version. What can I do?</summary><p>Check that you are online, close the app fully and open it again. It downloads the version in the background and then shows the notice. If you close it before that, the next opening can use the new version directly.</p><p>Do not delete the icon. That can delete your records.</p></details>
 
 <h2 id="host-glossary">Glossary</h2>
 <ul>

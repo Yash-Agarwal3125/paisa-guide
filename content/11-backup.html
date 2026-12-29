@@ -12,7 +12,7 @@
 <li>your categories and settings;</li>
 <li>every receipt, invoice and other document you attached.</li>
 </ul>
-<p>Two things are not in it: your passphrase, and the light or dark theme, which each device remembers for itself.</p>
+<p>Three things are not in it: your passphrase, the light or dark theme, and the choice to make new photos smaller. Each device remembers the last two for itself.</p>
 <p>The file is <strong>encrypted</strong>. That means it is scrambled so that only someone with its passphrase can read it. Without the passphrase, a person can see only its name, its size, and how many attachments it has and how large they are.</p>
 
 <h2 id="backup-passphrase">The backup passphrase</h2>
@@ -30,7 +30,7 @@
 <ol class="steps">
 <li>On the Backup tab, tap <b class="ui">Create backup</b>.</li>
 <li>Enter the <b class="ui">Backup passphrase</b> and type it again under <b class="ui">Repeat passphrase</b>. The eye icon shows what you typed.</li>
-<li>Tap <b class="ui">Create backup</b>. The button shows “Encrypting and checking…”. Keep the app open until it is done.</li>
+<li>Tap <b class="ui">Create backup</b>. The button shows “Encrypting and checking…”. Keep the app open until it is done. The window cannot be closed while it works.</li>
 <li>Look at the summary, then save or share the file.</li>
 </ol>
 <figure><img src="img/create-backup.webp" alt="Create backup dialog with fields for the backup passphrase and its repetition"><figcaption>Choose the passphrase for this file.</figcaption></figure>
@@ -47,6 +47,7 @@
 <li>The app then says “Backup recorded”. The dialog stays open, so you can tap <b class="ui">Share</b> again and send a second copy elsewhere.</li>
 </ol>
 <p>If you cancel the share sheet, the backup is not recorded. There is also a <b class="ui">Save file</b> button, but Home Screen apps on the iPhone do not always handle downloads well, so prefer <b class="ui">Share</b>.</p>
+<p>Above 100 MB the app adds a hint, because an iPhone has to load a shared file into memory completely. If sharing closes the app, use <b class="ui">Save file</b>, and shrink the photos on the <b class="ui">Storage</b> tab.</p>
 <h3>On Windows</h3>
 <ol class="steps">
 <li>Click <b class="ui">Save file</b>. The file goes to your downloads folder.</li>
@@ -61,14 +62,15 @@
 <tr><th>Line</th><th>What it tells you</th></tr>
 <tr><td>Last backup</td><td>When you last created and saved one</td></tr>
 <tr><td>Last restore check</td><td>When you last tested a file with <b class="ui">Check a backup file</b></td></tr>
-<tr><td>Last backup size</td><td>Mostly receipts. A sudden drop is worth a look.</td></tr>
+<tr><td>Last backup size</td><td>Mostly receipts. A sudden drop is worth a look, unless you have just shrunk photos or emptied the bin.</td></tr>
 <tr><td>Transactions</td><td>Entries now, without the bin</td></tr>
 <tr><td>Documents</td><td>Attached files now</td></tr>
 <tr><td>Space used on this device</td><td>Storage used by the app, as the browser reports it</td></tr>
 <tr><td>Protected from automatic clearing</td><td>See <a href="#storage">storage protection</a></td></tr>
 </table>
 <p>A notice appears at the top of the tab when you have no backup, or when the last one is too old. The limit is 7 days unless you change it under <b class="ui">Preferences</b>.</p>
-<div class="note warn"><p>This reminder appears <strong>only on the Backup tab</strong>. It is not on the Overview, and the app sends no notifications. Set a repeating reminder in your phone’s own Reminders app.</p></div>
+<p>Once you have 5 transactions, the same reminder also appears on the Overview, unless four more urgent ones are there already.</p>
+<div class="note warn"><p>You see it only when you open the app, because Paisa sends no notifications. Set a repeating reminder in your phone’s own Reminders app.</p></div>
 
 <h2 id="check">Checking a backup file</h2>
 <p>This proves that a file you saved can really be restored. It changes nothing in the app.</p>
@@ -90,7 +92,7 @@
 <li>Read the summary. Check the <strong>Created</strong> date above all, so that you do not restore an old file by mistake.</li>
 <li>Tap <b class="ui">Restore this backup</b>.</li>
 <li>Type <code>REPLACE</code> in capital letters. The button stays off until you do. This stops an accidental tap from wiping your records.</li>
-<li>Tap <b class="ui">Replace with backup</b> and wait for “Backup restored and verified”.</li>
+<li>Tap <b class="ui">Replace with backup</b> and wait for “Backup restored and verified”. The window cannot be closed until then.</li>
 </ol>
 <figure><img src="img/restore-summary.webp" alt="Restore a backup screen on a new device, showing a verified backup with its date, net worth and record counts"><figcaption>You see what is in the file before anything is replaced.</figcaption></figure>
 <h3>On a new or empty device</h3>
@@ -106,6 +108,7 @@
 <li><b>Switch</b> Only now does the app use the new copy and delete the old one.</li>
 </ol>
 <p>If any step fails, your existing data stays as it was. This needs enough free space for both copies for a short time.</p>
+<p>An older backup brings its full-size photos back. You can shrink them afterwards on the <b class="ui">Storage</b> tab.</p>
 
 <h3>Which passphrase applies afterwards</h3>
 <table>
@@ -179,7 +182,7 @@
 <p>If the app still opens, simply create a new backup with a passphrase you have written down. The old file cannot be opened. An older backup may use a passphrase you still know.</p>
 <h3>The app says stored data is damaged</h3>
 <p>The message is “Your passphrase is correct, but part of the data stored on this device is damaged.” If you have a recent backup, restore it. That is the best answer.</p>
-<p>If not, tap <b class="ui">Open what is readable</b>. The app removes the damaged records for good, opens the rest, and tells you how many were lost. Then compare your balances with the bank and create a backup at once.</p>
+<p>If not, tap <b class="ui">Open what is readable</b>. The app removes the damaged records for good, opens the rest, removes files whose own record was lost, and tells you how many were lost. Then compare your balances with the bank and create a backup at once.</p>
 <h3>The app shows the welcome screen, as if it were new</h3>
 <p>The browser’s data was cleared, or you opened Paisa in a different place. First check that you are in the usual app: Safari and the Home Screen app keep separate data, and so do Edge and Chrome. If it is the right one, do not set up again. Tap <b class="ui">Restore from a backup</b>.</p>
 <h3>You have a new phone</h3>
