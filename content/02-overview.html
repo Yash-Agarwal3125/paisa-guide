@@ -1,7 +1,8 @@
 <!-- title: The Overview screen, line by line | summary: Every figure on the first screen, exactly what goes into it, and how to read the charts. -->
 <p>The Overview answers three questions. What do I have? What can I spend today? What needs my attention?</p>
 <p>This chapter follows the screen from top to bottom, as it appears on a phone. The figures in the pictures are invented.</p>
-<figure><img src="img/overview.webp" alt="The top of the Overview: a dark green card with net worth and available balance, a card with the amount that is safe to spend today, and a list of four reminders."><figcaption>The first screen: net worth, today's allowance and reminders.</figcaption></figure>
+<p>Some figures and fields have a small ⓘ beside them. Tap it for a short explanation. Tap anywhere else to close it.</p>
+<figure><img src="img/overview.webp" alt="The top of the Overview: a dark green card with net worth and available balance, a card with the amount that is safe to spend today, a card with the money owed to you, and the first reminders, each with a cross to hide it."><figcaption>The first screen: net worth, today's allowance, who owes you, and reminders.</figcaption></figure>
 
 <h2 id="ov-rules">Five rules behind every figure</h2>
 <ul>
@@ -107,9 +108,31 @@
 <details><summary>It shows ₹0. Have I run out of money?</summary><p>Not necessarily. Either you have already spent today's share, or one of the two limits is used up. Open the calculation to see which line is large. An overdue bill or a high card balance is a common cause.</p></details>
 <details><summary>Why is it so much lower than my available balance?</summary><p>Available balance includes savings and ignores bills and card dues. Safe to spend does the opposite at first, and then shares the rest over the days left.</p></details>
 
+<h2 id="ov-owed">Owed to you</h2>
+<p>While anyone owes you money for a bill or a reimbursement, a card titled “Owed to you”, with the total, appears above the reminders. When all is paid, the card goes away.</p>
+<ul>
+<li>It shows up to four people, the largest amount first. If there are more, it says how many.</li>
+<li>Each row shows what that person still owes, with what it was for and the date. Several payments for one person are added up.</li>
+<li>Tap a row, or <b class="ui">View all</b>, to open Reimbursements under Cards and loans.</li>
+<li>Money you lent as a loan is not on this card.</li>
+<li>None of it is in your net worth until it arrives.</li>
+</ul>
+<div class="example"><p>You split a ₹1,200 dinner with Ravi and Meera, ₹400 each. The card says “Owed to you: ₹800”. Ravi pays, and it says ₹400.</p></div>
+
 <h2 id="ov-reminders">Reminders</h2>
-<p>Below the allowance is a list of things that need attention. It shows up to <strong>four</strong>, with the most urgent first. If nothing needs attention, the list is not there.</p>
-<p>Tap a reminder to open the section where you can deal with it. You cannot dismiss one. It goes away when the cause does, and any others waiting then move up.</p>
+<p>Below these cards is a list of things that need attention, the most urgent first. It shows <strong>four</strong> at first. If there are more, tap <b class="ui">Show all</b>, and <b class="ui">Show fewer</b> to close them again. If nothing needs attention, the list is not there.</p>
+<p>Tap a reminder to open the section where you can deal with it. A task goes away by itself once it is done, for example when you record the bill.</p>
+<p>Each one also has a <strong>×</strong> to hide it for now:</p>
+<table>
+<thead><tr><th>Kind</th><th>Hidden</th></tr></thead>
+<tbody>
+<tr><td>A task: bill, card, money owed, loan, deposit or backup</td><td>Until tomorrow</td></tr>
+<tr><td>Any other remark, including budgets</td><td>For a week</td></tr>
+</tbody>
+</table>
+<p>Hiding works on that device only and changes no record.</p>
+<div class="note warn"><p>Paisa sends no push notifications. Nothing reaches your phone while the app is closed.</p></div>
+<p>You can also show the number of waiting tasks on the app’s icon. It is off at first. See “Number on the app icon” in the Settings chapter.</p>
 <table>
 <thead><tr><th>Icon</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -127,7 +150,7 @@
 <tr><td>A bill is due</td><td>From the number of days before that you set on the item (3 at first)</td><td>Blue, amber on the day, red when late</td></tr>
 <tr><td>Income or a repayment to you is expected</td><td>The same</td><td>Blue, amber when late</td></tr>
 <tr><td>A card bill is due</td><td>While any of the last statement is unpaid</td><td>Blue, amber within 7 days, red when late</td></tr>
-<tr><td>Someone still owes you</td><td>A reimbursement is past its expected date</td><td>Amber</td></tr>
+<tr><td>Someone still owes you</td><td>A split share or reimbursement is past its expected date. One notice for each person</td><td>Amber</td></tr>
 <tr><td>A loan is past its due date</td><td>After its final due date, if anything is left</td><td>Red if you owe it, amber if you lent it</td></tr>
 <tr><td>A deposit is due back</td><td>From 30 days before the expected date</td><td>Blue, amber when late</td></tr>
 </tbody>
@@ -154,11 +177,12 @@
 <tbody>
 <tr><td>A subscription costs more than before</td><td>For 90 days after you change its price upwards</td><td>Blue</td></tr>
 <tr><td>A warranty ends soon</td><td>In its last 30 days</td><td>Amber</td></tr>
+<tr><td>Money was set aside for a goal</td><td>For 7 days after a finished budget puts money into it</td><td>Green</td></tr>
 <tr><td>No expenses recorded</td><td>After 5 days without one</td><td>Blue</td></tr>
 <tr><td>You have no backup yet, or the last one is old</td><td>From 5 transactions, when there is no backup or the last is 7 days old or more</td><td>Amber</td></tr>
 </tbody>
 </table>
-<div class="note tip"><p>The backup reminder comes after all other amber ones, so on a busy day it may not fit among the four. The <b class="ui">Backup</b> tab always shows it. You can change the 7 days under <b class="ui">Backup &amp; settings</b>, <b class="ui">Preferences</b>.</p></div>
+<div class="note tip"><p>The backup reminder comes after all other amber ones, so on a busy day you may need <b class="ui">Show all</b> to see it. The <b class="ui">Backup</b> tab always shows it. You can change the 7 days under <b class="ui">Backup &amp; settings</b>, <b class="ui">Preferences</b>.</p></div>
 
 <h2 id="ov-period">Your month in four figures</h2>
 <p>The next card has its own row of periods at the top. Swipe the row sideways to see them all.</p>

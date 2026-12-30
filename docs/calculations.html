@@ -52,7 +52,7 @@
 <div class="scroll"><table>
 <thead><tr><th>Type</th><th>What changes</th></tr></thead>
 <tbody>
-<tr><td><strong>Expense</strong></td><td>Account down. Spending up.</td></tr>
+<tr><td><strong>Expense</strong></td><td>Account down. Spending up. With change returned: paying account down by what you gave, the other up by the change, spending up by the price.</td></tr>
 <tr><td><strong>Income</strong></td><td>Account up. Income up.</td></tr>
 <tr><td><strong>Transfer</strong></td><td>One account down, the other up by the same amount. Nothing else.</td></tr>
 <tr><td><strong>Refund</strong></td><td>Account up. Spending <strong>down</strong> in the category you choose. Not income.</td></tr>
@@ -196,22 +196,24 @@
 <p>The field <b class="ui">At the end of each period</b> decides what happens to the difference:</p>
 <ul>
 <li><b class="ui">Start fresh each period</b>: nothing is carried.</li>
-<li><b class="ui">Carry forward unused amount</b>: money left over is added to the next period. Overspending is forgotten.</li>
-<li><b class="ui">Carry forward unused and overspent amounts</b>: overspending also reduces the next period.</li>
+<li><b class="ui">Carry forward what is left</b>: a share of the money left over is added to the next period. Overspending is forgotten.</li>
+<li><b class="ui">Carry forward what is left or overspent</b>: overspending also reduces the next period, all of it.</li>
 </ul>
+<div class="note key"><p>Carried on = money left × share to carry</p><p>Set aside in the goal = money left − carried on</p></div>
+<p>The goal line applies only if you chose a goal. With ₹1,000 left and 30%, ₹300 is carried and ₹700 goes to the goal. The example below carries 100%.</p>
 <div class="example"><p>A food budget of ₹5,000 a month. You spend ₹4,000 in April and ₹6,500 in May. By 21 June you have spent ₹3,000.</p></div>
 <div class="scroll"><table>
 <thead><tr><th>Choice</th><th>Available in June</th><th>Remaining</th></tr></thead>
 <tbody>
 <tr><td>Start fresh</td><td>₹5,000</td><td>₹2,000 (60% used)</td></tr>
-<tr><td>Carry unused</td><td>₹5,000</td><td>₹2,000 (60% used)</td></tr>
-<tr><td>Carry both</td><td>₹4,500</td><td>₹1,500 (66.7% used)</td></tr>
+<tr><td>Carry what is left</td><td>₹5,000</td><td>₹2,000 (60% used)</td></tr>
+<tr><td>Carry left or overspent</td><td>₹4,500</td><td>₹1,500 (66.7% used)</td></tr>
 </tbody>
 </table></div>
 <p>With either carrying choice, April leaves ₹1,000, so May has ₹6,000 available. You spend ₹6,500, which is ₹500 too much. Only the last choice takes that ₹500 out of June.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/budget-history.webp" alt="The history of a budget showing earlier periods and how much of each was used"><figcaption>Past periods keep the limit they had at the time.</figcaption></figure>
 <ul>
-<li><strong>Changing the limit</strong> applies from the start of the current period. Earlier periods keep their old limit.</li>
+<li><strong>Changing the limit or the end-of-period rules</strong> applies from the start of the current period. Earlier periods keep theirs. Changing the category or start date works past periods out again.</li>
 <li><strong>Which budget counts for the month?</strong> If you have a monthly budget for all spending, that one is used. Otherwise the monthly category budgets are added up. A subcategory budget inside a budgeted main category is not added twice.</li>
 <li>If earlier overspending has used up everything available, the budget shows as 100% used.</li>
 </ul>

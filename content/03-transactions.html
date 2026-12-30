@@ -29,8 +29,8 @@
 <p>The form changes with the type, so you only see fields that apply. Fields marked “(optional)” can stay empty.</p>
 
 <h3>Type</h3>
-<p><b class="ui">Expense</b>, <b class="ui">Income</b> and <b class="ui">Transfer</b> are buttons at the top. The nine rarer types are in the <b class="ui">Other type…</b> list below them.</p>
-<p>For every type except Expense and Income, one line under the list says what it does. <a href="#tx-types">All twelve are explained below</a>.</p>
+<p><b class="ui">Expense</b>, <b class="ui">Income</b>, <b class="ui">Transfer</b> and <b class="ui">Split</b> are buttons at the top. The nine rarer types are in the <b class="ui">Other type…</b> list below them.</p>
+<p>For every type except Expense and Income, one line under the list says what it does. <a href="#tx-types">All twelve are explained below</a>. <a href="#tx-split">Split</a> is not a thirteenth type: it is saved as an Expense.</p>
 
 <h3>Amount</h3>
 <p>Rupees, with up to two decimals for paise. <code>1250</code>, <code>1,250.50</code> and <code>₹99</code> are all accepted.</p>
@@ -116,6 +116,8 @@
 <table>
 <tr><th>What happened</th><th>Type to use</th></tr>
 <tr><td>You bought or paid for something</td><td><a href="#tx-expense">Expense</a></td></tr>
+<tr><td>You paid a bill for several people</td><td><a href="#tx-split">Split</a></td></tr>
+<tr><td>You paid one way and got change another way</td><td><a href="#tx-change">Expense, with change</a></td></tr>
 <tr><td>You earned money</td><td><a href="#tx-income">Income</a></td></tr>
 <tr><td>You moved your own money</td><td><a href="#tx-transfer">Transfer</a></td></tr>
 <tr><td>A shop gave money back</td><td><a href="#tx-refund">Refund</a></td></tr>
@@ -139,6 +141,63 @@
 </table>
 <div class="example"><p>You have ₹20,000 in the bank and pay ₹600 for groceries. The bank shows ₹19,400, and Groceries goes up by ₹600.</p></div>
 
+<h2 id="tx-change">Change that comes back another way</h2>
+<p>Use this when you pay one way and the change comes back another way, such as cash out and UPI back.</p>
+<ol class="steps">
+<li>Choose <b class="ui">Expense</b> and fill in the form as usual. <b class="ui">Amount</b> is the price. <b class="ui">Account</b> is what you paid from.</li>
+<li>Tick <b class="ui">Got change back another way</b>.</li>
+<li>In <b class="ui">You gave</b>, enter what you handed over. It must be more than the amount.</li>
+<li>In <b class="ui">Change came into</b>, check the account that received the change.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<div class="example"><p>An item costs ₹450. You give ₹500 in cash and get ₹50 back by UPI.</p><p>Cash goes down by ₹500. The bank goes up by ₹50. Spending is ₹450.</p></div>
+<ul>
+<li>The tick box also works with Split.</li>
+<li>It appears only if you have another active account that is not a credit card.</li>
+<li>The details of the transaction show a <b class="ui">Change</b> line.</li>
+</ul>
+
+<h2 id="tx-split">Split a bill</h2>
+<p>Use Split when you pay the whole bill and others will pay you back their share.</p>
+<figure><img src="img/split.webp" alt="The form with Split chosen, an amount of 1500, and three people with ₹375 each. Below: your share ₹375, to get back ₹1,125, and a reminder date."><figcaption>A ₹1,500 bill shared by four. You paid, three people owe you.</figcaption></figure>
+<ol class="steps">
+<li>Tap <b class="ui">Split</b> at the top of the form.</li>
+<li>Enter the whole bill in <b class="ui">Amount</b>, and the category and account as usual.</li>
+<li>Under <b class="ui">Who owes you</b>, type each person’s name. Tap <b class="ui">Add person</b> for more. Do not add yourself.</li>
+<li>Check the shares. They are equal by default, counting you. Or type the amounts yourself.</li>
+<li>Check <b class="ui">Remind me if not paid by</b>. It starts at 7 days after the date of the bill.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<div class="example"><p>A ₹1,200 dinner with Ravi and Meera. Each share is ₹400. The form shows your share and the amount to get back, ₹800.</p></div>
+<ul>
+<li>If the bill does not divide exactly, the odd paise are yours.</li>
+<li>Together the others cannot owe more than the bill.</li>
+<li>After you type a share, <b class="ui">Split equally</b> puts equal shares back.</li>
+<li>The whole bill counts as spending on the day you pay it.</li>
+</ul>
+
+<h3>When someone pays you back</h3>
+<ol class="steps">
+<li>On Transactions, tap the bill to open it.</li>
+<li>Tap <b class="ui">Paid</b> beside the person.</li>
+<li>A “Money received from” form opens, already filled in. Check the account and date. For a part payment, lower the amount.</li>
+<li>Tap <b class="ui">Save</b>.</li>
+</ol>
+<figure><img src="img/split-detail.webp" alt="The details of a ₹1,500 bill. Below: Split, 1 of 3 paid back. Rahul has paid back; Priya and Aman each have a Paid button."><figcaption>One of three has paid. Tap Paid beside the next person.</figcaption></figure>
+<p>This saves a new transaction and settles only that person. The bill in the list shows, for example, “1 of 3 paid back”.</p>
+<p>The money lowers your spending on the day it arrives. It is not income.</p>
+<div class="example"><p>Ravi pays ₹400. Your ₹1,200 dinner now costs you ₹800, and only Meera still owes you.</p></div>
+
+<h3>Change a split later</h3>
+<ul>
+<li>Open the bill and tap <b class="ui">Edit</b> to change names, shares or the reminder date.</li>
+<li>If you change the bill’s amount, the saved shares stay. Tap <b class="ui">Split equally</b> to divide again.</li>
+<li>You cannot remove a person who has already paid something back.</li>
+<li>Removing someone asks first. The expense stays.</li>
+<li>What is still owed also shows on Overview, under “Owed to you”, and under Cards and loans, Reimbursements.</li>
+<li>Deleting the bill hides what is owed. Restoring it brings it back. Deleting it <strong>permanently</strong> cancels what was owed.</li>
+</ul>
+
 <h2 id="tx-income">Income</h2>
 <p>New money you earned or were given: salary, stipend, freelance work, bank interest, a gift.</p>
 <table>
@@ -156,7 +215,7 @@
 <tr><td>Spending</td><td>No change</td></tr>
 <tr><td>Income</td><td>No change</td></tr>
 </table>
-<figure><img src="img/transfer.webp" alt="The form with Transfer chosen, an amount of 5000, From account, To account, Date, Towards goal and Payment method"><figcaption>A transfer needs two different accounts and no category.</figcaption></figure>
+<figure><img src="img/transfer.webp" alt="The form with Transfer chosen, an amount of 250, From account, To account, Date, Towards goal and Payment method"><figcaption>A transfer needs two different accounts and no category.</figcaption></figure>
 <p>If you have savings goals, <b class="ui">Towards goal</b> links the transfer to one, and the goal’s progress goes up. If the money leaves the goal’s own account, it counts as a withdrawal and progress goes down.</p>
 <div class="example"><p>You withdraw ₹2,000 at an ATM: transfer ₹2,000 from Salary account to Cash. When you then pay ₹150 for a chai and snack, record that as an Expense from Cash.</p></div>
 
@@ -180,6 +239,7 @@
 <p>If you are tracking the amount under <strong>Cards &amp; loans → Reimbursements</strong>, pick it in <b class="ui">Settles claim</b>. What they still owe you goes down. You cannot receive more than the claim is for.</p>
 <p>Easier still, open the claim there and tap <b class="ui">Money received</b>. The form then opens with the person and the amount filled in. The category is filled in too if the claim is linked to the original expense.</p>
 <div class="example"><p>You pay ₹1,800 for a dinner for three and record it as an Expense. Two friends send you ₹1,200. Record that as Reimbursement received, in Food and dining. Your spending on the dinner ends up at ₹600.</p></div>
+<p>If you record the bill as a <a href="#tx-split">Split</a>, the Paid button fills this in for you.</p>
 
 <h2 id="tx-card">Credit card payment</h2>
 <p>Paying your card bill from a bank account.</p>
@@ -297,7 +357,7 @@
 <li>Tap <b class="ui">Delete permanently</b> and confirm.</li>
 </ol>
 <p>To delete everything in the bin at once, open <b class="ui">Backup &amp; settings</b>, <b class="ui">Storage</b>, and tap <b class="ui">Empty bin</b>.</p>
-<div class="note warn"><p>This cannot be undone, and the attached receipts are deleted too. A claim or purchase linked to the transaction is kept but loses the link.</p></div>
+<div class="note warn"><p>This cannot be undone, and the attached receipts are deleted too. A purchase linked to the transaction is kept but loses the link. A claim linked to it, including each share of a split, also loses the link and is marked as not coming.</p></div>
 
 <h2 id="tx-list">Read the list</h2>
 <p>The Transactions page shows everything, newest first. On a phone it is grouped by day; on a laptop it is one table. Money in has a plus sign and is green. Money out has a minus. Transfers and card payments have no sign, because the money stays yours. Write-offs have none either.</p>
@@ -377,7 +437,8 @@
 <li>On an iPhone, choose where to send it in the share sheet. On a computer it is downloaded.</li>
 </ol>
 <p>The file has every matching transaction, in the order shown, not only the first 100. Ticked rows make no difference. It is named like <code>finance-export-2026-12-27.csv</code>.</p>
-<p>The columns are Date, Time, Type, Status, Payee, Description, Category, Subcategory, Account, To account, Payment method, Amount (INR), Interest (INR), Tags and Notes.</p>
+<p>The columns are Date, Time, Type, Status, Payee, Description, Category, Subcategory, Account, To account, Payment method, Amount (INR), Interest (INR), Change returned (INR), Tags and Notes.</p>
+<p>With change returned, Amount is what you spent, such as -450.00, and the ₹50 is in its own column.</p>
 <p>Amounts have a minus when money left the account, so a transfer is negative, as seen from the account it came from. Receipts are not included.</p>
 <div class="note warn"><p>A CSV file is <strong>not encrypted</strong>. Anyone who gets it can read it. It is also not a backup: Paisa cannot read it back in. Use <strong>Backup &amp; settings → Create backup</strong> for that.</p></div>
 

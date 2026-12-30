@@ -30,7 +30,7 @@
 <p><b class="ui">Kept in</b> does two things. It fills in the destination when you transfer money to the goal.</p><p>It also lets Paisa recognise a withdrawal, as explained below.</p>
 
 <h2 id="goals-ways">Three ways to add money</h2>
-<p>A goal’s total is the sum of three things: what was already saved, what you set aside, and transfers linked to the goal.</p>
+<p>A goal’s total is the sum of three things: what was already saved, what you set aside, and transfers linked to the goal. Money a budget puts in by itself counts as set aside.</p>
 <table>
 <tr><th>Way</th><th>Does money move?</th><th>Use it when</th></tr>
 <tr><td>Already saved</td><td>No</td><td>You had savings before you added the goal.</td></tr>
@@ -73,7 +73,7 @@
 <p>A transfer marked as pending does not count towards the goal until it is completed.</p>
 
 <h3>Save every month</h3>
-<p>Add a schedule under <b class="ui">Recurring</b> with the kind <b class="ui">Saving</b>, and choose the goal in <b class="ui">Towards goal</b>. Paisa then reminds you.</p><p>The goal grows each time you confirm a transfer with <b class="ui">Pay</b>, not by itself.</p>
+<p>Add a schedule under <b class="ui">Recurring</b> with the kind <b class="ui">Saving</b>, and choose the goal in <b class="ui">Towards goal</b>. Paisa then reminds you.</p><p>The goal grows each time you confirm a transfer with <b class="ui">Pay</b>. A schedule never adds money by itself.</p>
 
 <h2 id="goals-release">Take money out of a goal</h2>
 <h3>Release money you set aside</h3>
@@ -90,6 +90,17 @@
 <div class="example"><p>The emergency fund is kept in Savings and stands at ₹56,000.</p><p>You transfer ₹6,000 from Savings to your bank, with <b class="ui">Towards goal</b> set to the fund. It now shows ₹50,000.</p></div>
 <p>This works only if <b class="ui">Kept in</b> is the account the money leaves. Otherwise every linked transfer is added.</p>
 <div class="note warn"><p>An ordinary expense does not lower a goal, even if you pay it from the goal’s account.</p><p>After buying the laptop, release the amount or archive the goal.</p></div>
+
+<h2 id="goals-budget">Money from a budget’s leftover</h2>
+<p>A budget can put what is left into a goal by itself. In the budget, choose the goal in <b class="ui">Put the rest towards</b>. See the Budgets chapter.</p>
+<ul>
+<li>The goal’s details list it as “Left from”, with the budget and period.</li>
+<li>It is a set-aside amount: no money moves between accounts.</li>
+<li>If you also move it at your bank, record the transfer <strong>without</strong> choosing the goal, or it counts twice.</li>
+<li>Tap <b class="ui">Remove</b> beside it to take it out. It stays removed.</li>
+<li>An archived goal receives nothing.</li>
+</ul>
+<div class="example"><p>Your food budget leaves ₹1,000 and carries 30%. On the 1st, ₹700 appears in the Laptop goal.</p></div>
 
 <h2 id="goals-monthly">The monthly amount needed</h2>
 <p>When a goal has a target date, its card says, for example, “About ₹6,000 a month reaches it on time.” The sum is:</p>

@@ -7,7 +7,7 @@
 <tr><td><a href="#security">Security</a></td><td>Automatic lock and passphrase</td></tr>
 <tr><td><a href="#preferences">Preferences</a></td><td>Theme, defaults, alerts and safe spending</td></tr>
 <tr><td><a href="#categories">Categories</a></td><td>Names, icons and types of spending</td></tr>
-<tr><td><a href="#about">About</a></td><td>Installing, how figures work, and the version</td></tr>
+<tr><td><a href="#about">About</a></td><td>The user guide, installing, how figures work, and the version</td></tr>
 </table>
 
 <h2 id="storage">Storage: keeping the app small</h2>
@@ -133,6 +133,15 @@
 <tr><td>Set aside upcoming bills</td><td>On at the start. Bills due this month are taken off first.</td></tr>
 <tr><td>Set aside credit card dues</td><td>On at the start. What you owe on cards is taken off your cash.</td></tr>
 </table>
+<h3 id="pref-badge">Number on the app icon</h3>
+<p>Under “Reminders” on the Preferences tab is a switch, <b class="ui">Number on the app icon</b>. It is off at first. It shows how many bills, repayments and other tasks are waiting.</p>
+<ul>
+<li>On iPhone, turning it on asks you to allow notifications. It is used only for the number.</li>
+<li>The number is updated only while Paisa is open. A closed app keeps the last number.</li>
+<li>Tasks you have hidden for now are not counted.</li>
+<li>The switch is not shown on a device or browser that cannot do this.</li>
+<li>There are no push notifications.</li>
+</ul>
 <h3>Budget alerts</h3>
 <p>Enter whole percentages separated by commas, such as <code>50, 75, 90, 100</code>. You can have 1 to 8 of them, each from 1 to 500.</p>
 <p>When a budget passes one, a badge such as “Passed 75%” appears on the Budgets page and a note may appear on the Overview. These are messages inside the app. The app never sends a notification to your phone.</p>
@@ -185,6 +194,7 @@
 <h2 id="about">About</h2>
 <figure><img src="img/about.webp" alt="About tab with the version number, the Check for updates button and installation help"><figcaption>The version, a check for updates, and installation help.</figcaption></figure>
 <ul>
+<li><strong>User guide</strong> opens this guide in the browser. It needs internet.</li>
 <li><strong>Version</strong> shows which version is running. <b class="ui">Check for updates</b> asks at once whether there is a newer one, and says so. You do not have to use it: the app also checks each time it starts.</li>
 <li><strong>Install the app</strong> tells you whether it is installed on this device and ready to work without internet. If not, it shows the steps.</li>
 <li><strong>How figures are worked out</strong> lists the main rules in short: when card purchases count, how refunds work, and what net worth includes.</li>
@@ -212,7 +222,7 @@
 <details><summary>Can I use Face ID?</summary><p>Not to unlock Paisa itself. It opens only with your passphrase. Your password manager may offer to fill in the passphrase for you, and that can use Face ID.</p></details>
 <details><summary>I forgot my passphrase. Can it be reset?</summary><p>No, by design. If a reset were possible, someone else could use it too. If you have a backup and know its passphrase, tap <b class="ui">Restore from a backup instead</b> on the lock screen.</p></details>
 <details><summary>What does “A new version is ready” mean?</summary><p>An improved version of the app has been downloaded. Finish what you are typing, then tap <b class="ui">Update now</b>. The app reloads and asks for your passphrase. Your records are kept. <b class="ui">Later</b> hides the message for now.</p><p>“The app was updated in another window” means the same for a second open window. Click <b class="ui">Reload</b> there.</p></details>
-<details><summary>Does the app remind me with notifications?</summary><p>No. Bills, budgets and backups show messages only while the app is open. For a bill you must not miss, also set a reminder on your phone.</p></details>
+<details><summary>Does the app remind me with notifications?</summary><p>No. Paisa sends no push notifications, and nothing arrives while it is closed. Reminders show when you open the app. You can also put a <a href="#pref-badge">number on the app icon</a>. For a bill you must not miss, also set a reminder on your phone.</p></details>
 <details><summary>Will I lose data if I delete the Home Screen icon?</summary><p>Yes, expect to. On the iPhone, deleting the app from the Home Screen deletes its data too. Create a backup and save it elsewhere first.</p></details>
 <details><summary>How do I delete everything?</summary><p>There is no single button for it in the app. On the iPhone, delete Paisa from the Home Screen. If you also used it in Safari, remove its website data in the Safari settings.</p><p>On Windows, uninstall the app and choose to clear its data as well, or delete the data for this site in the browser’s settings. Backups and exports you saved are separate files, so delete those yourself. None of this can be undone.</p></details>
 <details><summary>The app locks while I am typing. Can I stop that?</summary><p>Choose a longer time under <a href="#security">Security</a>. If it happens when you switch to your bank’s app, change <b class="ui">Lock after leaving the app</b> to 5 minutes.</p></details>

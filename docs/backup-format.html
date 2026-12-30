@@ -171,12 +171,12 @@
 <thead><tr><th>Number</th><th>What it describes</th></tr></thead>
 <tbody>
 <tr><td>Format version, now 1</td><td>How the file is laid out</td></tr>
-<tr><td>Data version, now 1</td><td>Which fields the records have</td></tr>
-<tr><td>App version, now 1.1.1</td><td>Which release made the file. For information only</td></tr>
+<tr><td>Data version, now 2</td><td>Which fields the records have</td></tr>
+<tr><td>App version, now 1.2.0</td><td>Which release made the file. For information only</td></tr>
 </tbody>
 </table></div>
 <ul>
-<li><strong>Older backup, newer app:</strong> designed to work. When the records change shape, the app gets an upgrade step, and the same step is used for old backups. No such step has been needed so far, because this is still data version 1.</li>
+<li><strong>Older backup, newer app:</strong> designed to work. When the records change shape, the app gets an upgrade step, and the same step is used for old backups. Version 1.2.0 added such a step, from data version 1 to 2.</li>
 <li><strong>Newer backup, older app:</strong> refused, with advice to update. Nothing is changed.</li>
 <li><strong>Different calculation:</strong> if a newer app works out net worth differently, the old backup still opens and you see both figures.</li>
 </ul>
@@ -193,8 +193,8 @@
 <h3>CSV: transactions for a spreadsheet</h3>
 <p><b class="ui">Export CSV</b> on the <b class="ui">Transactions</b> page writes the transactions that match your current search and filters. CSV is a simple table that Excel, Google Sheets and similar programs open.</p>
 <ul>
-<li><strong>Columns:</strong> date, time, type, status, payee, description, category, subcategory, account, to account, payment method, amount, interest, tags and notes.</li>
-<li><strong>Amounts</strong> are in rupees, as seen from the account in the Account column. An expense of ₹250 appears as <code>-250.00</code>.</li>
+<li><strong>Columns:</strong> date, time, type, status, payee, description, category, subcategory, account, to account, payment method, amount, interest, change returned, tags and notes.</li>
+<li><strong>Amounts</strong> are in rupees, as seen from the account in the Account column. An expense of ₹250 appears as <code>-250.00</code>. If change came back another way, Amount is only what you spent, and the change has its own column.</li>
 <li><strong>Does not contain:</strong> budgets, goals, loan details, documents or links between records, such as which expense a refund belongs to.</li>
 </ul>
 <h3>CSV: one report</h3>

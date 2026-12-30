@@ -184,7 +184,7 @@
 <li>Open its menu (…) and choose <b class="ui">Rollback to this deployment</b>.</li>
 </ol>
 <p>Your phone treats this like any other update and asks before switching. Your records stay as they are.</p>
-<p>There is one limit. If a future version changes the format of the stored records, an older version refuses to open them. It does not damage them. The format is still version 1, so this has not happened yet.</p>
+<p>There is one limit. If a version changes the format of the stored records, an older version refuses to open them. It does not damage them. Version 1.2.0 did this: once it has upgraded your data (data version 2), version 1.1 cannot open it.</p>
 <div class="note warn"><p>If the app ever opens blank, close it fully and open it again. Never clear the website data to fix it: that deletes your records.</p></div>
 
 <h2 id="host-tests">The automatic tests</h2>
@@ -197,7 +197,7 @@
 <tr><td><strong>Browser</strong> (end to end)</td><td>A robot opens the finished app, taps, types and checks what appears.</td></tr>
 </tbody>
 </table>
-<p>There are <strong>429 unit and integration tests</strong>. All of them passed before version 1.1.0 was published, on 29 December 2026.</p>
+<p>There are <strong>458 unit and integration tests</strong>. All of them passed before version 1.2.0 was published, on 30 December 2026.</p>
 <p>The browser tests use two browser engines. An <strong>engine</strong> is the part of a browser that runs and draws a page.</p>
 <ul>
 <li><strong>Chromium</strong>, the engine of Chrome and Edge, at laptop size. 45 tests passed in that run.</li>

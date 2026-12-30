@@ -64,6 +64,7 @@
 <h3>Three small things kept elsewhere</h3>
 <ul>
 <li>Your choice of light or dark theme is in the browser's simple <code>localStorage</code>, unencrypted, so that the right colours appear before you unlock.</li>
+<li>Reminders you hid (random record ids and dates) and the app icon number switch are kept there too.</li>
 <li>Your choice to keep photos at full size, if you made it, is there too.</li>
 <li>The app's own files are in the browser's offline cache. They contain no personal data.</li>
 </ul>
@@ -112,7 +113,8 @@
 <li><strong>Amount.</strong> Always above zero. The type decides whether money comes in or goes out.</li>
 <li><strong>Date</strong>, and a time if you add one.</li>
 <li><strong>Status:</strong> completed or pending.</li>
-<li><strong>Account</strong>, and the destination account for a transfer or card payment.</li>
+<li><strong>Account</strong>, and the destination account for a transfer, a card payment or returned change.</li>
+<li><strong>Change</strong>, the money returned into that destination account. Zero for most entries.</li>
 <li><strong>Category</strong>, where the type needs one.</li>
 <li><strong>Direction</strong> (in or out), only for adjustments, borrowing or lending, and loan repayments.</li>
 <li><strong>Interest</strong>, the part of a loan repayment that is interest.</li>
@@ -128,8 +130,8 @@
 <li>Period: weekly, monthly, annual or custom.</li>
 <li>Category, or empty for an overall budget on all spending.</li>
 <li>Start date, and an end date for custom budgets.</li>
-<li>A list of limits, each with the date from which it applies. Raising your limit in June therefore leaves May's result unchanged.</li>
-<li>What happens at the end of a period: start fresh, carry forward what is unused, or carry forward unused and overspent amounts.</li>
+<li>A list of dated rules. Each holds the limit, what happens at the end of a period (start fresh, carry what is left, or carry what is left or overspent), the share to carry, and the goal for the rest, with the date from which it applies. A change in June therefore leaves May's result unchanged.</li>
+
 </ul>
 
 <h3>Recurring payments (<code>recurring</code>)</h3>
@@ -170,6 +172,7 @@
 <li>A link to the original expense, if you recorded it.</li>
 <li>Whether you gave up on it, and notes.</li>
 </ul>
+<p>A split bill adds no new table. Each person’s share is an ordinary claim linked to the expense.</p>
 
 <h3>Savings goals (<code>goals</code>)</h3>
 <ul>
@@ -322,7 +325,7 @@
 <li><strong>Refunds go along.</strong> If you delete an expense, its refunds go to the bin too. Restoring brings them back together.</li>
 <li><strong>Links and receipts are kept</strong> while the transaction is in the bin.</li>
 <li><strong>The bin does not empty itself.</strong> Things stay until you select them there and delete them permanently, or tap <b class="ui">Empty bin</b> on the <b class="ui">Storage</b> tab.</li>
-<li><strong>Permanent deletion</strong> removes the record and its receipts and clears links to it. A purchase or claim that pointed to it stays, without the link.</li>
+<li><strong>Permanent deletion</strong> removes the record and its receipts and clears links to it. A purchase or claim that pointed to it stays, without the link. The claim is also marked as not coming.</li>
 <li><strong>Restoring is checked too.</strong> It is refused if it would, for example, pay a due date twice.</li>
 </ul>
 <h3>Other records have no bin</h3>
@@ -368,8 +371,9 @@
 
 <h2 id="data-versions">Data version and upgrades</h2>
 <p>A future version of Paisa may need a new field or a new table. Your existing records must then be converted. This is called a <strong>migration</strong>.</p>
-<p>The vault stores a <strong>data version</strong> number. It is currently <strong>1</strong>, the first one, so no conversion has been needed yet. You can see it in <strong>Backup &amp; settings</strong>, at the bottom of the <strong>About</strong> tab, next to the app version.</p>
-<p>If the number ever goes up, this happens at your next unlock:</p>
+<p>The vault stores a <strong>data version</strong> number. It is currently <strong>2</strong>. You can see it in <strong>Backup &amp; settings</strong>, at the bottom of the <strong>About</strong> tab.</p>
+<p>Version 2 came with Paisa 1.2.0. Transactions gained <code>change</code>. A budget's end-of-period rules moved into its dated rules, as <code>rollover</code>, <code>carryPercent</code> and <code>goalId</code>. The first unlock after the update upgrades your data in one step. An older app then refuses it instead of damaging it.</p>
+<p>When the number goes up, this happens at your next unlock:</p>
 <ol class="steps">
 <li>All records are decrypted into memory.</li>
 <li>Each upgrade step runs in order: version 1 to 2, 2 to 3, and so on.</li>

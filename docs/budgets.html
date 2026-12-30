@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Budgets – Paisa guide</title>
-<meta name="description" content="Set limits for all spending or one category, carry leftovers forward, and see what is left.">
+<meta name="description" content="Set limits for all spending or one category, carry leftovers forward or save them, and see what is left.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="format-detection" content="telephone=no">
@@ -18,11 +18,11 @@
 <nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Budgets</span></nav>
 <main>
 <h1>Budgets</h1>
-<p class="lead">Set limits for all spending or one category, carry leftovers forward, and see what is left.</p>
-<details class="toc"><summary>On this page</summary><ol><li><a href="#budgets-first">Set your first budget</a></li><li><a href="#budgets-scope">Overall and category budgets</a></li><li><a href="#budgets-periods">The four periods</a></li><li><a href="#budgets-rollover">At the end of each period</a></li><li><a href="#budgets-cards">Reading a budget card</a></li><li><a href="#budgets-alerts">Alert levels and colours</a></li><li><a href="#budgets-change">Change a limit without rewriting the past</a></li><li><a href="#budgets-past">Look at past months</a></li><li><a href="#budgets-history">The history table</a></li><li><a href="#budgets-plan">How the month’s plan is chosen</a></li><li><a href="#budgets-questions">Questions</a></li></ol></details>
+<p class="lead">Set limits for all spending or one category, carry leftovers forward or save them, and see what is left.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#budgets-first">Set your first budget</a></li><li><a href="#budgets-scope">Overall and category budgets</a></li><li><a href="#budgets-periods">The four periods</a></li><li><a href="#budgets-rollover">At the end of each period</a></li><li><a href="#budgets-save">Carry some, save the rest</a></li><li><a href="#budgets-cards">Reading a budget card</a></li><li><a href="#budgets-alerts">Alert levels and colours</a></li><li><a href="#budgets-change">Change a budget without rewriting the past</a></li><li><a href="#budgets-past">Look at past months</a></li><li><a href="#budgets-history">The history table</a></li><li><a href="#budgets-plan">How the month’s plan is chosen</a></li><li><a href="#budgets-questions">Questions</a></li></ol></details>
 
 <p>A budget is a spending limit for a period, such as ₹30,000 a month. Paisa adds up what you record and shows how much of the limit is left.</p>
-<p>A budget never blocks a payment and never moves money. It is a measuring line.</p>
+<p>A budget never blocks a payment and never moves money at your bank. It is a measuring line. It can set what is left aside in a savings goal, which is only a note inside Paisa.</p>
 <p>To open the page, tap <b class="ui">Budgets</b> in the bottom bar.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/budgets.webp" alt="The Budgets page: a row of months at the top, four summary figures, then one card for each budget with a bar showing how much is used"><figcaption>The Budgets page. Each card is one budget.</figcaption></figure>
 
@@ -35,6 +35,7 @@
 <li>Leave <b class="ui">Repeats</b> on <b class="ui">Monthly</b>.</li>
 <li>Check <b class="ui">Starts</b>. It is filled in with the 1st of this month.</li>
 <li>Choose what happens <b class="ui">At the end of each period</b>.</li>
+<li>If you like, set <b class="ui">Share to carry forward (%)</b> and <b class="ui">Put the rest towards</b>.</li>
 <li>Tap <b class="ui">Save</b>.</li>
 </ol>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/budget-form.webp" alt="The budget form with fields for limit, what it applies to, how it repeats, start date and what happens at the end of each period"><figcaption>The budget form.</figcaption></figure>
@@ -48,6 +49,8 @@
 <tr><td>Starts</td><td>The first period is the one containing this date.</td></tr>
 <tr><td>Ends</td><td>The last day. Shown, and required, only for a custom period.</td></tr>
 <tr><td>At the end of each period</td><td>What happens to money left over or overspent. Not shown for a custom period.</td></tr>
+<tr><td>Share to carry forward (%)</td><td>How much of the leftover moves on, 0 to 100. Starts at 100. Shown with the two carry options.</td></tr>
+<tr><td>Put the rest towards</td><td>A savings goal that gets what is not carried, or No goal.</td></tr>
 </table></div>
 <p>There is no name field. A budget is called after its category.</p><p>The overall budget is called “All spending” on this page and “Overall” in Overview notices.</p>
 
@@ -85,23 +88,23 @@
 </table></div>
 <p>The first three always cover whole periods, whatever day you pick as the start.</p>
 <div class="example"><p>You start a monthly budget on 18 June. June is counted from 1 June, not from the 18th.</p><p>You start an annual budget on 10 April 2026. It runs from 1 April 2026 to 31 March 2027, then repeats.</p></div>
-<p>Use a custom period for something that happens once, such as a ₹15,000 trip from 12 to 20 October. It does not repeat and nothing is carried forward.</p>
+<p>Use a custom period for something that happens once, such as a ₹15,000 trip from 12 to 20 October. It does not repeat and nothing is carried forward. You can still put what is left towards a goal.</p>
 <p>A repeating budget has no end date and no pause. It continues until you delete it.</p>
 
 <h2 id="budgets-rollover">At the end of each period</h2>
-<p>This setting decides what the next period starts with. There are three options.</p>
+<p>This setting decides what the next period starts with. There are three options. The examples carry 100% of the leftover, the starting value.</p>
 <p>In each example the limit is ₹5,000 a month. In one case you spend ₹4,200, so ₹800 is left. In the other you spend ₹5,600, so you are ₹600 over.</p>
 
 <h3>Start fresh each period</h3>
 <p>Every period begins with the plain limit. This is the default and the simplest.</p>
 <div class="example"><p>After spending ₹4,200: next month you have <strong>₹5,000</strong>.</p><p>After spending ₹5,600: next month you have <strong>₹5,000</strong>.</p></div>
 
-<h3>Carry forward unused amount</h3>
+<h3>Carry forward what is left</h3>
 <p>Money you did not use is added to the next period. Overspending is forgotten.</p>
 <div class="example"><p>After spending ₹4,200: next month you have ₹5,000 + ₹800 = <strong>₹5,800</strong>.</p><p>After spending ₹5,600: next month you have <strong>₹5,000</strong>.</p></div>
 <p>This suits costs that come in lumps, such as clothing.</p>
 
-<h3>Carry forward unused and overspent amounts</h3>
+<h3>Carry forward what is left or overspent</h3>
 <p>Leftovers are added and overspending is taken away. Over time it all evens out.</p>
 <div class="example"><p>After spending ₹4,200: next month you have ₹5,000 + ₹800 = <strong>₹5,800</strong>.</p><p>After spending ₹5,600: next month you have ₹5,000 − ₹600 = <strong>₹4,400</strong>.</p></div>
 
@@ -111,11 +114,33 @@
 <div class="note warn"><p>Do not set the start date before you began recording expenses.</p><p>Earlier months have no spending, so their whole limit would be carried forward as unused.</p></div>
 <p>When something was carried, the card says so, for example “includes +₹800 carried forward”.</p>
 
+<h2 id="budgets-save">Carry some, save the rest</h2>
+<p>You can carry only part of a leftover and set the rest aside in a savings goal.</p>
+<ol class="steps">
+<li>Add a savings goal first, under Savings goals.</li>
+<li>In the budget, choose a carry option and set <b class="ui">Share to carry forward (%)</b>.</li>
+<li>Choose the goal in <b class="ui">Put the rest towards</b>, then <b class="ui">Save</b>.</li>
+</ol>
+<div class="example"><p>₹1,000 is left and you carry 30%. The next period gets ₹300 extra. ₹700 is set aside in the goal.</p></div>
+<ul>
+<li>The amount is added to the goal by itself, dated the day after the period ends. It happens when you next have Paisa unlocked on or after that day.</li>
+<li>With <b class="ui">Start fresh each period</b>, the whole leftover goes to the goal.</li>
+<li>Overspending is never split. It is carried whole with the third option, or not at all.</li>
+<li>If you add a late expense to a finished period, the amount in the goal corrects itself.</li>
+<li>If you remove that amount in the goal, it stays removed.</li>
+<li>An archived goal receives nothing.</li>
+<li>Choosing a goal at 100% with a carry option is refused, because nothing would be left for it.</li>
+<li>Two budgets that cover the same spending cannot both save to a goal.</li>
+<li>A newly chosen goal saves from the current period onwards, not from past ones.</li>
+</ul>
+<div class="note warn"><p>No money moves between your bank accounts. If you move it yourself, record a transfer <strong>without</strong> choosing the goal, or it counts twice.</p></div>
+
 <h2 id="budgets-cards">Reading a budget card</h2>
 <ul>
 <li><strong>Name and period</strong>, such as “Shopping, Monthly · Jun 2026”.</li>
 <li><strong>The large figure</strong> is what is left, or how much you are over.</li>
 <li><strong>The bar</strong> shows how much is used. Under it is the amount spent of the amount available.</li>
+<li><strong>With a goal chosen</strong>, a line can say how much would go to it at the end, such as “₹700 of it would go to Laptop at the end”.</li>
 <li><strong>A badge</strong> at the top right shows the highest alert level you have passed.</li>
 <li><b class="ui">History</b>, a pencil to edit and a bin to delete are at the bottom.</li>
 </ul>
@@ -144,8 +169,8 @@
 
 <h3>The notice on Overview</h3>
 <p>Once a budget reaches your lowest alert level, Overview can show a notice such as “Shopping budget is 90% used”.</p><p>It is for information below 75%, a warning from 75%, and red once you are over.</p>
-<p>Overview shows at most four notices, the most urgent first. A mild budget notice may not fit.</p>
-<div class="note tip"><p>These alerts appear only inside the app. Paisa does not send phone notifications.</p></div>
+<p>Overview shows four notices at first, the most urgent first. Tap <b class="ui">Show all</b> to see a mild one further down.</p>
+<div class="note tip"><p>These alerts appear only inside the app. Paisa sends no push notifications.</p></div>
 
 <h3>Change the alert levels</h3>
 <ol class="steps">
@@ -157,19 +182,20 @@
 </ol>
 <p>You can have one to eight levels. Each is a whole number from 1 to 500.</p>
 
-<h2 id="budgets-change">Change a limit without rewriting the past</h2>
+<h2 id="budgets-change">Change a budget without rewriting the past</h2>
 <ol class="steps">
 <li>Tap the pencil on the budget’s card.</li>
 <li>Type the new <b class="ui">Limit</b>.</li>
 <li>Tap <b class="ui">Save</b>.</li>
 </ol>
 <p>The new limit applies from the start of the <strong>current</strong> period. Earlier periods keep the limit they had.</p>
+<p>The end-of-period choices work the same way: the option, the share to carry and the goal. A change never rewrites past periods.</p>
 <div class="example"><p>Your food budget is ₹5,000. On 15 June you raise it to ₹6,000.</p><p>All of June now uses ₹6,000, including 1 to 14 June. April and May still show ₹5,000.</p></div>
-<p>This is true even if you are looking at a past month when you tap the pencil. You cannot change the limit of a past period on its own.</p>
-<div class="note warn"><p>Only the limit is protected this way. If you change the category, the start date or the end-of-period option, past periods are worked out again.</p><p>If you change <b class="ui">Repeats</b>, the old limits are lost and the new limit applies to every period from the start date.</p></div>
+<p>This is true even if you are looking at a past month when you tap the pencil. You cannot change one past period on its own.</p>
+<div class="note warn"><p>If you change the category or the start date, past periods are worked out again.</p><p>If you change <b class="ui">Repeats</b>, the old limits and rules are lost and the new ones apply to every period from the start date.</p></div>
 
 <h3>Delete a budget</h3>
-<p>Tap the bin on the card, then <b class="ui">Delete budget</b>. Its limits and history are removed. Your transactions stay. This cannot be undone.</p>
+<p>Tap the bin on the card, then <b class="ui">Delete budget</b>. Its limits and history are removed. Your transactions stay, and so does money it already put into a goal. This cannot be undone.</p>
 
 <h2 id="budgets-past">Look at past months</h2>
 <p>The row at the top has this month and the five before it. Swipe the row sideways to reach the older ones.</p>
