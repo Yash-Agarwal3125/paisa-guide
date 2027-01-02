@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=6ef41d3716">
-<script src="site.js?v=6ef41d3716" defer></script>
+<link rel="stylesheet" href="style.css?v=8bddb59389">
+<script src="site.js?v=8bddb59389" defer></script>
 </head>
-<body data-index="search-index.json?v=6ef41d3716">
+<body data-index="search-index.json?v=8bddb59389">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -55,11 +55,11 @@
 <li>Files from vault 1.0 are refused on a phone that has data.</li>
 </ul>
 <p>The remedy for any refusal: make a new backup, import it into the vault, prepare the file again.</p>
-<p>Planned for vault 1.1.0 itself, and <strong>not part of any released installer</strong>:</p>
+<p>In development for vault 1.1.0 itself. It is <strong>not part of any released installer</strong>, and its tests were not run for this guide, so treat it as unproven:</p>
 <ul>
 <li>refusing to prepare while a newer backup is waiting to be imported;</li>
 <li>keeping documents that belong to no record on the phone;</li>
-<li>upgrading its own archive when the data format changes, keeping a copy from before.</li>
+<li>upgrading its own archive when the data format changes, keeping the file from before as <code>Database/archive.before-upgrade-…vault</code>.</li>
 </ul>
 
 <h2 id="vc-how">How the cleanup is designed</h2>
