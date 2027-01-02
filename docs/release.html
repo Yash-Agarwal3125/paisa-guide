@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=41d4f86923">
-<script src="site.js?v=41d4f86923" defer></script>
+<link rel="stylesheet" href="style.css?v=6ef41d3716">
+<script src="site.js?v=6ef41d3716" defer></script>
 </head>
-<body data-index="search-index.json?v=41d4f86923">
+<body data-index="search-index.json?v=6ef41d3716">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -40,7 +40,7 @@
 <h2 id="rel-host">How publishing works</h2>
 <p>Cloudflare Pages watches the <code>main</code> branch and publishes what is pushed there. It runs <code>npm run build</code> and serves <code>dist</code>. It does not run the tests. Other branches get a preview address, unless the newest commit message starts with <code>[CF-Pages-Skip]</code>.</p>
 <div class="note danger"><p>Never enter real data on a preview address. It is a different place with its own storage.</p></div>
-<p>A GitHub Actions workflow runs the checks and tests on Windows for pull requests, for <code>main</code> and <code>maintenance/**</code> pushes, on demand and on the 3rd of each month. It never deploys.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> A GitHub Actions workflow runs the checks and tests on Windows for pull requests, for <code>main</code> and <code>maintenance/**</code> pushes, on demand and on the 3rd of each month. It never deploys.</p>
 
 <h2 id="rel-checklist">Release checklist</h2>
 <ol class="steps">
