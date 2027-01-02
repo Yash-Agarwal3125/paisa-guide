@@ -175,12 +175,12 @@ test('screenshots for review', async ({ page }, info) => {
       for (const name of ['index', 'start', 'vault', 'troubleshooting']) {
         if (!pages.includes(`${name}.html`)) continue;
         await page.goto(`${name}.html`);
-        await page.screenshot({ path: `shots/${info.project.name}-${size}-${scheme}-${name}.png` });
+        await page.screenshot({ path: `shots/${info.project.name}-${size}-${scheme}-${name}.png`, caret: 'initial' });
       }
       await page.goto('start.html');
       await type(page, 'backup');
       await expect(options(page).first()).toBeVisible();
-      await page.screenshot({ path: `shots/${info.project.name}-${size}-${scheme}-search.png` });
+      await page.screenshot({ path: `shots/${info.project.name}-${size}-${scheme}-search.png`, caret: 'initial' });
     }
   }
 });
