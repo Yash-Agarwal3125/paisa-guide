@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=73a2bcfa26">
-<script src="site.js?v=73a2bcfa26" defer></script>
+<link rel="stylesheet" href="style.css?v=42fc0f6e54">
+<script src="site.js?v=42fc0f6e54" defer></script>
 </head>
-<body data-index="search-index.json?v=73a2bcfa26">
+<body data-index="search-index.json?v=42fc0f6e54">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -91,16 +91,17 @@ npm run test:e2e</code></pre>
 <p>Update a major version alone, on its own branch. Do not run <code>npm audit fix --force</code>: it downgrades the service-worker plugin. The app ships React, React Router, React Hook Form, Dexie, Zod, Recharts and Lucide.</p>
 
 <h2 id="dev-vault">The Desktop Vault code</h2>
-<p>It is in <code>desktop/</code> on the branch <code>feature/paisa-desktop-vault</code>: a React page, a core with an SQLite database held in memory (sql.js), and a small Tauri shell in Rust that can reach one folder and list backups in Downloads. It has no command that deletes files. It reuses the money rules, checks, encryption and backup format from <code>src</code>.</p>
+<p>Version 1.1.0 is in <code>desktop/</code> on the branch <code>maintenance/desktop-vault-hardening</code> (1.0.1 is on <code>feature/paisa-desktop-vault</code>). Neither is merged into <code>main</code>. It is a React page, a core with an SQLite database held in memory (sql.js), and a small Tauri shell in Rust that can reach one folder and list backups in Downloads. It has no command that deletes files. It reuses the money rules, checks, encryption and backup format from <code>src</code>.</p>
 <pre><code>npm ci
 cd desktop
 npm ci
 npm test
 npx vite --mode demo</code></pre>
-<p>The screen test runs from the repository root with <code>npx playwright test -c desktop/playwright.config.ts</code>. A GitHub Actions workflow builds the installer when <code>desktop/</code> changes on that branch; it runs every test except the screen test.</p>
+<p>The screen test runs from the repository root with <code>npx playwright test -c desktop/playwright.config.ts</code>. A GitHub Actions workflow runs when a push to either branch changes <code>desktop/</code>, <code>src/</code>, <code>tests/</code>, the root package files or the workflow. It runs all tests, including the screen test, and builds the installer as an artifact kept for 7 days.</p>
+<p>When you raise <code>DATA_VERSION</code>, the vault needs the same step and a case in <code>tests/vault-upgrade.test.ts</code>. A step is also given the records of one cleanup only, so it must not depend on related records, create records or change IDs.</p>
 <h3 id="dev-vault-what-it-relies-on">What it relies on</h3>
 <p>The backup format, the record shapes and IDs, the finance rules and the migrations. To check a change to the phone app against the vault:</p>
-<pre><code>git switch feature/paisa-desktop-vault
+<pre><code>git switch maintenance/desktop-vault-hardening
 git merge --no-commit --no-ff your-branch
 npm ci
 npm ci --prefix desktop

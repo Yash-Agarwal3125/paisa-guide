@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=73a2bcfa26">
-<script src="site.js?v=73a2bcfa26" defer></script>
+<link rel="stylesheet" href="style.css?v=42fc0f6e54">
+<script src="site.js?v=42fc0f6e54" defer></script>
 </head>
-<body data-index="search-index.json?v=73a2bcfa26">
+<body data-index="search-index.json?v=42fc0f6e54">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -108,7 +108,8 @@
 </table></div>
 <p><b class="ui">Put set-aside records back</b> appears when there are some. It saves those that this version accepts, never over a newer record with the same identity. If none is accepted, it says so.</p>
 <p><b class="ui">Save report</b> writes <code>paisa-health-report.json</code>. It holds versions, counts, sizes, the browser’s name and yes or no answers: no names, amounts or notes. The problem texts on screen <em>do</em> name records, so do not screenshot them for others.</p>
-<p>A set-aside settings record cannot be put back, because a default one has replaced it. The check keeps counting it.</p>
+<p><b class="ui">Discard them</b> deletes the set-aside records for good, after asking. They are in no backup, so this cannot be undone. Use it for records that will never be accepted. While any remain, no Desktop Vault file can be installed.</p>
+<p>A set-aside settings record cannot be put back, because a default one has replaced it. The check keeps counting it until you discard it.</p>
 
 <h2 id="security">Security</h2>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/security.webp" alt="Security tab with two lock settings, Lock now and the change passphrase form"><figcaption>The Security tab.</figcaption></figure>

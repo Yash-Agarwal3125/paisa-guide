@@ -1,6 +1,6 @@
 <!-- title: Desktop Vault: set up | summary: The Windows companion that keeps an encrypted archive of your full history: what works, installing, the folder, and the first import. -->
 <p>Paisa Desktop Vault is a separate Windows app. The phone remains the place where you enter things. The vault reads the backups you make there, keeps your complete history with every receipt, and shows figures from it. It does not use the internet.</p>
-<div class="note warn"><p>The vault is not part of the phone app or its website. It lives on a separate development branch. The version described here is <strong>1.0.1</strong>. Nothing in it has been tried with a physical iPhone, a real LocalSend transfer or real financial data.</p></div>
+<div class="note warn"><p>The vault is not part of the phone app or its website. It lives on its own development branches. These pages describe <strong>1.1.0</strong>, which is <strong>not released</strong>: it is not merged into the main code, and its installer was built but has never been installed or used by hand. Where 1.0.1 differs, it is said. Nothing in it has been tried with a physical iPhone, a real LocalSend transfer or real financial data.</p></div>
 
 <h2 id="vault-status">What works, and how sure we are</h2>
 <p><span class="badge tested">Tested</span> has automated tests. <span class="badge implemented">Implemented</span> exists, but that part was not tested. <span class="badge experimental">Experimental</span> do not rely on it. <span class="badge unavailable">Unavailable</span> does not exist.</p>
@@ -11,20 +11,26 @@
 <tr><td>Import phone backups, duplicates, older backups</td><td><span class="badge tested">Tested</span></td></tr>
 <tr><td>Overview, analytics, search, reports, Excel and CSV</td><td><span class="badge tested">Tested</span></td></tr>
 <tr><td>Archive check and damaged-database fallback</td><td><span class="badge tested">Tested</span></td></tr>
+<tr><td>Upgrading the archive when the data format changes (1.1.0)</td><td><span class="badge tested">Tested</span> with invented data only; no real vault has been upgraded</td></tr>
 <tr><td>Copy the vault, and choosing another folder</td><td><span class="badge implemented">Implemented</span> the Windows file pickers were not tested</td></tr>
 <tr><td>Printing and saving as PDF</td><td><span class="badge implemented">Implemented</span> not tested</td></tr>
 <tr><td>Preparing a smaller file for the phone</td><td><span class="badge experimental">Experimental</span> not safe for real data, see <a href="vault-cleanup.html">Cleanup</a></td></tr>
 <tr><td>Password reset, sync, entering transactions</td><td><span class="badge unavailable">Unavailable</span></td></tr>
 </tbody>
 </table>
-<p>The last recorded test run was for version 1.0.0, on 30 December 2026: 57 unit tests, 7 tests of the Windows shell and one full run through the screens in Chromium, all passed. Version 1.0.1 added finding backups in Downloads and refusing to start a vault inside another.</p>
+<p>These states come from the automated tests of 1.1.0, run on GitHub on 2 January 2027 at commit <code>c9aa573</code>: 105 vault tests, 9 tests of the Windows shell and one full run through the screens in Chromium, all passed, and the installer built. The tests were not run again for this guide. An installer of version 1.0.0 was used by hand on one Windows laptop with invented data.</p>
+<h3>Never tried</h3>
+<p>The 1.1.0 installer, a real vault upgrade, phone and vault 1.1.0 together on real devices, a physical iPhone, a real LocalSend transfer, real financial data, the Windows file pickers, and printing.</p>
 
 <h2 id="vault-install">Install</h2>
 <ol class="steps">
-<li>Download the <b class="ui">installer</b> artifact from your own GitHub build of the vault and unzip it. Builds are kept for 7 days.</li>
+<li>Download the <b class="ui">installer</b> artifact from your own GitHub build of the vault and unzip it. It is a GitHub Actions artifact and is kept for 7 days.</li>
 <li>Run the setup file.</li>
 <li>Windows SmartScreen may warn you, because the installer is not signed. Choose <b class="ui">More info</b>, then <b class="ui">Run anyway</b>, only for a file you downloaded from your own build.</li>
 </ol>
+
+<h3>Updating</h3>
+<p>Lock the vault, copy it to a USB drive, then run the new installer. From 1.1.0, the first unlock upgrades the archive if it has to, after keeping a copy of it. To go back, see <a href="vault-recovery.html#vr-rollback">Recovery</a>.</p>
 
 <h2 id="vault-folder">Choose the folder and password</h2>
 <p>If the computer has a D: drive, the app suggests <code>D:\PaisaVault</code>. Otherwise it suggests a folder named <code>PaisaVault</code> in your user folder. <b class="ui">Change</b> picks another.</p>
@@ -42,6 +48,7 @@
 <tr><td><code>Database/vault.json</code></td><td>The data key, locked with your password</td></tr>
 <tr><td><code>Database/archive.vault</code></td><td>The database, encrypted</td></tr>
 <tr><td><code>Database/archive.previous.vault</code></td><td>The database from before the last save</td></tr>
+<tr><td><code>Database/archive.before-upgrade-…vault</code></td><td>The database as it was before an upgrade (1.1.0)</td></tr>
 <tr><td><code>Attachments</code></td><td>One encrypted file for each receipt or document</td></tr>
 <tr><td><code>Archives</code></td><td>Your imported backups, unchanged</td></tr>
 <tr><td><code>Recovery</code></td><td>Files prepared for the phone</td></tr>

@@ -326,7 +326,7 @@
 <p>Two different jobs keep the database small. One removes files nobody needs. The other gives the freed space back to the device.</p>
 <h3>Garbage collection: files without a record</h3>
 <p><strong>Garbage collection</strong> means finding and removing what nothing refers to any more. Here that is an encrypted file in <code>blobs</code> whose document record is gone. Normally both are deleted together, so there is rarely anything to find. It can happen when a damaged record had to be removed.</p>
-<p><span class="badge since">From version 1.3.0 (not yet released)</span> The file of a set-aside attachment record is kept until the record is put back. An older version of the app would delete it.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> The file of a set-aside attachment record is kept until the record is put back or discarded. An older version of the app would delete it.</p>
 <ul>
 <li><code>collectGarbage</code> in <code>src/state/session.ts</code> runs after every unlock, in the background.</li>
 <li><code>Vault.removeOrphans</code> compares the ids of the stored files with the document records and deletes the files that are left over.</li>

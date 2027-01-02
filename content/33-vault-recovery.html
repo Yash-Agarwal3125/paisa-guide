@@ -4,6 +4,19 @@
 <h2 id="vr-database">Damaged database</h2>
 <p>If the last database is damaged, the app opens the one from before the last change and says so. Import your latest backup again. If the vault does not open at all, copy your USB copy to the computer’s disk and choose <b class="ui">Open another vault</b>, or start again and rebuild.</p>
 
+<h2 id="vr-upgrade">An upgrade of the archive failed</h2>
+<p>From 1.1.0, a new version may change how records are stored. It does this when you unlock and saves only after every record is checked. If it fails, the archive is left as it was. Install the version you used before, and report the message. An interrupted upgrade starts again at the next unlock.</p>
+
+<h2 id="vr-rollback">Go back to the previous version after an upgrade</h2>
+<ol class="steps">
+<li>Close the app and copy the whole vault folder somewhere safe.</li>
+<li>In <code>Database</code>, move both <code>archive.vault</code> and <code>archive.previous.vault</code> out of the vault folder.</li>
+<li>Copy the newest <code>archive.before-upgrade-…</code> file and name the copy <code>archive.vault</code>.</li>
+<li>Install the previous version and unlock with the password you had then.</li>
+<li>Import again the backups you imported since the upgrade. Their originals are in <code>Archives</code>. An older vault refuses backups with a newer data version; keep them for after you update again.</li>
+</ol>
+<p>From 1.1 on, an older vault refuses an archive saved by a newer one and changes nothing. Version 1.0 cannot tell, so moving both files matters.</p>
+
 <h2 id="vr-password">Forgotten vault password, or starting again</h2>
 <ol class="steps">
 <li>On the lock screen choose <b class="ui">I forgot the password</b> and type <code>NEW VAULT</code>. The old database folder is renamed, not deleted.</li>
@@ -24,6 +37,9 @@
 
 <h2 id="vr-folder">The folder cannot be found</h2>
 <p>The app stops with an error if its folder is gone. Connect the drive and start again. If the folder is lost, copy your USB copy to the computer, then <b class="ui">Choose another folder</b>.</p>
+
+<h2 id="vr-refused">The phone refuses a prepared file</h2>
+<p>That is the check working: something on the phone differs from the backup, or the file is from vault 1.0. Nothing was changed. Make a new backup, import it and prepare again. Set-aside records must first be put back or discarded.</p>
 
 <h2 id="vr-phone">The phone looks wrong after a cleanup</h2>
 <ol class="steps">

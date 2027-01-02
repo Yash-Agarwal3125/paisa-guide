@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=73a2bcfa26">
-<script src="site.js?v=73a2bcfa26" defer></script>
+<link rel="stylesheet" href="style.css?v=42fc0f6e54">
+<script src="site.js?v=42fc0f6e54" defer></script>
 </head>
-<body data-index="search-index.json?v=73a2bcfa26">
+<body data-index="search-index.json?v=42fc0f6e54">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -240,7 +240,7 @@
 </tbody>
 </table></div>
 <h3 id="fmt-cleanup-the-fingerprint">The fingerprint</h3>
-<p>Records are sorted by ID and object keys by name, so order does not matter. Settings that change by themselves or that a restore keeps are left out: the last backup and restore check, the settings’ update time and the two lock times. The phone computes the same value from its own records and compares. It also refuses when records are set aside, when another window saves while it is writing, and from the lock screen when data exists. The code is <code>src/services/fingerprint.ts</code> and <code>assertUnchanged</code> in <code>src/services/backup.ts</code>.</p>
+<p>Records are sorted by ID and object keys by name, so order does not matter. Settings that change by themselves or that a restore keeps are left out: the last backup and restore check, the settings’ update time and the two lock times. The phone computes the same value from its own records and compares. It also refuses when records are set aside, when another window saves while it is writing, and from the lock screen when data exists. A new, empty device accepts the file without comparing, and warns that it is a reduced copy. The code is <code>src/services/fingerprint.ts</code> and <code>assertUnchanged</code> in <code>src/services/backup.ts</code>.</p>
 <nav class="next" aria-label="Chapters"><a class="prev" href="threat-model.html"><small>Previous</small>Security, privacy and threat model</a><a class="nxt" href="calculations.html"><small>Next</small>How every figure is worked out</a></nav>
 </main>
 </div>

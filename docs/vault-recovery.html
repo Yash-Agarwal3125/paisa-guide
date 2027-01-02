@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=73a2bcfa26">
-<script src="site.js?v=73a2bcfa26" defer></script>
+<link rel="stylesheet" href="style.css?v=42fc0f6e54">
+<script src="site.js?v=42fc0f6e54" defer></script>
 </head>
-<body data-index="search-index.json?v=73a2bcfa26">
+<body data-index="search-index.json?v=42fc0f6e54">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -33,12 +33,25 @@
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#vault">Desktop Vault</a></li><li aria-current="page">Desktop Vault: recovery</li></ol></nav>
 <h1>Desktop Vault: recovery</h1>
 <p class="lead">Damaged database, forgotten password, a broken laptop, a missing folder and a phone that looks wrong after a cleanup.</p>
-<details class="toc"><summary>On this page</summary><ol><li><a href="#vr-database">Damaged database</a></li><li><a href="#vr-password">Forgotten vault password, or starting again</a></li><li><a href="#vr-laptop">Broken or new laptop</a></li><li><a href="#vr-folder">The folder cannot be found</a></li><li><a href="#vr-phone">The phone looks wrong after a cleanup</a></li><li><a href="#vr-lost">What cannot be recovered</a></li><li><a href="#vr-remove">Removing the vault</a></li></ol></details>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#vr-database">Damaged database</a></li><li><a href="#vr-upgrade">An upgrade of the archive failed</a></li><li><a href="#vr-rollback">Go back to the previous version after an upgrade</a></li><li><a href="#vr-password">Forgotten vault password, or starting again</a></li><li><a href="#vr-laptop">Broken or new laptop</a></li><li><a href="#vr-folder">The folder cannot be found</a></li><li><a href="#vr-refused">The phone refuses a prepared file</a></li><li><a href="#vr-phone">The phone looks wrong after a cleanup</a></li><li><a href="#vr-lost">What cannot be recovered</a></li><li><a href="#vr-remove">Removing the vault</a></li></ol></details>
 
 <p>Most recoveries need the passphrase of your phone backups.</p>
 
 <h2 id="vr-database">Damaged database</h2>
 <p>If the last database is damaged, the app opens the one from before the last change and says so. Import your latest backup again. If the vault does not open at all, copy your USB copy to the computer’s disk and choose <b class="ui">Open another vault</b>, or start again and rebuild.</p>
+
+<h2 id="vr-upgrade">An upgrade of the archive failed</h2>
+<p>From 1.1.0, a new version may change how records are stored. It does this when you unlock and saves only after every record is checked. If it fails, the archive is left as it was. Install the version you used before, and report the message. An interrupted upgrade starts again at the next unlock.</p>
+
+<h2 id="vr-rollback">Go back to the previous version after an upgrade</h2>
+<ol class="steps">
+<li>Close the app and copy the whole vault folder somewhere safe.</li>
+<li>In <code>Database</code>, move both <code>archive.vault</code> and <code>archive.previous.vault</code> out of the vault folder.</li>
+<li>Copy the newest <code>archive.before-upgrade-…</code> file and name the copy <code>archive.vault</code>.</li>
+<li>Install the previous version and unlock with the password you had then.</li>
+<li>Import again the backups you imported since the upgrade. Their originals are in <code>Archives</code>. An older vault refuses backups with a newer data version; keep them for after you update again.</li>
+</ol>
+<p>From 1.1 on, an older vault refuses an archive saved by a newer one and changes nothing. Version 1.0 cannot tell, so moving both files matters.</p>
 
 <h2 id="vr-password">Forgotten vault password, or starting again</h2>
 <ol class="steps">
@@ -60,6 +73,9 @@
 
 <h2 id="vr-folder">The folder cannot be found</h2>
 <p>The app stops with an error if its folder is gone. Connect the drive and start again. If the folder is lost, copy your USB copy to the computer, then <b class="ui">Choose another folder</b>.</p>
+
+<h2 id="vr-refused">The phone refuses a prepared file</h2>
+<p>That is the check working: something on the phone differs from the backup, or the file is from vault 1.0. Nothing was changed. Make a new backup, import it and prepare again. Set-aside records must first be put back or discarded.</p>
 
 <h2 id="vr-phone">The phone looks wrong after a cleanup</h2>
 <ol class="steps">
