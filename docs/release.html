@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Release, deploy and rollback – Paisa guide</title>
+<meta name="description" content="How a new version reaches the phone, how to check it, and how to go back safely.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
+</head>
+<body data-index="search-index.json?v=41d4f86923">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html" aria-current="page">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#dev">For developers</a></li><li aria-current="page">Release, deploy and rollback</li></ol></nav>
+<h1>Release, deploy and rollback</h1>
+<p class="lead">How a new version reaches the phone, how to check it, and how to go back safely.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#rel-host">How publishing works</a></li><li><a href="#rel-checklist">Release checklist</a></li><li><a href="#rel-verify">Check the deployment</a></li><li><a href="#rel-rollback">Rolling back</a></li></ol></details>
+
+<div class="note warn"><p>Version 1.3.0 is <strong>not yet released</strong>. The published app is 1.2.0.</p></div>
+
+<h2 id="rel-host">How publishing works</h2>
+<p>Cloudflare Pages watches the <code>main</code> branch and publishes what is pushed there. It runs <code>npm run build</code> and serves <code>dist</code>. It does not run the tests. Other branches get a preview address, unless the newest commit message starts with <code>[CF-Pages-Skip]</code>.</p>
+<div class="note danger"><p>Never enter real data on a preview address. It is a different place with its own storage.</p></div>
+<p>A GitHub Actions workflow runs the checks and tests on Windows for pull requests, for <code>main</code> and <code>maintenance/**</code> pushes, on demand and on the 3rd of each month. It never deploys.</p>
+
+<h2 id="rel-checklist">Release checklist</h2>
+<ol class="steps">
+<li>On a branch, run <code>npm ci</code>, <code>npm run check</code> and <code>npm run test:e2e</code>.</li>
+<li>Raise <code>version</code> in <code>package.json</code> and add to the changelog.</li>
+<li>Push, wait for the workflow to pass, open a pull request.</li>
+<li>If records, finance rules, storage or backups changed, run the <a href="developer.html#dev-vault">vault check</a>.</li>
+<li><strong>Make a backup on every device.</strong></li>
+<li>Merge into <code>main</code> with a merge commit whose message does not start with <code>[CF-Pages-Skip]</code>, or nothing is deployed.</li>
+<li>Check the deployed site, update the installed apps, and run the health check.</li>
+</ol>
+
+<h2 id="rel-verify">Check the deployment</h2>
+<pre><code>$env:LIVE_URL='https://paisa-e04.pages.dev'
+npm run test:e2e -- live install journey backup</code></pre>
+<p>It uses invented data in throwaway browser profiles. In the Cloudflare dashboard, Deployments shows which commit is published.</p>
+
+<h2 id="rel-rollback">Rolling back</h2>
+<p>In Cloudflare: Deployments, the earlier one, the menu, <b class="ui">Rollback to this deployment</b>. In git: <code>git revert -m 1</code> with the merge commit, then push. Never rewrite the history of <code>main</code>.</p>
+<ul>
+<li>Do not roll back across a change of data version. The older app refuses newer data.</li>
+<li><span class="badge since">From version 1.3.0 (not yet released)</span> Before going back to 1.2.0, run the health check. With set-aside records, <strong>do not roll back</strong>: 1.2.0 deletes their files.</li>
+<li>1.3.0 keeps data version 2 and backup format 1, so backups move both ways between it and 1.2.0. Files prepared by Desktop Vault 1.1.0 are the exception.</li>
+</ul>
+<nav class="next" aria-label="Chapters"><a class="prev" href="developer.html"><small>Previous</small>Building and testing</a><a class="nxt" href="disaster.html"><small>Next</small>Disaster recovery and known limitations</a></nav>
+</main>
+</div>
+</body>
+</html>

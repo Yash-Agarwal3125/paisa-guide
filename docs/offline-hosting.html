@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=19b59be7a3">
-<script src="site.js?v=19b59be7a3" defer></script>
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
 </head>
-<body data-index="search-index.json?v=19b59be7a3">
+<body data-index="search-index.json?v=41d4f86923">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -28,7 +28,7 @@
 </div>
 </header>
 <div class="layout">
-<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html" aria-current="page">Offline use, updates, hosting and testing</a></li></ul></nav>
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html" aria-current="page">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#how">How it works underneath</a></li><li aria-current="page">Offline use, updates, hosting and testing</li></ol></nav>
 <h1>Offline use, updates, hosting and testing</h1>
@@ -191,6 +191,7 @@
 </ol>
 <p>A <strong>build</strong> turns many source files into a few small ones that a browser can load quickly. Each publication is called a <strong>deployment</strong>.</p>
 <div class="note warn"><p>Cloudflare only builds the app. It does not run the tests. They must be run before the push, with the commands under <a href="#host-maintain">Looking after it</a>.</p></div>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> A GitHub Actions workflow runs the checks, unit, integration and browser tests on Windows for every pull request, for <code>main</code> and <code>maintenance/**</code> pushes, and monthly. It never deploys, and Cloudflare does not wait for it. See <a href="release.html">Release and rollback</a>.</p>
 <h3 id="host-publish-preview-copies">Preview copies</h3>
 <p>A <strong>branch</strong> is a separate line of work in the code. The <code>main</code> branch is the real app. When another branch is pushed, Cloudflare publishes it at an address of its own, called a preview.</p>
 <ul>
@@ -221,6 +222,7 @@
 </ol>
 <p>Your phone treats this like any other update and asks before switching. Your records stay as they are.</p>
 <p>There is one limit. If a version changes the format of the stored records, an older version refuses to open them. It does not damage them. Version 1.2.0 did this: once it has upgraded your data (data version 2), version 1.1 cannot open it.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Before going back from 1.3.0 to 1.2.0, run the health check. If it shows set-aside records, <strong>do not roll back</strong>: the older app deletes their files.</p>
 <div class="note warn"><p>If the app ever opens blank, close it fully and open it again. Never clear the website data to fix it: that deletes your records.</p></div>
 
 <h2 id="host-tests">The automatic tests</h2>
@@ -234,6 +236,7 @@
 </tbody>
 </table></div>
 <p>There are <strong>458 unit and integration tests</strong>. All of them passed before version 1.2.0 was published, on 30 December 2026.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> The test counts for 1.3.0 will differ; these are the figures for 1.2.0.</p>
 <p>The browser tests use two browser engines. An <strong>engine</strong> is the part of a browser that runs and draws a page.</p>
 <ul>
 <li><strong>Chromium</strong>, the engine of Chrome and Edge, at laptop size. 45 tests passed in that run.</li>
@@ -321,7 +324,7 @@
 <li><strong>Service worker</strong>: the helper that stores the app's files and opens them without internet.</li>
 <li><strong>Source code</strong>: the text from which the app is made.</li>
 </ul>
-<nav class="next" aria-label="Chapters"><a class="prev" href="calculations.html"><small>Previous</small>How every figure is worked out</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="calculations.html"><small>Previous</small>How every figure is worked out</a><a class="nxt" href="developer.html"><small>Next</small>Building and testing</a></nav>
 </main>
 </div>
 </body>

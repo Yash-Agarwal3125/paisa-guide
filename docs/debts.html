@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=19b59be7a3">
-<script src="site.js?v=19b59be7a3" defer></script>
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
 </head>
-<body data-index="search-index.json?v=19b59be7a3">
+<body data-index="search-index.json?v=41d4f86923">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -28,7 +28,7 @@
 </div>
 </header>
 <div class="layout">
-<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html" aria-current="page">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html" aria-current="page">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Cards, loans, deposits and reimbursements</li></ol></nav>
 <h1>Cards, loans, deposits and reimbursements</h1>
@@ -220,6 +220,7 @@
 </ol>
 <p>The EMI then appears on the <b class="ui">Recurring</b> page and under "Coming up" on the Overview. Tap <b class="ui">Pay</b> there when you have paid it.</p>
 <p>From a schedule, interest is suggested for the schedule's own period: three months for a quarterly one. If "Category for interest" is empty, no interest is suggested.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Recording a repayment from the Loans screen uses the same period when the loan has a scheduled payment that is due, and never suggests more interest than the amount being paid.</p>
 <p>When the loan is fully repaid, its EMIs stop appearing as due. The last one is reduced to what is left.</p>
 <p>A loan you gave has no "Schedule EMI" button. You can still add one on the <b class="ui">Recurring</b> page: choose the kind "Loan EMI", then the loan.</p>
 
@@ -342,6 +343,7 @@
 
 <h2 id="debts-questions">Common questions</h2>
 <details><summary>Why can I not delete a loan, deposit or reimbursement?</summary><p>An entry or a recurring schedule is still linked to it. The entry may be in the bin. Delete those for good first.</p><p>Or keep it: use "Closed" for a loan or deposit, and "Will not be paid back" for a reimbursement.</p></details>
+<details><summary>Can a loan or deposit start in the future?</summary><p><span class="badge since">From version 1.3.0 (not yet released)</span> No. An “as of” date after today is refused.</p></details>
 <details><summary>Why is my repayment or refund refused?</summary><p>It is probably more than what is left. The message says by how much. The other common reason is a date before the "As of" date.</p></details>
 <details><summary>I recorded a payment but the outstanding amount did not change.</summary><p>Check whether it is marked Pending. Pending entries leave every balance unchanged until you mark them completed.</p></details>
 <details><summary>My card's figure does not match the bank.</summary><p>Look for a missing purchase, fee or refund first. If you cannot find it, use <b class="ui">Correct balance</b> on the Accounts page.</p></details>

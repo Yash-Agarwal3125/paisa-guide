@@ -156,6 +156,7 @@
 <details><summary>It says my passphrase does not open this data</summary><p>Check for a typing mistake. Tap the eye to see what you typed. Capitals and spaces must match exactly.</p></details>
 <details><summary>I have forgotten the passphrase</summary><p>The data on this device cannot be opened. If you have a backup file and remember that file's passphrase, tap <b class="ui">Restore from a backup instead</b>. It replaces the locked data, and the backup's passphrase becomes the one for this device.</p></details>
 <details><summary>It says some records are damaged</summary><p>Restore a recent backup if you have one. If not, <b class="ui">Open what is readable</b> opens the rest and permanently removes the damaged records. Compare your balances afterwards, because totals may be wrong.</p></details>
+<details><summary>Does 1.3.0 still remove damaged records?</summary><p><span class="badge since">From version 1.3.0 (not yet released)</span> Only records that cannot be decrypted are removed. A record that can be read but breaks a rule of the app is <strong>set aside</strong>: kept, encrypted, and left out of totals and backups. See <a href="settings.html#storage-health">Health check</a>.</p></details>
 
 <h2 id="start-around">Getting around on the phone</h2>
 <p>The bar at the bottom is always there. From left to right:</p>
@@ -197,6 +198,7 @@
 
 <h2 id="start-updates">When a new version is ready</h2>
 <p>Paisa looks for a new version when it opens. If you leave it open, it looks again when you come back to it. On the Unlock screen, a new version starts by itself: the screen reloads once, and you unlock as usual.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> The Unlock screen does not reload by itself while it shows a message that something you were typing was not saved, so that you can read it first.</p>
 <p>While you are using the app it asks first, so nothing you are typing is lost. A notice appears at the top of the page: <strong>A new version is ready</strong>.</p>
 <ol class="steps">
 <li>Finish and save anything you are entering.</li>

@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=19b59be7a3">
-<script src="site.js?v=19b59be7a3" defer></script>
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
 </head>
-<body data-index="search-index.json?v=19b59be7a3">
+<body data-index="search-index.json?v=41d4f86923">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -28,7 +28,7 @@
 </div>
 </header>
 <div class="layout">
-<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html" aria-current="page">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html" aria-current="page">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Budgets</li></ol></nav>
 <h1>Budgets</h1>
@@ -207,6 +207,7 @@
 <div class="example"><p>Your food budget is ₹5,000. On 15 June you raise it to ₹6,000.</p><p>All of June now uses ₹6,000, including 1 to 14 June. April and May still show ₹5,000.</p></div>
 <p>This is true even if you are looking at a past month when you tap the pencil. You cannot change one past period on its own.</p>
 <div class="note warn"><p>If you change the category or the start date, past periods are worked out again.</p><p>If you change <b class="ui">Repeats</b>, the old limits and rules are lost and the new ones apply to every period from the start date.</p></div>
+<div class="note"><p><span class="badge since">From version 1.3.0 (not yet released)</span> Changing how often a budget repeats no longer hands the same days’ leftover money to a goal a second time.</p></div>
 
 <h3 id="budgets-change-delete-a-budget">Delete a budget</h3>
 <p>Tap the bin on the card, then <b class="ui">Delete budget</b>. Its limits and history are removed. Your transactions stay, and so does money it already put into a goal. This cannot be undone.</p>

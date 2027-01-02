@@ -1,0 +1,31 @@
+<!-- title: Release, deploy and rollback | summary: How a new version reaches the phone, how to check it, and how to go back safely. -->
+<div class="note warn"><p>Version 1.3.0 is <strong>not yet released</strong>. The published app is 1.2.0.</p></div>
+
+<h2 id="rel-host">How publishing works</h2>
+<p>Cloudflare Pages watches the <code>main</code> branch and publishes what is pushed there. It runs <code>npm run build</code> and serves <code>dist</code>. It does not run the tests. Other branches get a preview address, unless the newest commit message starts with <code>[CF-Pages-Skip]</code>.</p>
+<div class="note danger"><p>Never enter real data on a preview address. It is a different place with its own storage.</p></div>
+<p>A GitHub Actions workflow runs the checks and tests on Windows for pull requests, for <code>main</code> and <code>maintenance/**</code> pushes, on demand and on the 3rd of each month. It never deploys.</p>
+
+<h2 id="rel-checklist">Release checklist</h2>
+<ol class="steps">
+<li>On a branch, run <code>npm ci</code>, <code>npm run check</code> and <code>npm run test:e2e</code>.</li>
+<li>Raise <code>version</code> in <code>package.json</code> and add to the changelog.</li>
+<li>Push, wait for the workflow to pass, open a pull request.</li>
+<li>If records, finance rules, storage or backups changed, run the <a href="developer.html#dev-vault">vault check</a>.</li>
+<li><strong>Make a backup on every device.</strong></li>
+<li>Merge into <code>main</code> with a merge commit whose message does not start with <code>[CF-Pages-Skip]</code>, or nothing is deployed.</li>
+<li>Check the deployed site, update the installed apps, and run the health check.</li>
+</ol>
+
+<h2 id="rel-verify">Check the deployment</h2>
+<pre><code>$env:LIVE_URL='https://paisa-e04.pages.dev'
+npm run test:e2e -- live install journey backup</code></pre>
+<p>It uses invented data in throwaway browser profiles. In the Cloudflare dashboard, Deployments shows which commit is published.</p>
+
+<h2 id="rel-rollback">Rolling back</h2>
+<p>In Cloudflare: Deployments, the earlier one, the menu, <b class="ui">Rollback to this deployment</b>. In git: <code>git revert -m 1</code> with the merge commit, then push. Never rewrite the history of <code>main</code>.</p>
+<ul>
+<li>Do not roll back across a change of data version. The older app refuses newer data.</li>
+<li><span class="badge since">From version 1.3.0 (not yet released)</span> Before going back to 1.2.0, run the health check. With set-aside records, <strong>do not roll back</strong>: 1.2.0 deletes their files.</li>
+<li>1.3.0 keeps data version 2 and backup format 1, so backups move both ways between it and 1.2.0. Files prepared by Desktop Vault 1.1.0 are the exception.</li>
+</ul>

@@ -14,9 +14,11 @@ S = W / 'docs'
 # The navigation. Every file in content/ (NN-name.html -> name.html) must be listed exactly once.
 GROUPS = [
     ('use', 'Using the app', ['start', 'overview', 'transactions', 'accounts', 'budgets', 'recurring',
-        'goals', 'debts', 'purchases-documents', 'reports', 'backup', 'settings']),
-    ('how', 'How it works underneath', ['architecture', 'data', 'encryption', 'backup-format',
-        'calculations', 'offline-hosting']),
+        'goals', 'debts', 'purchases-documents', 'reports', 'backup', 'settings', 'troubleshooting']),
+    ('vault', 'Desktop Vault', ['vault', 'vault-use', 'vault-cleanup', 'vault-recovery']),
+    ('how', 'How it works underneath', ['architecture', 'data', 'encryption', 'threat-model',
+        'backup-format', 'calculations', 'offline-hosting']),
+    ('dev', 'For developers', ['developer', 'release', 'disaster']),
 ]
 
 CSP = ("default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; "

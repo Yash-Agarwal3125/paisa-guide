@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Security, privacy and threat model – Paisa guide</title>
+<meta name="description" content="Who Paisa protects your records from, who it does not, and what is left readable on the device.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
+</head>
+<body data-index="search-index.json?v=41d4f86923">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html" aria-current="page">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#how">How it works underneath</a></li><li aria-current="page">Security, privacy and threat model</li></ol></nav>
+<h1>Security, privacy and threat model</h1>
+<p class="lead">Who Paisa protects your records from, who it does not, and what is left readable on the device.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#tm-threats">Threats</a></li><li><a href="#tm-readable">What is readable without the passphrase</a></li><li><a href="#tm-residual">Risks that remain</a></li><li><a href="#tm-habits">What you should do</a></li></ol></details>
+
+<p>This page is for judging the risks. How the encryption works is in <a href="encryption.html">Encryption explained</a>. These reviews were done by the people who built the app and by AI reviewers. There has been no external audit.</p>
+
+<h2 id="tm-threats">Threats</h2>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Threat</th><th>Protected?</th></tr></thead>
+<tbody>
+<tr><td>Someone copies the browser’s data or takes the disk</td><td>Yes, as far as the passphrase is strong</td></tr>
+<tr><td>Someone obtains a backup file</td><td>Yes, as far as its passphrase is strong</td></tr>
+<tr><td>Someone picks up the locked device</td><td>Records cannot be read. They can be deleted, or replaced by restoring another backup.</td></tr>
+<tr><td>A damaged or hostile backup file is opened</td><td>Damaged files are rejected before anything is written. Broken links inside are shown as warnings.</td></tr>
+<tr><td>The app closes, or storage fills, during a write</td><td>Yes. Writes happen completely or not at all.</td></tr>
+<tr><td>Someone uses the device while it is unlocked</td><td><strong>No.</strong> Automatic locking only limits the time.</td></tr>
+<tr><td>Harmful software, or a browser extension that can read the page</td><td><strong>No.</strong></td></tr>
+<tr><td>A harmful update published at the app’s address</td><td><strong>No.</strong> Whoever controls the hosting or source account could publish one.</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="tm-readable">What is readable without the passphrase</h2>
+<ul>
+<li>Names of the tables, random record IDs, how many rows there are and how large each is.</li>
+<li>The key-derivation settings, a save counter and the data version.</li>
+<li>In the browser’s simple storage: the theme, the photo setting, whether the icon number is on, and which reminders are hidden until when.</li>
+<li><span class="badge since">From version 1.3.0 (not yet released)</span> The table and ID of a record set aside by a repair.</li>
+</ul>
+<p>Names, amounts, dates, notes, file names and file contents are not readable.</p>
+
+<h2 id="tm-residual">Risks that remain</h2>
+<ul>
+<li><strong>A forgotten passphrase</strong> means permanent loss.</li>
+<li><strong>No hardware protection.</strong> No Face ID or security chip. Someone with a copy can guess offline without limit, so use several random words.</li>
+<li><strong>Memory.</strong> A web app cannot reliably wipe what it had decrypted.</li>
+<li><strong>Rollback and deletion.</strong> Someone who can write to the storage could put back an older row or remove one without being noticed, unless it breaks a link or a balance.</li>
+<li><strong>Old copies</strong> keep their old passphrase. See <a href="settings.html#security">changing the passphrase</a>.</li>
+<li><strong>Eviction.</strong> A browser may clear the data. Backups are the only protection.</li>
+<li><strong>Exports</strong> (CSV, JSON, downloaded receipts, printouts) are not encrypted.</li>
+<li><strong>Screen and keyboard.</strong> The iPhone’s app switcher may show the last screen. A keyboard or extension may see what you type.</li>
+<li><strong>Harmful files.</strong> Attachments are limited to PDF, JPEG, PNG and WebP and recognised by their contents, but they are not scanned for malware.</li>
+</ul>
+
+<h2 id="tm-habits">What you should do</h2>
+<ul>
+<li>Use a long passphrase of random words, and keep the device’s own passcode on.</li>
+<li>Keep backups in a second place, and check one now and then.</li>
+<li>Protect the accounts that can publish the app with two-factor authentication, if you run your own copy.</li>
+</ul>
+<nav class="next" aria-label="Chapters"><a class="prev" href="encryption.html"><small>Previous</small>How your data is protected</a><a class="nxt" href="backup-format.html"><small>Next</small>Inside a backup file</a></nav>
+</main>
+</div>
+</body>
+</html>

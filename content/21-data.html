@@ -28,6 +28,7 @@
 <li>12 tables for your records, described <a href="#data-tables">below</a>.</li>
 <li><code>blobs</code>: the contents of your receipts and documents, encrypted. “Blob” is the usual word for a block of file data.</li>
 <li><code>meta</code>: three technical entries. They are the encryption key in locked form with its settings, the revision number that counts saves, and the data version.</li>
+<li><span class="badge since">From version 1.3.0 (not yet released)</span> <code>meta</code> can also hold records set aside by a repair, under <code>aside:table:id</code>. The contents stay encrypted; the table name and record ID are readable.</li>
 </ul>
 <h3>What one stored row looks like</h3>
 <table>
@@ -193,6 +194,7 @@
 </table>
 <ul>
 <li>The text is converted directly to a whole number by <code>parseMoney</code> in <code>src/domain/money.ts</code>. Rupee signs, commas and spaces are ignored.</li>
+<li><span class="badge since">From version 1.3.0 (not yet released)</span> A decimal comma such as <code>12,50</code> is refused instead of read as 1250.</li>
 <li>When a calculation must round, such as interest, halves are rounded away from zero, in one single place (<code>mulDiv</code>).</li>
 <li>Amounts are shown with Indian grouping, such as ₹1,00,000. Paise appear only if they are not zero.</li>
 <li>Interest rates are also stored as whole numbers: 10.5% is 1050.</li>
@@ -301,6 +303,7 @@
 <figure><img src="img/filters.webp" alt="The filter panel on the Transactions screen, including the Show field"><figcaption>To open the bin, go to Transactions, tap Filters and set Show to Bin.</figcaption></figure>
 <ul>
 <li><strong>Refunds go along.</strong> If you delete an expense, its refunds go to the bin too. Restoring brings them back together.</li>
+<li><span class="badge since">From version 1.3.0 (not yet released)</span> <strong>Repayments</strong> belong to their expense too: restoring one brings the other, and an expense with a repayment cannot be binned until the repayment is.</li>
 <li><strong>Links and receipts are kept</strong> while the transaction is in the bin.</li>
 <li><strong>The bin does not empty itself.</strong> Things stay until you select them there and delete them permanently, or tap <b class="ui">Empty bin</b> on the <b class="ui">Storage</b> tab.</li>
 <li><strong>Permanent deletion</strong> removes the record and its receipts and clears links to it. A purchase or claim that pointed to it stays, without the link. The claim is also marked as not coming.</li>
@@ -323,6 +326,7 @@
 <p>Two different jobs keep the database small. One removes files nobody needs. The other gives the freed space back to the device.</p>
 <h3>Garbage collection: files without a record</h3>
 <p><strong>Garbage collection</strong> means finding and removing what nothing refers to any more. Here that is an encrypted file in <code>blobs</code> whose document record is gone. Normally both are deleted together, so there is rarely anything to find. It can happen when a damaged record had to be removed.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> The file of a set-aside attachment record is kept until the record is put back. An older version of the app would delete it.</p>
 <ul>
 <li><code>collectGarbage</code> in <code>src/state/session.ts</code> runs after every unlock, in the background.</li>
 <li><code>Vault.removeOrphans</code> compares the ids of the stored files with the document records and deletes the files that are left over.</li>

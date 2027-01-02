@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Building and testing – Paisa guide</title>
+<meta name="description" content="Set up the project, run the checks and browser tests, change what is stored, and how the Desktop Vault is built.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
+</head>
+<body data-index="search-index.json?v=41d4f86923">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html" aria-current="page">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#dev">For developers</a></li><li aria-current="page">Building and testing</li></ol></nav>
+<h1>Building and testing</h1>
+<p class="lead">Set up the project, run the checks and browser tests, change what is stored, and how the Desktop Vault is built.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#dev-setup">Set up</a></li><li><a href="#dev-commands">Everyday commands</a></li><li><a href="#dev-test">Testing</a></li><li><a href="#dev-migrate">Changing what is stored (migrations)</a></li><li><a href="#dev-deps">Dependencies</a></li><li><a href="#dev-vault">The Desktop Vault code</a></li></ol></details>
+
+<p>For a developer who has never seen the project. The source is in a private repository; commands are for Windows PowerShell. How the parts fit together is in <a href="architecture.html">Architecture</a>.</p>
+
+<h2 id="dev-setup">Set up</h2>
+<p>You need Git, Node.js 24 (named in <code>.node-version</code>; the package asks for 22 or later), and Edge or Chrome. Keep the folder outside any syncing folder.</p>
+<pre><code>npm ci
+npx playwright install chromium webkit</code></pre>
+
+<h2 id="dev-commands">Everyday commands</h2>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>npm run dev</code></td><td>Development server</td></tr>
+<tr><td><code>npm run check</code></td><td>Types, lint, formatting, unit and integration tests, build</td></tr>
+<tr><td><code>npm run build</code></td><td>Production build into <code>dist</code></td></tr>
+<tr><td><code>npm run preview</code></td><td>Serves <code>dist</code> on port 4173 with the production security headers</td></tr>
+<tr><td><code>npm run test:e2e</code></td><td>Browser tests. Build first.</td></tr>
+<tr><td><code>npx vitest run backup</code></td><td>Only test files with “backup” in the name</td></tr>
+<tr><td><code>npm run format</code></td><td>Fixes formatting</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="dev-test">Testing</h2>
+<p>Unit tests check money, dates and finance rules with figures worked out by hand. Integration tests run the encrypted storage, backup and restore against an in-memory database. Browser tests run the built app in Chromium at laptop size and WebKit at iPhone 14 size. All data is invented.</p>
+<p>WebKit on a computer is <strong>not</strong> Safari on an iPhone: there is no Home Screen mode, iOS keyboard, share sheet, Files app, camera or real suspension. Nothing has been run on a physical iPhone.</p>
+<h3 id="dev-test-reading-failures">Reading failures</h3>
+<ul>
+<li>Typecheck and lint messages start with the file, line and column. Fix the first and run again.</li>
+<li>A test that passes alone but fails with others usually means a slow machine.</li>
+<li>For a browser test, read the screenshot and <code>error-context.md</code> in <code>test-results</code>.</li>
+</ul>
+
+<h2 id="dev-migrate">Changing what is stored (migrations)</h2>
+<ol class="steps">
+<li>Change the schema in <code>src/validation/schema.ts</code>.</li>
+<li>Raise <code>DATA_VERSION</code> in <code>src/db/migrations.ts</code> and add <code>steps[previousVersion]</code>. A step may meet a missing or broken table in an old backup, and must not overwrite a value that exists.</li>
+<li>Add a test with old data, then run the fixture tests.</li>
+<li>Back up real data before installing: the upgrade rewrites the database and <strong>cannot be rolled back</strong>.</li>
+<li>Run the Desktop Vault check. It stores the same records and must run the same step.</li>
+<li>Add a backup fixture for the released version. Never regenerate old ones.</li>
+</ol>
+<h3 id="dev-migrate-compatibility-rules">Compatibility rules</h3>
+<ul>
+<li>Every release restores every backup made by an earlier one.</li>
+<li>Readers refuse unknown header or manifest fields, so adding one needs a new format version.</li>
+<li>Never tighten a rule for stored data without a migration, and never raise the lowest accepted round count.</li>
+</ul>
+
+<h2 id="dev-deps">Dependencies</h2>
+<pre><code>npm outdated
+npm audit --omit=dev
+npm update
+npm run check
+npm run test:e2e</code></pre>
+<p>Update a major version alone, on its own branch. Do not run <code>npm audit fix --force</code>: it downgrades the service-worker plugin. The app ships React, React Router, React Hook Form, Dexie, Zod, Recharts and Lucide.</p>
+
+<h2 id="dev-vault">The Desktop Vault code</h2>
+<p>It is in <code>desktop/</code> on the branch <code>feature/paisa-desktop-vault</code>: a React page, a core with an SQLite database held in memory (sql.js), and a small Tauri shell in Rust that can reach one folder and list backups in Downloads. It has no command that deletes files. It reuses the money rules, checks, encryption and backup format from <code>src</code>.</p>
+<pre><code>npm ci
+cd desktop
+npm ci
+npm test
+npx vite --mode demo</code></pre>
+<p>The screen test runs from the repository root with <code>npx playwright test -c desktop/playwright.config.ts</code>. A GitHub Actions workflow builds the installer when <code>desktop/</code> changes on that branch; it runs every test except the screen test.</p>
+<h3 id="dev-vault-what-it-relies-on">What it relies on</h3>
+<p>The backup format, the record shapes and IDs, the finance rules and the migrations. To check a change to the phone app against the vault:</p>
+<pre><code>git switch feature/paisa-desktop-vault
+git merge --no-commit --no-ff your-branch
+npm ci
+npm ci --prefix desktop
+npx tsc -p desktop --noEmit
+npm test --prefix desktop
+git merge --abort
+git switch your-branch</code></pre>
+<nav class="next" aria-label="Chapters"><a class="prev" href="offline-hosting.html"><small>Previous</small>Offline use, updates, hosting and testing</a><a class="nxt" href="release.html"><small>Next</small>Release, deploy and rollback</a></nav>
+</main>
+</div>
+</body>
+</html>

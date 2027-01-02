@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=19b59be7a3">
-<script src="site.js?v=19b59be7a3" defer></script>
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
 </head>
-<body data-index="search-index.json?v=19b59be7a3">
+<body data-index="search-index.json?v=41d4f86923">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -28,7 +28,7 @@
 </div>
 </header>
 <div class="layout">
-<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html" aria-current="page">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html" aria-current="page">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Recording money</li></ol></nav>
 <h1>Recording money</h1>
@@ -70,6 +70,7 @@
 
 <h3 id="tx-fields-amount">Amount</h3>
 <p>Rupees, with up to two decimals for paise. <code>1250</code>, <code>1,250.50</code> and <code>₹99</code> are all accepted.</p>
+<div class="note"><p><span class="badge since">From version 1.3.0 (not yet released)</span> A comma followed by one or two digits at the end, such as <code>12,50</code>, is refused. Earlier versions read it as ₹1,250.</p></div>
 <p>The amount must be more than zero, and you never type a minus sign. The type decides whether money comes in or goes out. The largest amount allowed is ₹1,000 crore.</p>
 
 <h3 id="tx-fields-category">Category</h3>
@@ -108,6 +109,7 @@
 
 <h3 id="tx-fields-pending">Pending</h3>
 <p>Tick <b class="ui">Pending</b> for money that has not moved yet, such as a cheque that has not cleared or a payment you plan for next week.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Once a refund or a repayment has been recorded for a completed expense, you cannot change that expense back to pending. Delete the refund or repayment first.</p>
 <p>A pending transaction shows a <strong>Pending</strong> badge. It changes no balance, budget, spending or income. The safe spending figure and the forecast do set the money aside.</p>
 <p>It does not complete itself on its date. When the money moves, open it, tap <b class="ui">Edit</b>, untick <b class="ui">Pending</b>, correct the date if needed, and save.</p>
 
@@ -377,6 +379,7 @@
 <h2 id="tx-delete">Delete, restore and the bin</h2>
 <h3 id="tx-delete-delete">Delete</h3>
 <p>Open the transaction, tap the bin icon, and confirm with <b class="ui">Delete</b>. It moves to the bin and stops counting everywhere. Refunds linked to a deleted expense go to the bin with it.</p>
+<div class="note"><p><span class="badge since">From version 1.3.0 (not yet released)</span> An expense that someone has already paid you back for cannot be deleted until you delete that repayment. In 1.2.0 it can, which leaves the repayment without its expense.</p></div>
 
 <h3 id="tx-delete-find-the-bin-and-restore">Find the bin and restore</h3>
 <ol class="steps">
@@ -385,6 +388,7 @@
 <li>Tap a transaction, then <b class="ui">Restore</b>.</li>
 </ol>
 <p>It returns with its links and receipts, and the figures update. Refunds deleted together with an expense come back with it. Restoring a refund also restores its expense.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Restoring a repayment from the bin brings back its expense too, and the other way round when they were deleted together. A repayment also moves with its expense when you change the category, as a refund does.</p>
 <p>The bin never empties itself. To leave it, set <b class="ui">Show</b> back to <b class="ui">Completed and pending</b>, or tap <b class="ui">Clear all filters</b>.</p>
 
 <h3 id="tx-delete-delete-permanently">Delete permanently</h3>

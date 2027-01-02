@@ -1,0 +1,75 @@
+<!-- title: Desktop Vault: set up | summary: The Windows companion that keeps an encrypted archive of your full history: what works, installing, the folder, and the first import. -->
+<p>Paisa Desktop Vault is a separate Windows app. The phone remains the place where you enter things. The vault reads the backups you make there, keeps your complete history with every receipt, and shows figures from it. It does not use the internet.</p>
+<div class="note warn"><p>The vault is not part of the phone app or its website. It lives on a separate development branch. The version described here is <strong>1.0.1</strong>. Nothing in it has been tried with a physical iPhone, a real LocalSend transfer or real financial data.</p></div>
+
+<h2 id="vault-status">What works, and how sure we are</h2>
+<p><span class="badge tested">Tested</span> has automated tests. <span class="badge implemented">Implemented</span> exists, but that part was not tested. <span class="badge experimental">Experimental</span> do not rely on it. <span class="badge unavailable">Unavailable</span> does not exist.</p>
+<table>
+<thead><tr><th>Feature</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>Create a vault, lock, unlock</td><td><span class="badge tested">Tested</span></td></tr>
+<tr><td>Import phone backups, duplicates, older backups</td><td><span class="badge tested">Tested</span></td></tr>
+<tr><td>Overview, analytics, search, reports, Excel and CSV</td><td><span class="badge tested">Tested</span></td></tr>
+<tr><td>Archive check and damaged-database fallback</td><td><span class="badge tested">Tested</span></td></tr>
+<tr><td>Copy the vault, and choosing another folder</td><td><span class="badge implemented">Implemented</span> the Windows file pickers were not tested</td></tr>
+<tr><td>Printing and saving as PDF</td><td><span class="badge implemented">Implemented</span> not tested</td></tr>
+<tr><td>Preparing a smaller file for the phone</td><td><span class="badge experimental">Experimental</span> not safe for real data, see <a href="vault-cleanup.html">Cleanup</a></td></tr>
+<tr><td>Password reset, sync, entering transactions</td><td><span class="badge unavailable">Unavailable</span></td></tr>
+</tbody>
+</table>
+<p>The last recorded test run was for version 1.0.0, on 30 December 2026: 57 unit tests, 7 tests of the Windows shell and one full run through the screens in Chromium, all passed. Version 1.0.1 added finding backups in Downloads and refusing to start a vault inside another.</p>
+
+<h2 id="vault-install">Install</h2>
+<ol class="steps">
+<li>Download the <b class="ui">installer</b> artifact from your own GitHub build of the vault and unzip it. Builds are kept for 7 days.</li>
+<li>Run the setup file.</li>
+<li>Windows SmartScreen may warn you, because the installer is not signed. Choose <b class="ui">More info</b>, then <b class="ui">Run anyway</b>, only for a file you downloaded from your own build.</li>
+</ol>
+
+<h2 id="vault-folder">Choose the folder and password</h2>
+<p>If the computer has a D: drive, the app suggests <code>D:\PaisaVault</code>. Otherwise it suggests a folder named <code>PaisaVault</code> in your user folder. <b class="ui">Change</b> picks another.</p>
+<ul>
+<li>Folders that sync to the internet, such as OneDrive, Dropbox, Google Drive or iCloud, are refused.</li>
+<li>Do not pick a folder inside a vault.</li>
+<li>The vault password needs at least 12 characters, typed twice. There is no reset.</li>
+</ul>
+<p>Then choose <b class="ui">Create vault</b>.</p>
+
+<h2 id="vault-files">Where the data lives</h2>
+<table>
+<thead><tr><th>Inside the vault folder</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>Database/vault.json</code></td><td>The data key, locked with your password</td></tr>
+<tr><td><code>Database/archive.vault</code></td><td>The database, encrypted</td></tr>
+<tr><td><code>Database/archive.previous.vault</code></td><td>The database from before the last save</td></tr>
+<tr><td><code>Attachments</code></td><td>One encrypted file for each receipt or document</td></tr>
+<tr><td><code>Archives</code></td><td>Your imported backups, unchanged</td></tr>
+<tr><td><code>Recovery</code></td><td>Files prepared for the phone</td></tr>
+<tr><td><code>Incoming</code></td><td>Received backups</td></tr>
+<tr><td><code>Reports</code>, <code>Exports</code></td><td>Readable copies you made. <strong>Not encrypted.</strong></td></tr>
+<tr><td><code>Logs</code></td><td>Created with the vault; nothing is put there</td></tr>
+</tbody>
+</table>
+
+<h2 id="vault-import">Bring in a backup</h2>
+<p>You need no folder setting: the app looks in the Windows Downloads folder, where LocalSend saves files, and copies what it takes into <code>Incoming</code>. The original stays in Downloads.</p>
+<ol class="steps">
+<li>Open LocalSend on the computer.</li>
+<li>On the phone, create a backup, tap <b class="ui">Share</b>, then <b class="ui">LocalSend</b>, and send it.</li>
+<li>Wait until the app lists it under <b class="ui">Received from your phone</b>. It has arrived only when it is listed.</li>
+<li>Choose <b class="ui">Import</b>, or <b class="ui">Choose a backup file</b> for a file elsewhere.</li>
+<li>Type the backup’s passphrase. It is not stored.</li>
+<li>Read the summary. If it says records are gone from the phone that you did not delete, restore them on the phone from an earlier backup.</li>
+</ol>
+<h3>Rules for importing</h3>
+<ul>
+<li>The same file, or a backup made at the same moment as one already there, is refused.</li>
+<li>A backup from a different set of records is refused. Use a separate vault for it.</li>
+<li>A file the vault itself prepared, or a backup dated in the future, is refused.</li>
+<li>The newest backup decides the present. An older one only adds what is missing.</li>
+<li>Records you deleted on the phone stay in the archive, marked, and count in no total.</li>
+<li>Nothing is recorded unless every record and file could be checked and stored.</li>
+</ul>
+
+<h2 id="vault-lock">Unlocking and locking</h2>
+<p>Enter the vault password. The app locks after 10 minutes without use; under Settings you can choose another time. <b class="ui">Lock</b> locks at once. <b class="ui">Change the vault password</b> is also under Settings; it does not encrypt the data again.</p>

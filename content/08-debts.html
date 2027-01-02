@@ -184,6 +184,7 @@
 </ol>
 <p>The EMI then appears on the <b class="ui">Recurring</b> page and under "Coming up" on the Overview. Tap <b class="ui">Pay</b> there when you have paid it.</p>
 <p>From a schedule, interest is suggested for the schedule's own period: three months for a quarterly one. If "Category for interest" is empty, no interest is suggested.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Recording a repayment from the Loans screen uses the same period when the loan has a scheduled payment that is due, and never suggests more interest than the amount being paid.</p>
 <p>When the loan is fully repaid, its EMIs stop appearing as due. The last one is reduced to what is left.</p>
 <p>A loan you gave has no "Schedule EMI" button. You can still add one on the <b class="ui">Recurring</b> page: choose the kind "Loan EMI", then the loan.</p>
 
@@ -306,6 +307,7 @@
 
 <h2 id="debts-questions">Common questions</h2>
 <details><summary>Why can I not delete a loan, deposit or reimbursement?</summary><p>An entry or a recurring schedule is still linked to it. The entry may be in the bin. Delete those for good first.</p><p>Or keep it: use "Closed" for a loan or deposit, and "Will not be paid back" for a reimbursement.</p></details>
+<details><summary>Can a loan or deposit start in the future?</summary><p><span class="badge since">From version 1.3.0 (not yet released)</span> No. An “as of” date after today is refused.</p></details>
 <details><summary>Why is my repayment or refund refused?</summary><p>It is probably more than what is left. The message says by how much. The other common reason is a date before the "As of" date.</p></details>
 <details><summary>I recorded a payment but the outstanding amount did not change.</summary><p>Check whether it is marked Pending. Pending entries leave every balance unchanged until you mark them completed.</p></details>
 <details><summary>My card's figure does not match the bank.</summary><p>Look for a missing purchase, fee or refund first. If you cannot find it, use <b class="ui">Correct balance</b> on the Accounts page.</p></details>

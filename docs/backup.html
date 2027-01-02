@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=19b59be7a3">
-<script src="site.js?v=19b59be7a3" defer></script>
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
 </head>
-<body data-index="search-index.json?v=19b59be7a3">
+<body data-index="search-index.json?v=41d4f86923">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -28,7 +28,7 @@
 </div>
 </header>
 <div class="layout">
-<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html" aria-current="page">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html" aria-current="page">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Backup, restore and moving to your laptop</li></ol></nav>
 <h1>Backup, restore and moving to your laptop</h1>
@@ -84,6 +84,7 @@
 </ol>
 <p>If you cancel the share sheet, the backup is not recorded. There is also a <b class="ui">Save file</b> button, but Home Screen apps on the iPhone do not always handle downloads well, so prefer <b class="ui">Share</b>.</p>
 <p>Above 100 MB the app adds a hint, because an iPhone has to load a shared file into memory completely. If sharing closes the app, use <b class="ui">Save file</b>, and shrink the photos on the <b class="ui">Storage</b> tab.</p>
+<div class="note"><p><span class="badge since">From version 1.3.0 (not yet released)</span> If your records have a problem, for example a link to something that no longer exists, a box titled “Your records have a problem” lists it when the backup is made. It also says how many set-aside records are <strong>not</strong> in the file.</p></div>
 <h3 id="save-share-on-windows">On Windows</h3>
 <ol class="steps">
 <li>Click <b class="ui">Save file</b>. The file goes to your downloads folder.</li>
@@ -126,6 +127,7 @@
 <li>On the Backup tab, tap <b class="ui">Restore</b>.</li>
 <li>Choose the file, enter its passphrase and tap <b class="ui">Check backup</b>. Nothing has changed yet.</li>
 <li>Read the summary. Check the <strong>Created</strong> date above all, so that you do not restore an old file by mistake.</li>
+<li><span class="badge since">From version 1.3.0 (not yet released)</span> If records on this device were added or changed after the backup, the confirmation says how many.</li>
 <li>Tap <b class="ui">Restore this backup</b>.</li>
 <li>Type <code>REPLACE</code> in capital letters. The button stays off until you do. This stops an accidental tap from wiping your records.</li>
 <li>Tap <b class="ui">Replace with backup</b> and wait for “Backup restored and verified”. The window cannot be closed until then.</li>
@@ -219,6 +221,7 @@
 <h3 id="problems-the-app-says-stored-data-is-damaged">The app says stored data is damaged</h3>
 <p>The message is “Your passphrase is correct, but part of the data stored on this device is damaged.” If you have a recent backup, restore it. That is the best answer.</p>
 <p>If not, tap <b class="ui">Open what is readable</b>. The app removes the damaged records for good, opens the rest, removes files whose own record was lost, and tells you how many were lost. Then compare your balances with the bank and create a backup at once.</p>
+<div class="note warn"><p><span class="badge since">From version 1.3.0 (not yet released)</span> Records that cannot be decrypted are still removed. Records that can be read but break a rule are set aside instead of deleted. After an update, use <a href="settings.html#storage-health">Health check</a> to put them back. Restoring a backup discards them.</p></div>
 <h3 id="problems-the-app-shows-the-welcome-screen-as-if-it-were-n">The app shows the welcome screen, as if it were new</h3>
 <p>The browser’s data was cleared, or you opened Paisa in a different place. First check that you are in the usual app: Safari and the Home Screen app keep separate data, and so do Edge and Chrome. If it is the right one, do not set up again. Tap <b class="ui">Restore from a backup</b>.</p>
 <h3 id="problems-you-have-a-new-phone">You have a new phone</h3>
@@ -240,6 +243,19 @@
 <tr><td>There is not enough free storage</td><td>Free some space. Both copies must fit for a moment.</td></tr>
 </table></div>
 <p>A “Please note” box is different. It points out a small problem in the records, and you can still restore that backup.</p>
+<h3 id="problems-a-file-prepared-by-desktop-vault">A file prepared by Desktop Vault</h3>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> <a href="vault-cleanup.html">Desktop Vault</a> can prepare a smaller set of records for the phone. Restoring such a file <strong>removes old records</strong>, so the app installs it only while your records are exactly those of the backup it was made from. It compares a fingerprint over all records. There is no way to override this.</p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Refused because</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Your records changed since that backup, or another window saved meanwhile</td><td>Create a new backup, import it into the vault and prepare the file again</td></tr>
+<tr><td>The device has set-aside records</td><td>Put them back first, then do the same</td></tr>
+<tr><td>You restored from the lock screen and data exists</td><td>Unlock, then restore under Backup &amp; settings</td></tr>
+<tr><td>The file was made by Desktop Vault 1.0</td><td>Update the vault and prepare again</td></tr>
+</tbody>
+</table></div>
+<p>Version 1.2.0 refuses files from vault 1.1.0 as “made by a newer version”.</p>
+<div class="note danger"><p>Version 1.2.0, which is the released one, <strong>does not check</strong> a file from vault 1.0.1: it replaces your records with it, and anything entered since that backup is lost. Do not treat phone cleanup as safe for real data.</p></div>
 <h3 id="problems-a-backup-cannot-be-created">A backup cannot be created</h3>
 <p>If the app names an attachment that cannot be read, delete that attachment and try again. If it says the app was locked before the backup finished, unlock it and keep it on screen this time.</p>
 <nav class="next" aria-label="Chapters"><a class="prev" href="reports.html"><small>Previous</small>Reports and forecasts</a><a class="nxt" href="settings.html"><small>Next</small>Settings, security and questions</a></nav>

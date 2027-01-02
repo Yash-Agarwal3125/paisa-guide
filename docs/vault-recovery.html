@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Desktop Vault: recovery – Paisa guide</title>
+<meta name="description" content="Damaged database, forgotten password, a broken laptop, a missing folder and a phone that looks wrong after a cleanup.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
+</head>
+<body data-index="search-index.json?v=41d4f86923">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html" aria-current="page">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#vault">Desktop Vault</a></li><li aria-current="page">Desktop Vault: recovery</li></ol></nav>
+<h1>Desktop Vault: recovery</h1>
+<p class="lead">Damaged database, forgotten password, a broken laptop, a missing folder and a phone that looks wrong after a cleanup.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#vr-database">Damaged database</a></li><li><a href="#vr-password">Forgotten vault password, or starting again</a></li><li><a href="#vr-laptop">Broken or new laptop</a></li><li><a href="#vr-folder">The folder cannot be found</a></li><li><a href="#vr-phone">The phone looks wrong after a cleanup</a></li><li><a href="#vr-lost">What cannot be recovered</a></li><li><a href="#vr-remove">Removing the vault</a></li></ol></details>
+
+<p>Most recoveries need the passphrase of your phone backups.</p>
+
+<h2 id="vr-database">Damaged database</h2>
+<p>If the last database is damaged, the app opens the one from before the last change and says so. Import your latest backup again. If the vault does not open at all, copy your USB copy to the computer’s disk and choose <b class="ui">Open another vault</b>, or start again and rebuild.</p>
+
+<h2 id="vr-password">Forgotten vault password, or starting again</h2>
+<ol class="steps">
+<li>On the lock screen choose <b class="ui">I forgot the password</b> and type <code>NEW VAULT</code>. The old database folder is renamed, not deleted.</li>
+<li>Create a vault with a new password.</li>
+<li>On Archive choose <b class="ui">Rebuild the archive</b>.</li>
+<li>Type the passphrase of the backups. Files with another passphrase are skipped and counted; run it again with that one.</li>
+</ol>
+<p>The rebuild reads <code>Archives</code> and <code>Recovery</code>. Keep both. Without the prepared files, records that a cleanup moved would look deleted.</p>
+
+<h2 id="vr-laptop">Broken or new laptop</h2>
+<ol class="steps">
+<li>Install the app.</li>
+<li>Copy your newest <code>PaisaVault-</code> folder from USB to the computer’s own disk.</li>
+<li>On the setup screen choose <b class="ui">Change</b> and select it.</li>
+<li>Unlock with the password that copy was made with.</li>
+<li>Import your latest phone backup.</li>
+</ol>
+
+<h2 id="vr-folder">The folder cannot be found</h2>
+<p>The app stops with an error if its folder is gone. Connect the drive and start again. If the folder is lost, copy your USB copy to the computer, then <b class="ui">Choose another folder</b>.</p>
+
+<h2 id="vr-phone">The phone looks wrong after a cleanup</h2>
+<ol class="steps">
+<li>On the phone, restore the extra backup you made just before the cleanup.</li>
+<li>Without it, restore the original backup from <code>Archives</code> that the cleanup was made from. Later entries are not in it.</li>
+<li>Make a new backup and import it. Phone storage then shows that the cleanup is no longer on the phone.</li>
+</ol>
+
+<h2 id="vr-lost">What cannot be recovered</h2>
+<ul>
+<li>A vault, when both its password and the backup passphrase are lost.</li>
+<li>Records that were never in an imported backup, if the phone lost them.</li>
+<li>Everything, if the laptop fails and there is no USB copy and no backup elsewhere.</li>
+</ul>
+
+<h2 id="vr-remove">Removing the vault</h2>
+<p>Uninstall it in Windows. The vault folder stays where it is. The phone app is not affected.</p>
+<nav class="next" aria-label="Chapters"><a class="prev" href="vault-cleanup.html"><small>Previous</small>Desktop Vault: freeing phone space</a><a class="nxt" href="architecture.html"><small>Next</small>How Paisa works: the big picture</a></nav>
+</main>
+</div>
+</body>
+</html>

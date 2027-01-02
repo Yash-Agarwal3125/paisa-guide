@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Desktop Vault: freeing phone space – Paisa guide</title>
+<meta name="description" content="Preparing a smaller set of records for the phone: why it is not yet safe for real data, what stays, and the new protections.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
+</head>
+<body data-index="search-index.json?v=41d4f86923">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html" aria-current="page">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#vault">Desktop Vault</a></li><li aria-current="page">Desktop Vault: freeing phone space</li></ol></nav>
+<h1>Desktop Vault: freeing phone space</h1>
+<p class="lead">Preparing a smaller set of records for the phone: why it is not yet safe for real data, what stays, and the new protections.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#vc-known">Known problems in vault 1.0.1</a></li><li><a href="#vc-new">Being built: vault 1.1.0 with phone app 1.3.0</a></li><li><a href="#vc-how">How the cleanup is designed</a></li><li><a href="#vc-steps">The steps, for invented data</a></li></ol></details>
+
+<div class="note danger"><p><strong>Do not use phone cleanup with real data yet.</strong> It is experimental. With phone app 1.2.0 and vault 1.0.1, installing a prepared file replaces your records without checking them. Anything entered after the backup it was made from is lost. A transfer or a new receipt changes no total, so comparing net worth does not catch it.</p></div>
+
+<h2 id="vc-known">Known problems in vault 1.0.1</h2>
+<ul>
+<li>Preparing a file does not notice entries made after the backup. The only guards are a tick box, a 24-hour limit and your own comparison of net worth.</li>
+<li>Documents attached to no record leave the phone by age alone. They stay in the vault.</li>
+<li>The archive is not upgraded when Paisa’s data format changes. After such a change the vault could refuse its own archive.</li>
+</ul>
+<p>These were found by reading the code and have not been reproduced.</p>
+
+<h2 id="vc-new">Being built: vault 1.1.0 with phone app 1.3.0</h2>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> <span class="badge experimental">Experimental</span></p>
+<p>The phone side is written:</p>
+<ul>
+<li>A prepared file has <a href="backup-format.html#fmt-cleanup">format version 2</a>. Version 1.2.0 refuses it as made by a newer version.</li>
+<li>It is installed only while the phone’s records are exactly those of the backup it was made from, by a fingerprint over all records.</li>
+<li>It is refused from the lock screen when data exists, when records are set aside, and when another window saved meanwhile. There is no override.</li>
+<li>Files from vault 1.0 are refused on a phone that has data.</li>
+</ul>
+<p>The remedy for any refusal: make a new backup, import it into the vault, prepare the file again.</p>
+<p>Planned for vault 1.1.0 itself, and <strong>not part of any released installer</strong>:</p>
+<ul>
+<li>refusing to prepare while a newer backup is waiting to be imported;</li>
+<li>keeping documents that belong to no record on the phone;</li>
+<li>upgrading its own archive when the data format changes, keeping a copy from before.</li>
+</ul>
+
+<h2 id="vc-how">How the cleanup is designed</h2>
+<p>The result is a smaller, ordinary set of records, which the phone installs with its own restore. The cutoff is 15 calendar months before today. By default only receipts and documents move. The other choice also moves settled transactions, money-owed entries and finished budgets.</p>
+<h3 id="vc-how-what-always-stays-on-the-phone">What always stays on the phone</h3>
+<ul>
+<li>Everything newer than 15 months.</li>
+<li>Unpaid and pending payments, open loans, deposits not returned, and money owed to you.</li>
+<li>Active schedules, with their last payment.</li>
+<li>Records linked to any of these or to a recent record.</li>
+<li>Records put in the bin recently.</li>
+<li>Bills of things you own, and receipts for running warranties.</li>
+<li>Records that a budget still needs.</li>
+</ul>
+<h3 id="vc-how-why-figures-stay-the-same">Why figures stay the same</h3>
+<p>The effect of removed entries moves into opening balances. Paid due dates are marked as skipped. A budget restarts at its first full period after the cutoff with what it had carried. The effect on a goal becomes one dated entry. The vault compares balances, loans, deposits, net worth, bills, card figures, safe to spend, goals and budgets, today and 90 days ahead. One failed check stops it.</p>
+
+<h2 id="vc-steps">The steps, for invented data</h2>
+<ol class="steps">
+<li>Make a new backup on the phone and import it. It must be under 24 hours old.</li>
+<li>On <b class="ui">Phone storage</b>, choose what to move, type the backup’s passphrase, confirm that nothing was entered since, and choose <b class="ui">Check everything and prepare</b>.</li>
+<li><b class="ui">Copy the vault</b> to a USB drive. After the cleanup the old records exist only on the computer.</li>
+<li>Send the prepared file to the phone and save it in Files.</li>
+<li>Check that net worth on the phone still matches. If you changed anything, stop and start again.</li>
+<li>Make one more backup on the phone and keep it. It is the way back.</li>
+<li>Restore the prepared file, check net worth again, make a new backup and import it. The vault then confirms the cleanup.</li>
+</ol>
+<nav class="next" aria-label="Chapters"><a class="prev" href="vault-use.html"><small>Previous</small>Desktop Vault: using it</a><a class="nxt" href="vault-recovery.html"><small>Next</small>Desktop Vault: recovery</a></nav>
+</main>
+</div>
+</body>
+</html>

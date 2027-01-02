@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Troubleshooting – Paisa guide</title>
+<meta name="description" content="Questions and answers for when something looks wrong: opening, unlocking, saving, backups, updates and figures.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
+</head>
+<body data-index="search-index.json?v=41d4f86923">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Troubleshooting</li></ol></nav>
+<h1>Troubleshooting</h1>
+<p class="lead">Questions and answers for when something looks wrong: opening, unlocking, saving, backups, updates and figures.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#tr-open">The app does not open properly</a></li><li><a href="#tr-unlock">Unlocking</a></li><li><a href="#tr-save">Saving entries</a></li><li><a href="#tr-backup">Backups and restore</a></li><li><a href="#tr-figures">Figures look wrong</a></li><li><a href="#tr-update">Updates</a></li><li><a href="#tr-help">Getting help</a></li></ol></details>
+
+<div class="note danger"><p><strong>Never clear the website data or delete the Home Screen icon to fix a problem.</strong> That deletes your records. Make a backup first if the app still opens.</p></div>
+
+<h2 id="tr-open">The app does not open properly</h2>
+<h3 id="tr-open-why-is-the-screen-blank-or-stuck-on-loading">Why is the screen blank, or stuck on “Loading…”?</h3>
+<p>Close the app fully and open it again. If that does not help, open it once with internet. If a screen says “Something went wrong”, tap <b class="ui">Reload</b>. Your saved records are not affected.</p>
+<h3 id="tr-open-it-says-the-browser-is-not-allowing-local-storag">It says the browser is not allowing local storage</h3>
+<p>Leave private or incognito browsing, and allow the site to store data.</p>
+<h3 id="tr-open-why-does-it-look-new-and-empty">Why does it look new and empty?</h3>
+<p>You are probably in a different place. Safari and the Home Screen app keep separate data, and so do Edge and Chrome. Open the one you normally use. If it is the right one, the browser has cleared its storage: choose <b class="ui">Restore from a backup</b>, not <b class="ui">Set up</b>.</p>
+<h3 id="tr-open-does-it-need-internet">Does it need internet?</h3>
+<p>Only for the first visit and for updates.</p>
+
+<h2 id="tr-unlock">Unlocking</h2>
+<h3 id="tr-unlock-my-passphrase-is-refused">My passphrase is refused</h3>
+<p>Check capital letters, spaces, caps lock and the keyboard language. Tap the eye to see what you typed. There is no reset. If you have a backup and know its passphrase, use <b class="ui">Restore from a backup instead</b>.</p>
+<h3 id="tr-unlock-it-says-part-of-the-data-is-damaged">It says part of the data is damaged</h3>
+<p>Restore your latest backup. Without one, <b class="ui">Open what is readable</b> opens what it can. See <a href="backup.html#problems">When something goes wrong</a>.</p>
+<h3 id="tr-unlock-the-app-locked-while-i-was-typing">The app locked while I was typing</h3>
+<p>What was in the form is lost; saved records are safe. Choose a longer time under <a href="settings.html#security">Security</a>.</p>
+
+<h2 id="tr-save">Saving entries</h2>
+<h3 id="tr-save-it-says-my-data-changed-in-another-window">It says my data changed in another window</h3>
+<p>Close the form, look at the new version and enter your change again. Closing other tabs with Paisa avoids it.</p>
+<h3 id="tr-save-it-says-there-is-not-enough-free-storage">It says there is not enough free storage</h3>
+<p>Nothing was changed. Free space on the device. In Paisa, open <a href="settings.html#storage">Storage</a> to shrink photos, empty the bin or clean up.</p>
+<h3 id="tr-save-why-is-my-entry-refused">Why is my entry refused?</h3>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Common reason</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>A completed entry dated in the future</td><td>Tick <b class="ui">Pending</b></td></tr>
+<tr><td>Dated before the account, loan or deposit is tracked from</td><td>Use a later date, or move that starting date back</td></tr>
+<tr><td>A refund or repayment larger than what is left</td><td>Check the amount</td></tr>
+</tbody>
+</table></div>
+<h3 id="tr-save-why-can-i-not-delete-something">Why can I not delete something?</h3>
+<p>Another record still points to it, possibly one in the bin. Delete that first, or archive or close the item instead.</p>
+
+<h2 id="tr-backup">Backups and restore</h2>
+<h3 id="tr-backup-a-backup-fails-and-names-an-attachment">A backup fails and names an attachment</h3>
+<p>That file is damaged. Delete it, and restore it later from an older backup if you need it. Then back up again.</p>
+<h3 id="tr-backup-it-says-the-stored-files-changed-while-the-backu">It says the stored files changed while the backup was being made</h3>
+<p>Let any clean-up or photo shrinking finish, then try again.</p>
+<h3 id="tr-backup-the-downloaded-file-does-not-appear">The downloaded file does not appear</h3>
+<p>On iPhone, use <b class="ui">Share</b>, then <b class="ui">Save to Files</b>.</p>
+<h3 id="tr-backup-it-says-the-file-was-made-by-a-newer-version">It says the file was made by a newer version</h3>
+<p>Update Paisa: open it with internet, then lock it, or use <b class="ui">Check for updates</b> under About.</p>
+<h3 id="tr-backup-a-file-from-desktop-vault-is-refused">A file from Desktop Vault is refused</h3>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> The records on the phone are no longer those of the backup it was made from. Create a new backup, import it into the vault and prepare the file again. See <a href="backup.html#restore">Restoring a backup</a>.</p>
+
+<h2 id="tr-figures">Figures look wrong</h2>
+<h3 id="tr-figures-my-balance-differs-from-the-bank">My balance differs from the bank</h3>
+<p>Look for a missing, doubled or pending entry. <b class="ui">Correct balance</b> on the Accounts page is the last resort.</p>
+<h3 id="tr-figures-why-is-safe-to-spend-so-low-or-not-available-yet">Why is safe to spend so low, or “Not available yet”?</h3>
+<p>Tap <b class="ui">How is this calculated?</b> See <a href="overview.html#ov-safe">Safe to spend today</a>.</p>
+<h3 id="tr-figures-how-do-i-check-the-stored-data-itself">How do I check the stored data itself?</h3>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Use the <a href="settings.html#storage-health">health check</a>.</p>
+
+<h2 id="tr-update">Updates</h2>
+<h3 id="tr-update-a-new-version-does-not-arrive">A new version does not arrive</h3>
+<p>Go to Backup &amp; settings, About, and tap <b class="ui">Check for updates</b>. Then lock the app.</p>
+<h2 id="tr-help">Getting help</h2>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Run the health check and tap <b class="ui">Save report</b>. The file has no names, amounts or notes. Do not send screenshots of the problem list, which names records, and never send a backup with its passphrase.</p>
+<nav class="next" aria-label="Chapters"><a class="prev" href="settings.html"><small>Previous</small>Settings, security and questions</a><a class="nxt" href="vault.html"><small>Next</small>Desktop Vault: set up</a></nav>
+</main>
+</div>
+</body>
+</html>

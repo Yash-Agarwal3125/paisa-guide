@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Disaster recovery and known limitations – Paisa guide</title>
+<meta name="description" content="Getting your records back with no help, running the app if the website is gone, and what is not solved or not tested.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
+</head>
+<body data-index="search-index.json?v=41d4f86923">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html" aria-current="page">Disaster recovery and known limitations</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#dev">For developers</a></li><li aria-current="page">Disaster recovery and known limitations</li></ol></nav>
+<h1>Disaster recovery and known limitations</h1>
+<p class="lead">Getting your records back with no help, running the app if the website is gone, and what is not solved or not tested.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#dr-device">A new or wiped device</a></li><li><a href="#dr-site">If the website is gone</a></li><li><a href="#dr-limits">Known limitations</a></li></ol></details>
+
+<div class="note key"><p>You need two things: a <code>.lifeos</code> file and its passphrase. Without both, nobody can recover anything.</p></div>
+
+<h2 id="dr-device">A new or wiped device</h2>
+<ol class="steps">
+<li>iPhone: open the address in Safari, add to the Home Screen, open it from there. Windows: open it in Edge or Chrome and install it.</li>
+<li>Put the backup file on the device.</li>
+<li>Choose <b class="ui">Restore from a backup</b>, select the file, type its passphrase.</li>
+<li>Check the date, net worth and counts before confirming.</li>
+<li>Compare balances with your bank and open a few receipts.</li>
+<li>Make a new backup and keep it elsewhere.</li>
+</ol>
+
+<h2 id="dr-site">If the website is gone</h2>
+<p>The app has no server. From a copy of the source:</p>
+<pre><code>npm ci
+npm run build
+npm run preview</code></pre>
+<p>Open <code>http://localhost:4173</code> in Edge or Chrome and restore. An iPhone cannot use that address; publish <code>dist</code> to any HTTPS static host. Keep a copy of the source beside your backups.</p>
+
+<h2 id="dr-limits">Known limitations</h2>
+<h3 id="dr-limits-by-design">By design</h3>
+<ul>
+<li>No sync. Enter on one device; restore replaces.</li>
+<li>No recovery of a forgotten passphrase.</li>
+<li>Rupees only. No April to March year on the phone.</li>
+<li>No background notifications or biometrics.</li>
+<li>Everything is decrypted into memory on unlock, which is fine for tens of thousands of records.</li>
+<li>The hosting account is trusted, and an update starts by itself on an idle Unlock screen.</li>
+</ul>
+<h3 id="dr-limits-not-tested">Not tested</h3>
+<ul>
+<li>No physical iPhone: speed, memory with large backups, share sheet, camera, eviction and suspension are unknown.</li>
+<li>No screen reader.</li>
+<li>Firefox, Android and macOS.</li>
+</ul>
+<h3 id="dr-limits-open-and-accepted">Open and accepted</h3>
+<ul>
+<li>Changing the passphrase does not change the data key.</li>
+<li>A data upgrade rewrites the database in place; only a backup protects against a faulty step.</li>
+<li>A restore deletes the previous database once the new one is verified.</li>
+<li>One unreadable attachment stops backups until it is deleted.</li>
+<li>If the small registry database were lost, the app would show first-time setup although the data remains. Restore a backup.</li>
+<li>No privacy cover in the app switcher.</li>
+<li>A device clock set ahead makes budgets give leftovers to goals early; remove those entries by hand.</li>
+<li>Mistakes in opening amounts cannot be detected. Compare with the bank.</li>
+<li>The Desktop Vault’s phone cleanup is not safe for real data. See <a href="vault-cleanup.html">Freeing phone space</a>.</li>
+</ul>
+<nav class="next" aria-label="Chapters"><a class="prev" href="release.html"><small>Previous</small>Release, deploy and rollback</a></nav>
+</main>
+</div>
+</body>
+</html>

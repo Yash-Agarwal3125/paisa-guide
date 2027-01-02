@@ -13,6 +13,7 @@
 <p>Two things in the project guard this:</p>
 <ul>
 <li>A code check (ESLint) rejects direct calls to <code>fetch</code> and <code>XMLHttpRequest</code>, the usual ways for a web page to send data.</li>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Form fields also switch spell checking off, because some browsers’ spell checkers send text to their maker.</p>
 <li>The host sends a security rule with the app, called a Content Security Policy. It tells the browser to let the page connect only to the app's own address, not to any other.</li>
 </ul>
 
@@ -124,6 +125,7 @@
 </ol>
 <p>After you unlock, the app also asks the browser to protect its storage from automatic clearing. The browser may say no.</p>
 <p>If the passphrase is right but some records cannot be read, the app says that part of the data is damaged. You can restore a backup, or choose <b class="ui">Open what is readable</b>, which removes the damaged records for good, and any file whose own record was lost.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Records that can be read but break a rule are set aside instead of removed.</p>
 
 <h2 id="arch-memory">Why everything is in memory while unlocked</h2>
 <p><strong>Memory</strong> is the phone's fast, temporary workspace. <strong>Storage</strong> is where things stay when the app is closed. When you unlock, Paisa decrypts all your records into memory and works from there.</p>

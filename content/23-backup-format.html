@@ -98,6 +98,7 @@
 <tr><td>"This backup is incomplete…"</td><td>The copy was cut off. Copy it again.</td></tr>
 <tr><td>"The file could not be read…"</td><td>If it is in iCloud or another cloud folder, download it to the device first.</td></tr>
 <tr><td>"This backup was made by a newer version…"</td><td>Update the app and try again.</td></tr>
+<tr><td>“Your records have changed since the backup this file was made from…”</td><td><span class="badge since">From version 1.3.0 (not yet released)</span> A Desktop Vault file. See <a href="#fmt-cleanup">format version 2</a>.</td></tr>
 </tbody>
 </table>
 
@@ -188,3 +189,19 @@
 <tr><td>Opens in other programs</td><td>No</td><td>Yes</td></tr>
 </tbody>
 </table>
+
+<h2 id="fmt-cleanup">Format version 2: files prepared for the phone</h2>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> An ordinary backup is still format version 1. A file that Desktop Vault 1.1.0 prepares to replace the records on the phone is format version 2, so that an app which cannot check it refuses it.</p>
+<p>Its manifest has one more entry, <code>cleanup</code>:</p>
+<table>
+<thead><tr><th>Field</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Names the cleanup</td></tr>
+<tr><td><code>source</code></td><td>SHA-256 of the backup file it was made from</td></tr>
+<tr><td><code>sourceCreatedAt</code></td><td>When that backup was made</td></tr>
+<tr><td><code>sourceCounts</code></td><td>Records per table in that backup</td></tr>
+<tr><td><code>fingerprint</code></td><td>SHA-256 over every record of that backup</td></tr>
+</tbody>
+</table>
+<h3>The fingerprint</h3>
+<p>Records are sorted by ID and object keys by name, so order does not matter. Settings that change by themselves or that a restore keeps are left out: the last backup and restore check, the settings’ update time and the two lock times. The phone computes the same value from its own records and compares. It also refuses when records are set aside, when another window saves while it is writing, and from the lock screen when data exists. The code is <code>src/services/fingerprint.ts</code> and <code>assertUnchanged</code> in <code>src/services/backup.ts</code>.</p>

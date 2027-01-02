@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=19b59be7a3">
-<script src="site.js?v=19b59be7a3" defer></script>
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
 </head>
-<body data-index="search-index.json?v=19b59be7a3">
+<body data-index="search-index.json?v=41d4f86923">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -28,7 +28,7 @@
 </div>
 </header>
 <div class="layout">
-<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html" aria-current="page">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html" aria-current="page">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Settings, security and questions</li></ol></nav>
 <h1>Settings, security and questions</h1>
@@ -94,6 +94,21 @@
 <li>If Paisa is open in another window, that window locks.</li>
 </ul>
 <p>You need it only after deleting a lot. After <b class="ui">Empty bin</b> or shrinking has freed 5 MB or more, the app does this by itself.</p>
+<h3 id="storage-health">Health check</h3>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> A card on the Storage tab with the button <b class="ui">Run health check</b>. It reads every record and file on the device, checks that they agree, and changes nothing.</p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Line</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Records, Files</td><td>How many there are, and the size of the files</td></tr>
+<tr><td>Files that cannot be read</td><td>Attachments that are damaged. Delete them, or restore them from an older backup</td></tr>
+<tr><td>Records that break a rule</td><td>The first 20 are described on screen</td></tr>
+<tr><td>Records set aside by a repair</td><td>Kept, but in no total and no backup</td></tr>
+<tr><td>Space the browser allows</td><td>The browser’s own limit, if it says</td></tr>
+</tbody>
+</table></div>
+<p><b class="ui">Put set-aside records back</b> appears when there are some. It saves those that this version accepts, never over a newer record with the same identity. If none is accepted, it says so.</p>
+<p><b class="ui">Save report</b> writes <code>paisa-health-report.json</code>. It holds versions, counts, sizes, the browser’s name and yes or no answers: no names, amounts or notes. The problem texts on screen <em>do</em> name records, so do not screenshot them for others.</p>
+<p>A set-aside settings record cannot be put back, because a default one has replaced it. The check keeps counting it.</p>
 
 <h2 id="security">Security</h2>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/security.webp" alt="Security tab with two lock settings, Lock now and the change passphrase form"><figcaption>The Security tab.</figcaption></figure>
@@ -134,6 +149,7 @@
 <p>It applies to this device only. Your laptop keeps its own passphrase.</p>
 <div class="note key"><p><strong>Old backup files keep the passphrase they were made with.</strong> After a change, create a new backup. Keep the old passphrase written down until you have deleted the old files.</p></div>
 <p>If you change it because someone may have seen it, delete the old backups as well. Copies made earlier can still be opened with the old passphrase.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> The Security tab now says this too: changing the passphrase does not change the key that encrypts your records. If someone may have copied this device’s data <em>and</em> knows the old passphrase, create a backup, lock, and restore it from the lock screen with a new passphrase. That makes a new key. The same is true of 1.2.0.</p>
 
 <h2 id="protects">What the lock protects, and what it does not</h2>
 <div class="scroll" tabindex="0"><table>
@@ -264,7 +280,7 @@
 <details><summary>The app locks while I am typing. Can I stop that?</summary><p>Choose a longer time under <a href="#security">Security</a>. If it happens when you switch to your bank’s app, change <b class="ui">Lock after leaving the app</b> to 5 minutes.</p></details>
 <details><summary>A screen says “Something went wrong”. Is my data safe?</summary><p>Yes, your saved data is not affected. Open another section, or tap <b class="ui">Reload</b>. If the app stays blank, close it fully and open it again. Never clear the website data to fix it, because that deletes your records.</p></details>
 <details><summary>Does anyone see how I use the app?</summary><p>There are no analytics and no account, and your records are never sent anywhere. The hosting company delivers the app’s files, so it can see that a device asked for them, as with any website.</p></details>
-<nav class="next" aria-label="Chapters"><a class="prev" href="backup.html"><small>Previous</small>Backup, restore and moving to your laptop</a><a class="nxt" href="architecture.html"><small>Next</small>How Paisa works: the big picture</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="backup.html"><small>Previous</small>Backup, restore and moving to your laptop</a><a class="nxt" href="troubleshooting.html"><small>Next</small>Troubleshooting</a></nav>
 </main>
 </div>
 </body>

@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=19b59be7a3">
-<script src="site.js?v=19b59be7a3" defer></script>
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
 </head>
-<body data-index="search-index.json?v=19b59be7a3">
+<body data-index="search-index.json?v=41d4f86923">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -28,12 +28,12 @@
 </div>
 </header>
 <div class="layout">
-<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html" aria-current="page">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html" aria-current="page">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#how">How it works underneath</a></li><li aria-current="page">Inside a backup file</li></ol></nav>
 <h1>Inside a backup file</h1>
 <p class="lead">How a .lifeos file is built, how it is checked, and why a restore cannot leave you with half your data.</p>
-<details class="toc"><summary>On this page</summary><ol><li><a href="#bak-layout">The file from start to end</a></li><li><a href="#bak-key">Its own passphrase and key</a></li><li><a href="#bak-verify">Checked before you get it</a></li><li><a href="#bak-checks">Every check during a restore</a></li><li><a href="#bak-restore">Why a restore writes a second copy</a></li><li><a href="#bak-versions">Versions and older backups</a></li><li><a href="#bak-exports">Readable exports are not backups</a></li></ol></details>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#bak-layout">The file from start to end</a></li><li><a href="#bak-key">Its own passphrase and key</a></li><li><a href="#bak-verify">Checked before you get it</a></li><li><a href="#bak-checks">Every check during a restore</a></li><li><a href="#bak-restore">Why a restore writes a second copy</a></li><li><a href="#bak-versions">Versions and older backups</a></li><li><a href="#bak-exports">Readable exports are not backups</a></li><li><a href="#fmt-cleanup">Format version 2: files prepared for the phone</a></li></ol></details>
 
 <p>A backup is one encrypted file that holds all your records, settings and attached files. Its name ends in <code>.lifeos</code>. It does not depend on the device that made it: the file and its passphrase are enough to restore it elsewhere.</p>
 <div class="example"><p>A backup made on 27 December 2026 at 9:30 in the evening is called <code>finance-2026-12-27-2130.lifeos</code>. The time is Indian time.</p></div>
@@ -134,6 +134,7 @@
 <tr><td>"This backup is incomplete…"</td><td>The copy was cut off. Copy it again.</td></tr>
 <tr><td>"The file could not be read…"</td><td>If it is in iCloud or another cloud folder, download it to the device first.</td></tr>
 <tr><td>"This backup was made by a newer version…"</td><td>Update the app and try again.</td></tr>
+<tr><td>“Your records have changed since the backup this file was made from…”</td><td><span class="badge since">From version 1.3.0 (not yet released)</span> A Desktop Vault file. See <a href="#fmt-cleanup">format version 2</a>.</td></tr>
 </tbody>
 </table></div>
 
@@ -224,7 +225,23 @@
 <tr><td>Opens in other programs</td><td>No</td><td>Yes</td></tr>
 </tbody>
 </table></div>
-<nav class="next" aria-label="Chapters"><a class="prev" href="encryption.html"><small>Previous</small>How your data is protected</a><a class="nxt" href="calculations.html"><small>Next</small>How every figure is worked out</a></nav>
+
+<h2 id="fmt-cleanup">Format version 2: files prepared for the phone</h2>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> An ordinary backup is still format version 1. A file that Desktop Vault 1.1.0 prepares to replace the records on the phone is format version 2, so that an app which cannot check it refuses it.</p>
+<p>Its manifest has one more entry, <code>cleanup</code>:</p>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Field</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td><code>id</code></td><td>Names the cleanup</td></tr>
+<tr><td><code>source</code></td><td>SHA-256 of the backup file it was made from</td></tr>
+<tr><td><code>sourceCreatedAt</code></td><td>When that backup was made</td></tr>
+<tr><td><code>sourceCounts</code></td><td>Records per table in that backup</td></tr>
+<tr><td><code>fingerprint</code></td><td>SHA-256 over every record of that backup</td></tr>
+</tbody>
+</table></div>
+<h3 id="fmt-cleanup-the-fingerprint">The fingerprint</h3>
+<p>Records are sorted by ID and object keys by name, so order does not matter. Settings that change by themselves or that a restore keeps are left out: the last backup and restore check, the settings’ update time and the two lock times. The phone computes the same value from its own records and compares. It also refuses when records are set aside, when another window saves while it is writing, and from the lock screen when data exists. The code is <code>src/services/fingerprint.ts</code> and <code>assertUnchanged</code> in <code>src/services/backup.ts</code>.</p>
+<nav class="next" aria-label="Chapters"><a class="prev" href="threat-model.html"><small>Previous</small>Security, privacy and threat model</a><a class="nxt" href="calculations.html"><small>Next</small>How every figure is worked out</a></nav>
 </main>
 </div>
 </body>

@@ -1,0 +1,46 @@
+<!-- title: Security, privacy and threat model | summary: Who Paisa protects your records from, who it does not, and what is left readable on the device. -->
+<p>This page is for judging the risks. How the encryption works is in <a href="encryption.html">Encryption explained</a>. These reviews were done by the people who built the app and by AI reviewers. There has been no external audit.</p>
+
+<h2 id="tm-threats">Threats</h2>
+<table>
+<thead><tr><th>Threat</th><th>Protected?</th></tr></thead>
+<tbody>
+<tr><td>Someone copies the browser’s data or takes the disk</td><td>Yes, as far as the passphrase is strong</td></tr>
+<tr><td>Someone obtains a backup file</td><td>Yes, as far as its passphrase is strong</td></tr>
+<tr><td>Someone picks up the locked device</td><td>Records cannot be read. They can be deleted, or replaced by restoring another backup.</td></tr>
+<tr><td>A damaged or hostile backup file is opened</td><td>Damaged files are rejected before anything is written. Broken links inside are shown as warnings.</td></tr>
+<tr><td>The app closes, or storage fills, during a write</td><td>Yes. Writes happen completely or not at all.</td></tr>
+<tr><td>Someone uses the device while it is unlocked</td><td><strong>No.</strong> Automatic locking only limits the time.</td></tr>
+<tr><td>Harmful software, or a browser extension that can read the page</td><td><strong>No.</strong></td></tr>
+<tr><td>A harmful update published at the app’s address</td><td><strong>No.</strong> Whoever controls the hosting or source account could publish one.</td></tr>
+</tbody>
+</table>
+
+<h2 id="tm-readable">What is readable without the passphrase</h2>
+<ul>
+<li>Names of the tables, random record IDs, how many rows there are and how large each is.</li>
+<li>The key-derivation settings, a save counter and the data version.</li>
+<li>In the browser’s simple storage: the theme, the photo setting, whether the icon number is on, and which reminders are hidden until when.</li>
+<li><span class="badge since">From version 1.3.0 (not yet released)</span> The table and ID of a record set aside by a repair.</li>
+</ul>
+<p>Names, amounts, dates, notes, file names and file contents are not readable.</p>
+
+<h2 id="tm-residual">Risks that remain</h2>
+<ul>
+<li><strong>A forgotten passphrase</strong> means permanent loss.</li>
+<li><strong>No hardware protection.</strong> No Face ID or security chip. Someone with a copy can guess offline without limit, so use several random words.</li>
+<li><strong>Memory.</strong> A web app cannot reliably wipe what it had decrypted.</li>
+<li><strong>Rollback and deletion.</strong> Someone who can write to the storage could put back an older row or remove one without being noticed, unless it breaks a link or a balance.</li>
+<li><strong>Old copies</strong> keep their old passphrase. See <a href="settings.html#security">changing the passphrase</a>.</li>
+<li><strong>Eviction.</strong> A browser may clear the data. Backups are the only protection.</li>
+<li><strong>Exports</strong> (CSV, JSON, downloaded receipts, printouts) are not encrypted.</li>
+<li><strong>Screen and keyboard.</strong> The iPhone’s app switcher may show the last screen. A keyboard or extension may see what you type.</li>
+<li><strong>Harmful files.</strong> Attachments are limited to PDF, JPEG, PNG and WebP and recognised by their contents, but they are not scanned for malware.</li>
+</ul>
+
+<h2 id="tm-habits">What you should do</h2>
+<ul>
+<li>Use a long passphrase of random words, and keep the device’s own passcode on.</li>
+<li>Keep backups in a second place, and check one now and then.</li>
+<li>Protect the accounts that can publish the app with two-factor authentication, if you run your own copy.</li>
+</ul>

@@ -1,0 +1,74 @@
+<!-- title: Building and testing | summary: Set up the project, run the checks and browser tests, change what is stored, and how the Desktop Vault is built. -->
+<p>For a developer who has never seen the project. The source is in a private repository; commands are for Windows PowerShell. How the parts fit together is in <a href="architecture.html">Architecture</a>.</p>
+
+<h2 id="dev-setup">Set up</h2>
+<p>You need Git, Node.js 24 (named in <code>.node-version</code>; the package asks for 22 or later), and Edge or Chrome. Keep the folder outside any syncing folder.</p>
+<pre><code>npm ci
+npx playwright install chromium webkit</code></pre>
+
+<h2 id="dev-commands">Everyday commands</h2>
+<table>
+<thead><tr><th>Command</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>npm run dev</code></td><td>Development server</td></tr>
+<tr><td><code>npm run check</code></td><td>Types, lint, formatting, unit and integration tests, build</td></tr>
+<tr><td><code>npm run build</code></td><td>Production build into <code>dist</code></td></tr>
+<tr><td><code>npm run preview</code></td><td>Serves <code>dist</code> on port 4173 with the production security headers</td></tr>
+<tr><td><code>npm run test:e2e</code></td><td>Browser tests. Build first.</td></tr>
+<tr><td><code>npx vitest run backup</code></td><td>Only test files with “backup” in the name</td></tr>
+<tr><td><code>npm run format</code></td><td>Fixes formatting</td></tr>
+</tbody>
+</table>
+
+<h2 id="dev-test">Testing</h2>
+<p>Unit tests check money, dates and finance rules with figures worked out by hand. Integration tests run the encrypted storage, backup and restore against an in-memory database. Browser tests run the built app in Chromium at laptop size and WebKit at iPhone 14 size. All data is invented.</p>
+<p>WebKit on a computer is <strong>not</strong> Safari on an iPhone: there is no Home Screen mode, iOS keyboard, share sheet, Files app, camera or real suspension. Nothing has been run on a physical iPhone.</p>
+<h3>Reading failures</h3>
+<ul>
+<li>Typecheck and lint messages start with the file, line and column. Fix the first and run again.</li>
+<li>A test that passes alone but fails with others usually means a slow machine.</li>
+<li>For a browser test, read the screenshot and <code>error-context.md</code> in <code>test-results</code>.</li>
+</ul>
+
+<h2 id="dev-migrate">Changing what is stored (migrations)</h2>
+<ol class="steps">
+<li>Change the schema in <code>src/validation/schema.ts</code>.</li>
+<li>Raise <code>DATA_VERSION</code> in <code>src/db/migrations.ts</code> and add <code>steps[previousVersion]</code>. A step may meet a missing or broken table in an old backup, and must not overwrite a value that exists.</li>
+<li>Add a test with old data, then run the fixture tests.</li>
+<li>Back up real data before installing: the upgrade rewrites the database and <strong>cannot be rolled back</strong>.</li>
+<li>Run the Desktop Vault check. It stores the same records and must run the same step.</li>
+<li>Add a backup fixture for the released version. Never regenerate old ones.</li>
+</ol>
+<h3>Compatibility rules</h3>
+<ul>
+<li>Every release restores every backup made by an earlier one.</li>
+<li>Readers refuse unknown header or manifest fields, so adding one needs a new format version.</li>
+<li>Never tighten a rule for stored data without a migration, and never raise the lowest accepted round count.</li>
+</ul>
+
+<h2 id="dev-deps">Dependencies</h2>
+<pre><code>npm outdated
+npm audit --omit=dev
+npm update
+npm run check
+npm run test:e2e</code></pre>
+<p>Update a major version alone, on its own branch. Do not run <code>npm audit fix --force</code>: it downgrades the service-worker plugin. The app ships React, React Router, React Hook Form, Dexie, Zod, Recharts and Lucide.</p>
+
+<h2 id="dev-vault">The Desktop Vault code</h2>
+<p>It is in <code>desktop/</code> on the branch <code>feature/paisa-desktop-vault</code>: a React page, a core with an SQLite database held in memory (sql.js), and a small Tauri shell in Rust that can reach one folder and list backups in Downloads. It has no command that deletes files. It reuses the money rules, checks, encryption and backup format from <code>src</code>.</p>
+<pre><code>npm ci
+cd desktop
+npm ci
+npm test
+npx vite --mode demo</code></pre>
+<p>The screen test runs from the repository root with <code>npx playwright test -c desktop/playwright.config.ts</code>. A GitHub Actions workflow builds the installer when <code>desktop/</code> changes on that branch; it runs every test except the screen test.</p>
+<h3>What it relies on</h3>
+<p>The backup format, the record shapes and IDs, the finance rules and the migrations. To check a change to the phone app against the vault:</p>
+<pre><code>git switch feature/paisa-desktop-vault
+git merge --no-commit --no-ff your-branch
+npm ci
+npm ci --prefix desktop
+npx tsc -p desktop --noEmit
+npm test --prefix desktop
+git merge --abort
+git switch your-branch</code></pre>

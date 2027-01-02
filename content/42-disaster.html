@@ -1,0 +1,48 @@
+<!-- title: Disaster recovery and known limitations | summary: Getting your records back with no help, running the app if the website is gone, and what is not solved or not tested. -->
+<div class="note key"><p>You need two things: a <code>.lifeos</code> file and its passphrase. Without both, nobody can recover anything.</p></div>
+
+<h2 id="dr-device">A new or wiped device</h2>
+<ol class="steps">
+<li>iPhone: open the address in Safari, add to the Home Screen, open it from there. Windows: open it in Edge or Chrome and install it.</li>
+<li>Put the backup file on the device.</li>
+<li>Choose <b class="ui">Restore from a backup</b>, select the file, type its passphrase.</li>
+<li>Check the date, net worth and counts before confirming.</li>
+<li>Compare balances with your bank and open a few receipts.</li>
+<li>Make a new backup and keep it elsewhere.</li>
+</ol>
+
+<h2 id="dr-site">If the website is gone</h2>
+<p>The app has no server. From a copy of the source:</p>
+<pre><code>npm ci
+npm run build
+npm run preview</code></pre>
+<p>Open <code>http://localhost:4173</code> in Edge or Chrome and restore. An iPhone cannot use that address; publish <code>dist</code> to any HTTPS static host. Keep a copy of the source beside your backups.</p>
+
+<h2 id="dr-limits">Known limitations</h2>
+<h3>By design</h3>
+<ul>
+<li>No sync. Enter on one device; restore replaces.</li>
+<li>No recovery of a forgotten passphrase.</li>
+<li>Rupees only. No April to March year on the phone.</li>
+<li>No background notifications or biometrics.</li>
+<li>Everything is decrypted into memory on unlock, which is fine for tens of thousands of records.</li>
+<li>The hosting account is trusted, and an update starts by itself on an idle Unlock screen.</li>
+</ul>
+<h3>Not tested</h3>
+<ul>
+<li>No physical iPhone: speed, memory with large backups, share sheet, camera, eviction and suspension are unknown.</li>
+<li>No screen reader.</li>
+<li>Firefox, Android and macOS.</li>
+</ul>
+<h3>Open and accepted</h3>
+<ul>
+<li>Changing the passphrase does not change the data key.</li>
+<li>A data upgrade rewrites the database in place; only a backup protects against a faulty step.</li>
+<li>A restore deletes the previous database once the new one is verified.</li>
+<li>One unreadable attachment stops backups until it is deleted.</li>
+<li>If the small registry database were lost, the app would show first-time setup although the data remains. Restore a backup.</li>
+<li>No privacy cover in the app switcher.</li>
+<li>A device clock set ahead makes budgets give leftovers to goals early; remove those entries by hand.</li>
+<li>Mistakes in opening amounts cannot be detected. Compare with the bank.</li>
+<li>The Desktop Vault’s phone cleanup is not safe for real data. See <a href="vault-cleanup.html">Freeing phone space</a>.</li>
+</ul>

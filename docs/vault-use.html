@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Desktop Vault: using it – Paisa guide</title>
+<meta name="description" content="Overview, analytics, search, documents, reports, the backup history and the integrity check.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="Paisa guide">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
+</head>
+<body data-index="search-index.json?v=41d4f86923">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html" aria-current="page">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#vault">Desktop Vault</a></li><li aria-current="page">Desktop Vault: using it</li></ol></nav>
+<h1>Desktop Vault: using it</h1>
+<p class="lead">Overview, analytics, search, documents, reports, the backup history and the integrity check.</p>
+<details class="toc"><summary>On this page</summary><ol><li><a href="#vu-screens">The screens</a></li><li><a href="#vu-analytics">Analytics</a></li><li><a href="#vu-search">Search and documents</a></li><li><a href="#vu-reports">Reports and exports</a></li><li><a href="#vu-history">Backup history</a></li><li><a href="#vu-integrity">Integrity check</a></li><li><a href="#vu-copy">Keep a copy</a></li></ol></details>
+
+<p>Most screens appear after your first import. The figures use the same rules as the phone app, because both share that code.</p>
+
+<h2 id="vu-screens">The screens</h2>
+<div class="scroll" tabindex="0"><table>
+<thead><tr><th>Screen</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Overview</td><td>Net worth, lifetime totals, charts, and what the figures do not cover</td></tr>
+<tr><td>Analytics</td><td>Lifetime and year-by-year views, categories, merchants, accounts and payments</td></tr>
+<tr><td>Transactions</td><td>Search, filter, sort, group, open details, export</td></tr>
+<tr><td>Documents</td><td>Find receipts and documents, preview them, save copies</td></tr>
+<tr><td>Reports</td><td>By month, quarter, year or lifetime</td></tr>
+<tr><td>Archive</td><td>Received files, imported backups, the archive check, a copy of the vault</td></tr>
+<tr><td>Phone storage</td><td>Move old records off the phone</td></tr>
+<tr><td>Settings</td><td>Lock time, theme, vault password, vault folder</td></tr>
+</tbody>
+</table></div>
+<p>The history ends at your latest imported backup.</p>
+
+<h2 id="vu-analytics">Analytics</h2>
+<p>Switch between <b class="ui">Lifetime</b> and <b class="ui">Year by year</b>, and between calendar years and financial years (April to March). The phone app has no April to March setting.</p>
+
+<h2 id="vu-search">Search and documents</h2>
+<p>On Transactions, search and filter by account, category and type, then sort and group. Entries that are deleted on the phone are marked and are not in totals. Open a transaction to see its details and files. Export the list as CSV or Excel.</p>
+<p>On Documents, search and filter by kind and category, preview a file and save a copy.</p>
+
+<h2 id="vu-reports">Reports and exports</h2>
+<p>Choose a period and a report. Save as Excel or CSV, or print to PDF. The app says when a period is not complete in the archive.</p>
+<div class="note danger"><p>Files in <code>Reports</code> and <code>Exports</code>, printed pages and saved PDFs are <strong>not encrypted</strong>. Delete them when you are done.</p></div>
+
+<h2 id="vu-history">Backup history</h2>
+<p>The Archive screen lists every imported backup with when it was made on the phone, when it was imported, its transactions, files, net worth, size and Paisa version. The originals are kept unchanged.</p>
+
+<h2 id="vu-integrity">Integrity check</h2>
+<p><b class="ui">Check now</b> on the Archive screen reads the database, every original backup and every stored file. It confirms that the totals match Paisa’s own calculation and that no receipt is missing.</p>
+
+<h2 id="vu-copy">Keep a copy</h2>
+<p><b class="ui">Copy the vault</b> makes a new <code>PaisaVault-</code> folder with the date and time, for example on a USB drive, and compares every file. The copy is encrypted and opens with the password you had then. It leaves out <code>Reports</code>, <code>Exports</code> and any old database folder. Copy again after imports and cleanups.</p>
+<nav class="next" aria-label="Chapters"><a class="prev" href="vault.html"><small>Previous</small>Desktop Vault: set up</a><a class="nxt" href="vault-cleanup.html"><small>Next</small>Desktop Vault: freeing phone space</a></nav>
+</main>
+</div>
+</body>
+</html>

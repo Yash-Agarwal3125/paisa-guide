@@ -1,0 +1,43 @@
+<!-- title: Desktop Vault: recovery | summary: Damaged database, forgotten password, a broken laptop, a missing folder and a phone that looks wrong after a cleanup. -->
+<p>Most recoveries need the passphrase of your phone backups.</p>
+
+<h2 id="vr-database">Damaged database</h2>
+<p>If the last database is damaged, the app opens the one from before the last change and says so. Import your latest backup again. If the vault does not open at all, copy your USB copy to the computer’s disk and choose <b class="ui">Open another vault</b>, or start again and rebuild.</p>
+
+<h2 id="vr-password">Forgotten vault password, or starting again</h2>
+<ol class="steps">
+<li>On the lock screen choose <b class="ui">I forgot the password</b> and type <code>NEW VAULT</code>. The old database folder is renamed, not deleted.</li>
+<li>Create a vault with a new password.</li>
+<li>On Archive choose <b class="ui">Rebuild the archive</b>.</li>
+<li>Type the passphrase of the backups. Files with another passphrase are skipped and counted; run it again with that one.</li>
+</ol>
+<p>The rebuild reads <code>Archives</code> and <code>Recovery</code>. Keep both. Without the prepared files, records that a cleanup moved would look deleted.</p>
+
+<h2 id="vr-laptop">Broken or new laptop</h2>
+<ol class="steps">
+<li>Install the app.</li>
+<li>Copy your newest <code>PaisaVault-</code> folder from USB to the computer’s own disk.</li>
+<li>On the setup screen choose <b class="ui">Change</b> and select it.</li>
+<li>Unlock with the password that copy was made with.</li>
+<li>Import your latest phone backup.</li>
+</ol>
+
+<h2 id="vr-folder">The folder cannot be found</h2>
+<p>The app stops with an error if its folder is gone. Connect the drive and start again. If the folder is lost, copy your USB copy to the computer, then <b class="ui">Choose another folder</b>.</p>
+
+<h2 id="vr-phone">The phone looks wrong after a cleanup</h2>
+<ol class="steps">
+<li>On the phone, restore the extra backup you made just before the cleanup.</li>
+<li>Without it, restore the original backup from <code>Archives</code> that the cleanup was made from. Later entries are not in it.</li>
+<li>Make a new backup and import it. Phone storage then shows that the cleanup is no longer on the phone.</li>
+</ol>
+
+<h2 id="vr-lost">What cannot be recovered</h2>
+<ul>
+<li>A vault, when both its password and the backup passphrase are lost.</li>
+<li>Records that were never in an imported backup, if the phone lost them.</li>
+<li>Everything, if the laptop fails and there is no USB copy and no backup elsewhere.</li>
+</ul>
+
+<h2 id="vr-remove">Removing the vault</h2>
+<p>Uninstall it in Windows. The vault folder stays where it is. The phone app is not affected.</p>

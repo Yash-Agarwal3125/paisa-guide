@@ -12,10 +12,10 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css?v=19b59be7a3">
-<script src="site.js?v=19b59be7a3" defer></script>
+<link rel="stylesheet" href="style.css?v=41d4f86923">
+<script src="site.js?v=41d4f86923" defer></script>
 </head>
-<body data-index="search-index.json?v=19b59be7a3">
+<body data-index="search-index.json?v=41d4f86923">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
 <button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -28,7 +28,7 @@
 </div>
 </header>
 <div class="layout">
-<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html" aria-current="page">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><p>Desktop Vault</p><ul><li><a href="vault.html">Desktop Vault: set up</a></li><li><a href="vault-use.html">Desktop Vault: using it</a></li><li><a href="vault-cleanup.html">Desktop Vault: freeing phone space</a></li><li><a href="vault-recovery.html">Desktop Vault: recovery</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html" aria-current="page">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="threat-model.html">Security, privacy and threat model</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul><p>For developers</p><ul><li><a href="developer.html">Building and testing</a></li><li><a href="release.html">Release, deploy and rollback</a></li><li><a href="disaster.html">Disaster recovery and known limitations</a></li></ul></nav>
 <main id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#how">How it works underneath</a></li><li aria-current="page">How Paisa works: the big picture</li></ol></nav>
 <h1>How Paisa works: the big picture</h1>
@@ -49,6 +49,7 @@
 <p>Two things in the project guard this:</p>
 <ul>
 <li>A code check (ESLint) rejects direct calls to <code>fetch</code> and <code>XMLHttpRequest</code>, the usual ways for a web page to send data.</li>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Form fields also switch spell checking off, because some browsers’ spell checkers send text to their maker.</p>
 <li>The host sends a security rule with the app, called a Content Security Policy. It tells the browser to let the page connect only to the app's own address, not to any other.</li>
 </ul>
 
@@ -160,6 +161,7 @@
 </ol>
 <p>After you unlock, the app also asks the browser to protect its storage from automatic clearing. The browser may say no.</p>
 <p>If the passphrase is right but some records cannot be read, the app says that part of the data is damaged. You can restore a backup, or choose <b class="ui">Open what is readable</b>, which removes the damaged records for good, and any file whose own record was lost.</p>
+<p><span class="badge since">From version 1.3.0 (not yet released)</span> Records that can be read but break a rule are set aside instead of removed.</p>
 
 <h2 id="arch-memory">Why everything is in memory while unlocked</h2>
 <p><strong>Memory</strong> is the phone's fast, temporary workspace. <strong>Storage</strong> is where things stay when the app is closed. When you unlock, Paisa decrypts all your records into memory and works from there.</p>
@@ -248,7 +250,7 @@
 <details><summary>What happens if the web address goes offline?</summary><p>If the app is already stored on your device, it keeps opening from there. You would not get updates, and you could not install it on a new device from that address. Your data is not on the host, so it is not affected.</p></details>
 <details><summary>Can my phone and laptop stay in sync?</summary><p>Not automatically. You can move a backup file from one to the other. Restoring replaces everything on the receiving device. It does not merge, so add new entries on one device only.</p></details>
 <details><summary>Could a server be added later?</summary><p>Nothing in the app prepares for it today. Because all changes go through one function, there is a clear place where it could be connected, but it would be a new feature.</p></details>
-<nav class="next" aria-label="Chapters"><a class="prev" href="settings.html"><small>Previous</small>Settings, security and questions</a><a class="nxt" href="data.html"><small>Next</small>Where your data lives</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="vault-recovery.html"><small>Previous</small>Desktop Vault: recovery</a><a class="nxt" href="data.html"><small>Next</small>Where your data lives</a></nav>
 </main>
 </div>
 </body>
