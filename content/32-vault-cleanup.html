@@ -15,7 +15,7 @@
 <ul>
 <li>A prepared file has <a href="backup-format.html#fmt-cleanup">format version 2</a>. Version 1.2.0 refuses it as made by a newer version.</li>
 <li>It is installed only while the phone’s records are exactly those of the backup it was made from, by a fingerprint over all records.</li>
-<li>It is refused from the lock screen when data exists, when records are set aside, and when another window saved meanwhile. There is no override.</li>
+<li>It is refused from the lock screen when data exists, when records are set aside, and when another window saved meanwhile. There is no override. A new, empty phone accepts the file, because there is nothing to compare with.</li>
 <li>Files from vault 1.0 are refused on a phone that has data.</li>
 </ul>
 <p>The remedy for any refusal: make a new backup, import it into the vault, prepare the file again.</p>

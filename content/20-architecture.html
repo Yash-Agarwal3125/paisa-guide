@@ -13,7 +13,7 @@
 <p>Two things in the project guard this:</p>
 <ul>
 <li>A code check (ESLint) rejects direct calls to <code>fetch</code> and <code>XMLHttpRequest</code>, the usual ways for a web page to send data.</li>
-<p><span class="badge since">From version 1.3.0 (not yet released)</span> Form fields also switch spell checking off, because some browsers’ spell checkers send text to their maker.</p>
+<li><span class="badge since">From version 1.3.0 (not yet released)</span> Form fields also switch spell checking off, because some browsers’ spell checkers send text to their maker.</li>
 <li>The host sends a security rule with the app, called a Content Security Policy. It tells the browser to let the page connect only to the app's own address, not to any other.</li>
 </ul>
 

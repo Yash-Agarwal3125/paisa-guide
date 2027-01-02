@@ -44,6 +44,9 @@ class Scan(HTMLParser):
         a = dict(attrs)
         if tag in FORBIDDEN or any(k == 'style' or k.startswith('on') for k in a):
             problems.append(f'{self.name}: not allowed <{tag} {" ".join(a)}>')
+        parent = self.stack[-1] if self.stack else None
+        if tag in ('p', 'div', 'h3', 'details') and parent in ('table', 'thead', 'tbody', 'tr', 'ul', 'ol'):
+            problems.append(f'{self.name}: line {self.getpos()[0]}: <{tag}> directly inside <{parent}>')
         if 'id' in a:
             self.ids.append(a['id'])
         if 'href' in a:
