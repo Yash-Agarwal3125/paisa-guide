@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Offline use, updates, hosting and testing – Paisa guide</title>
 <meta name="description" content="How the app opens without internet, how updates reach your phone, what the hosting company can see, and what has been tested.">
 <meta name="robots" content="noindex">
@@ -12,11 +12,25 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Offline use, updates, hosting and testing</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html" aria-current="page">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#how">How it works underneath</a></li><li aria-current="page">Offline use, updates, hosting and testing</li></ol></nav>
 <h1>Offline use, updates, hosting and testing</h1>
 <p class="lead">How the app opens without internet, how updates reach your phone, what the hosting company can see, and what has been tested.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#host-pwa">What a PWA is</a></li><li><a href="#host-worker">The service worker</a></li><li><a href="#host-flow">What happens when you open the app</a></li><li><a href="#host-updates">Updates, and why the app asks first</a></li><li><a href="#host-manifest">The manifest and the Home Screen</a></li><li><a href="#host-cloudflare">Hosting: Cloudflare Pages</a></li><li><a href="#host-publish">How a change travels from code to your phone</a></li><li><a href="#host-cache">Caching headers</a></li><li><a href="#host-rollback">Going back to an earlier version</a></li><li><a href="#host-tests">The automatic tests</a></li><li><a href="#host-untested">What has not been tested on a real iPhone</a></li><li><a href="#host-maintain">Looking after it</a></li><li><a href="#host-questions">Questions</a></li><li><a href="#host-glossary">Glossary</a></li></ol></details>
@@ -32,7 +46,7 @@
 <li><strong>A manifest.</strong> A small file that gives the app's name, icons and colours.</li>
 <li><strong>A service worker.</strong> A helper program that keeps a copy of the app on the device.</li>
 </ul>
-<h3>How it differs from an App Store app</h3>
+<h3 id="host-pwa-how-it-differs-from-an-app-store-app">How it differs from an App Store app</h3>
 <ul>
 <li>There is no App Store, no review and no store account. Updates come from the web address.</li>
 <li>It runs inside the browser's engine, which keeps it apart from other sites and apps.</li>
@@ -42,7 +56,7 @@
 
 <h2 id="host-worker">The service worker</h2>
 <p>A <strong>service worker</strong> is a small script that the browser runs beside the page. It sits between the app and the internet. When the app asks for one of its own files, the service worker answers from a copy on the device.</p>
-<h3>What it stores</h3>
+<h3 id="host-worker-what-it-stores">What it stores</h3>
 <p>On the first visit it stores the complete app, about 1.3 MB:</p>
 <ul>
 <li>the page itself (<code>index.html</code>)</li>
@@ -52,7 +66,7 @@
 <li><code>theme.js</code>, which picks light or dark before the first picture appears, so that the screen does not flash</li>
 </ul>
 <p>Because every screen is stored at once, a screen you have never opened also works offline.</p>
-<h3>What it never stores</h3>
+<h3 id="host-worker-what-it-never-stores">What it never stores</h3>
 <ul>
 <li>your transactions, accounts or any other record</li>
 <li>receipts and other files you attach</li>
@@ -60,7 +74,7 @@
 <li>backups</li>
 </ul>
 <p>Your records are kept in a different place: an encrypted database that the browser holds for this address. The service worker's copy contains only files that anyone could download from the address. An automatic test lists everything stored and fails if it finds anything else.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>On the device</th><th>What is in it</th></tr></thead>
 <tbody>
 <tr><td>App files</td><td>Public, the same for everyone. Replaced by an update.</td></tr>
@@ -71,7 +85,7 @@
 </table></div>
 
 <h2 id="host-flow">What happens when you open the app</h2>
-<h3>The first visit</h3>
+<h3 id="host-flow-the-first-visit">The first visit</h3>
 <ol class="flow">
 <li><b>You open the address</b> an internet connection is needed</li>
 <li><b>Cloudflare sends the app</b> the page, the program and the icons</li>
@@ -79,7 +93,7 @@
 <li><b>You create a passphrase</b> and an encrypted database is made on the device</li>
 <li><b>Ready for offline use</b> in this same session, with no restart</li>
 </ol>
-<h3>A later visit without internet</h3>
+<h3 id="host-flow-a-later-visit-without-internet">A later visit without internet</h3>
 <ol class="flow">
 <li><b>You tap the icon</b> aeroplane mode is fine</li>
 <li><b>The service worker answers</b> with the stored files</li>
@@ -88,7 +102,7 @@
 <li><b>Everything works</b> including saving, reports and backups</li>
 </ol>
 <p>With internet, the same thing happens. The app always opens from the stored copy, so it does not wait for the network. The connection is used only to look for a newer version.</p>
-<h3>An update</h3>
+<h3 id="host-flow-an-update">An update</h3>
 <ol class="flow">
 <li><b>A new version is published</b> at the same address</li>
 <li><b>The app looks for it</b> when it is opened, or when you return to it</li>
@@ -104,12 +118,12 @@
 <li><b class="ui">Update now</b> switches to the new version. The app reloads.</li>
 <li><b class="ui">Later</b> hides the notice. You keep the version you have, and the new one keeps waiting.</li>
 </ul>
-<h3>Why it does not update by itself</h3>
+<h3 id="host-updates-why-it-does-not-update-by-itself">Why it does not update by itself</h3>
 <p>An update has to reload the app. If that happened while you were typing, the entry would be lost. So the app never reloads on its own. Finish what you are doing, then tap the button.</p>
 <p>If you close every window of the app while a version is waiting, there is nothing to interrupt. The next start then uses the new version directly.</p>
-<h3>Why it asks for your passphrase again</h3>
+<h3 id="host-updates-why-it-asks-for-your-passphrase-again">Why it asks for your passphrase again</h3>
 <p>The key that opens your records exists only in the memory of the running app. It is never written to storage. A reload clears that memory, exactly like closing the app, so you have to unlock again. This is a sign that the protection works, not a fault.</p>
-<h3>Other details</h3>
+<h3 id="host-updates-other-details">Other details</h3>
 <ul>
 <li>When you return to an app that has stayed open, it looks for a new version, at most every five minutes.</li>
 <li>On the Unlock screen, with nothing typed, a new version starts without asking.</li>
@@ -123,7 +137,7 @@
 
 <h2 id="host-manifest">The manifest and the Home Screen</h2>
 <p>The <strong>manifest</strong> is a short text file, <code>manifest.json</code>. It tells the phone or computer how the installed app should look:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Setting</th><th>Value</th></tr></thead>
 <tbody>
 <tr><td>Name under the icon</td><td>Paisa</td></tr>
@@ -147,7 +161,7 @@
 <h2 id="host-cloudflare">Hosting: Cloudflare Pages</h2>
 <p><strong>Hosting</strong> means keeping files on a computer that is always online, so that others can load them. Paisa's files are hosted by Cloudflare, in a service called <strong>Pages</strong> that delivers fixed files.</p>
 <p>There is no program on the server that belongs to Paisa. There is no server database, no user account and no login. That is why nobody can reset your passphrase.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Cloudflare can see</th><th>Cloudflare cannot see</th></tr></thead>
 <tbody>
 <tr><td>That a device at your internet address loaded the app, and when</td><td>Your records, balances or receipts</td></tr>
@@ -158,11 +172,11 @@
 </table></div>
 <p>The app has no analytics and loads nothing from other companies. The hosted page also carries a rule, the <strong>content security policy</strong>, that tells the browser to block connections to any other address.</p>
 <div class="note warn"><p>One kind of trust remains. Whoever controls the GitHub or Cloudflare account could publish a changed app that reads your data after you unlock it. Protect both accounts with a strong password and two-factor authentication.</p></div>
-<h3>The address is permanent</h3>
+<h3 id="host-cloudflare-the-address-is-permanent">The address is permanent</h3>
 <p>The browser ties stored data to the exact address. If the app moved to another address, it would start empty there, and you would restore your records from a backup.</p>
-<h3>Who can open it</h3>
+<h3 id="host-cloudflare-who-can-open-it">Who can open it</h3>
 <p>Anyone who knows the address can open the app, but they get their own empty copy. Your records are on your devices only. The site also asks search engines not to list it.</p>
-<h3>What it costs</h3>
+<h3 id="host-cloudflare-what-it-costs">What it costs</h3>
 <p><strong>₹0.</strong> The site uses Cloudflare's free plan and the free <code>pages.dev</code> address. No paid feature is used, and there is nothing to renew. If the free plan ever ended, the same files could be hosted elsewhere, and you would move with a backup.</p>
 
 <h2 id="host-publish">How a change travels from code to your phone</h2>
@@ -177,7 +191,7 @@
 </ol>
 <p>A <strong>build</strong> turns many source files into a few small ones that a browser can load quickly. Each publication is called a <strong>deployment</strong>.</p>
 <div class="note warn"><p>Cloudflare only builds the app. It does not run the tests. They must be run before the push, with the commands under <a href="#host-maintain">Looking after it</a>.</p></div>
-<h3>Preview copies</h3>
+<h3 id="host-publish-preview-copies">Preview copies</h3>
 <p>A <strong>branch</strong> is a separate line of work in the code. The <code>main</code> branch is the real app. When another branch is pushed, Cloudflare publishes it at an address of its own, called a preview.</p>
 <ul>
 <li>A preview lets you look at a new design without touching the real app.</li>
@@ -188,7 +202,7 @@
 
 <h2 id="host-cache">Caching headers</h2>
 <p>With each file, the server sends short instructions called <strong>headers</strong>. Some of them tell the browser how long it may reuse its copy, which is called <strong>caching</strong>.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>File</th><th>Instruction</th></tr></thead>
 <tbody>
 <tr><td>Main page and <code>sw.js</code>, the service worker</td><td>Check with the server each time. This is how a new version is noticed.</td></tr>
@@ -211,7 +225,7 @@
 
 <h2 id="host-tests">The automatic tests</h2>
 <p>An automatic test runs the app's real code with invented data and compares the result with the expected one. There are three kinds.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Kind</th><th>What it proves</th></tr></thead>
 <tbody>
 <tr><td><strong>Unit</strong></td><td>Single rules give the right answer: money, dates, budgets, cards, loans, reports, encryption.</td></tr>
@@ -227,7 +241,7 @@
 </ul>
 <p>After that release, a further 26 browser tests passed on the live site.</p>
 <p>The WebKit number is smaller because checks that do not depend on the engine, or need a tool that only Chromium has, run once in Chromium. They are reported as skipped, not as passed.</p>
-<h3>Examples of what they check</h3>
+<h3 id="host-tests-examples-of-what-they-check">Examples of what they check</h3>
 <ul>
 <li>With the server switched off after one visit, the app opens, saves an edit, shows a receipt and makes a backup.</li>
 <li>An update waits, keeps all data, and does not disturb a form open in another window.</li>
@@ -249,7 +263,7 @@
 <li>how long a restore takes on a phone, and how iOS manages storage</li>
 <li>use with VoiceOver, the iPhone's screen reader</li>
 </ul>
-<h3>A short check to do yourself</h3>
+<h3 id="host-untested-a-short-check-to-do-yourself">A short check to do yourself</h3>
 <ol class="steps">
 <li>Install the app and create a passphrase. Close it fully and open it again.</li>
 <li>Turn on aeroplane mode, open it, unlock it and add a test expense.</li>
@@ -260,13 +274,13 @@
 <p>Do this with invented entries before you rely on the app.</p>
 
 <h2 id="host-maintain">Looking after it</h2>
-<h3>As the user</h3>
+<h3 id="host-maintain-as-the-user">As the user</h3>
 <ul>
 <li>Make backups regularly and keep them somewhere other than the phone.</li>
 <li>Accept updates when it suits you.</li>
 <li>Do not clear Safari's website data, and do not remove the Home Screen icon without a backup.</li>
 </ul>
-<h3>As the owner of the code</h3>
+<h3 id="host-maintain-as-the-owner-of-the-code">As the owner of the code</h3>
 <p>Paisa should keep working if nobody touches it. Still, the ready-made building blocks it uses receive fixes, so a monthly look is sensible:</p>
 <ol class="steps">
 <li>See what is out of date with <code>npm outdated</code>, and known security problems with <code>npm audit --omit=dev</code>.</li>
@@ -307,7 +321,8 @@
 <li><strong>Service worker</strong>: the helper that stores the app's files and opens them without internet.</li>
 <li><strong>Source code</strong>: the text from which the app is made.</li>
 </ul>
-<nav class="next" aria-label="Chapters"><a href="calculations.html"><small>Previous</small>How every figure is worked out</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="calculations.html"><small>Previous</small>How every figure is worked out</a></nav>
 </main>
+</div>
 </body>
 </html>

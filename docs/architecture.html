@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>How Paisa works: the big picture – Paisa guide</title>
 <meta name="description" content="Why there is no server, which part of the app does each job, and what happens when you open Paisa or tap Save.">
 <meta name="robots" content="noindex">
@@ -12,11 +12,25 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>How Paisa works: the big picture</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html" aria-current="page">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#how">How it works underneath</a></li><li aria-current="page">How Paisa works: the big picture</li></ol></nav>
 <h1>How Paisa works: the big picture</h1>
 <p class="lead">Why there is no server, which part of the app does each job, and what happens when you open Paisa or tap Save.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#arch-no-server">What “no server” means</a></li><li><a href="#arch-map">Who does each job</a></li><li><a href="#arch-layers">The layers</a></li><li><a href="#arch-save">What happens when you tap Save</a></li><li><a href="#arch-open">What happens when you open the app</a></li><li><a href="#arch-memory">Why everything is in memory while unlocked</a></li><li><a href="#arch-windows">Two windows open at once</a></li><li><a href="#arch-tech">What it is built with</a></li><li><a href="#arch-folders">Map of the source code</a></li><li><a href="#arch-questions">Common questions</a></li></ol></details>
@@ -40,7 +54,7 @@
 
 <h2 id="arch-map">Who does each job</h2>
 <p>The jobs of a server still have to be done. This is where each one went.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>In a normal app</th><th>In Paisa</th></tr></thead>
 <tbody>
 <tr><td>Account and login on a server</td><td>No account. A passphrase unlocks the data on this device</td></tr>
@@ -73,7 +87,7 @@
 <li><strong>Validation</strong> (<code>src/validation/schema.ts</code>): the exact shape every record must have.</li>
 </ul>
 
-<h3>Which layer may use which</h3>
+<h3 id="arch-layers-which-layer-may-use-which">Which layer may use which</h3>
 <ul>
 <li><strong>Screens</strong> read the unlocked data from the session, ask the domain rules for figures, and call a service to change records. They do not open the database or encrypt.</li>
 <li><strong>Services</strong> use the session, the database layer and the domain rules. The backup service also uses the encryption code.</li>
@@ -84,7 +98,7 @@
 </ul>
 <p>There are two small shortcuts. The setup and security screens call the encryption file's check for weak passphrases directly, and the About tab reads the data version number from the database folder. Neither touches your records.</p>
 <p>The layer rule is a convention written in the project's documents. No tool enforces it.</p>
-<h3>Why bother with layers</h3>
+<h3 id="arch-layers-why-bother-with-layers">Why bother with layers</h3>
 <p>If each screen did its own sums, two screens could show different balances. Here, one function, <code>effects</code> in <code>src/domain/ledger.ts</code>, decides what each type of transaction does to your money. Balances, budgets and reports all rely on it.</p>
 
 <h2 id="arch-save">What happens when you tap Save</h2>
@@ -101,7 +115,7 @@
 <li><b>Screen</b> Redraws with the new figures</li>
 </ol>
 
-<h3>Step by step, with the real names</h3>
+<h3 id="arch-save-step-by-step-with-the-real-names">Step by step, with the real names</h3>
 <ol class="steps">
 <li><strong>The form builds a record.</strong> <code>buildTransaction</code> in <code>transactionDraft.ts</code> collects the fields. <code>parseMoney</code> turns the text “250” into the whole number <code>25000</code>, because Paisa counts in paise.</li>
 <li><strong>The record is validated.</strong> <code>transactionSchema</code> checks it. If the category is missing, you see “Choose a category” by the field, and nothing goes further.</li>
@@ -132,7 +146,7 @@
 <li><b>Compute the ledger</b> All balances at once</li>
 <li><b>Show Overview</b> The app is ready</li>
 </ol>
-<h3>Step by step, with the real names</h3>
+<h3 id="arch-open-step-by-step-with-the-real-names">Step by step, with the real names</h3>
 <ol class="steps">
 <li><strong>The page starts.</strong> <code>index.html</code> loads <code>theme.js</code>, which sets light or dark colours before anything is drawn. Then <code>src/main.tsx</code> starts the app and calls <code>startSession</code>.</li>
 <li><strong>Leftovers are cleared.</strong> <code>cleanUpInterruptedBuild</code> marks any half-finished setup, restore or clean-up for deletion. Your active data is never touched by this.</li>
@@ -149,14 +163,14 @@
 
 <h2 id="arch-memory">Why everything is in memory while unlocked</h2>
 <p><strong>Memory</strong> is the phone's fast, temporary workspace. <strong>Storage</strong> is where things stay when the app is closed. When you unlock, Paisa decrypts all your records into memory and works from there.</p>
-<h3>Why it is done this way</h3>
+<h3 id="arch-memory-why-it-is-done-this-way">Why it is done this way</h3>
 <ul>
 <li><strong>Encrypted fields cannot be searched.</strong> The database cannot find “all food expenses in May” when it only sees scrambled text. The app has to decrypt first.</li>
 <li><strong>Totals are always fresh.</strong> With all records at hand, every figure is worked out from the records themselves.</li>
 <li><strong>The code stays simple.</strong> Finance rules become plain calculations that are easy to test.</li>
 <li><strong>One person's records are small.</strong> A lifetime of entries is little data for a phone.</li>
 </ul>
-<h3>What it costs</h3>
+<h3 id="arch-memory-what-it-costs">What it costs</h3>
 <ul>
 <li>Unlocking takes longer as records grow, because each one is decrypted.</li>
 <li>Each save checks the complete data and recomputes the balances, so it also grows slowly.</li>
@@ -180,8 +194,8 @@
 
 <h2 id="arch-tech">What it is built with</h2>
 <p>These are ready-made, widely used building blocks. The first group runs inside the app on your phone. The second group is used to make and test it.</p>
-<h3>In the app</h3>
-<div class="scroll"><table>
+<h3 id="arch-tech-in-the-app">In the app</h3>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Technology</th><th>What it does and why</th></tr></thead>
 <tbody>
 <tr><td>React 19</td><td>Draws the screens and redraws them when data changes</td></tr>
@@ -194,8 +208,8 @@
 <tr><td>Web Crypto</td><td>Encryption built into the browser, so no extra library is needed</td></tr>
 </tbody>
 </table></div>
-<h3>Used to build and test it</h3>
-<div class="scroll"><table>
+<h3 id="arch-tech-used-to-build-and-test-it">Used to build and test it</h3>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Technology</th><th>What it does and why</th></tr></thead>
 <tbody>
 <tr><td>TypeScript 6</td><td>JavaScript with labels for each kind of data. Finds many mistakes before the app runs</td></tr>
@@ -234,7 +248,8 @@
 <details><summary>What happens if the web address goes offline?</summary><p>If the app is already stored on your device, it keeps opening from there. You would not get updates, and you could not install it on a new device from that address. Your data is not on the host, so it is not affected.</p></details>
 <details><summary>Can my phone and laptop stay in sync?</summary><p>Not automatically. You can move a backup file from one to the other. Restoring replaces everything on the receiving device. It does not merge, so add new entries on one device only.</p></details>
 <details><summary>Could a server be added later?</summary><p>Nothing in the app prepares for it today. Because all changes go through one function, there is a clear place where it could be connected, but it would be a new feature.</p></details>
-<nav class="next" aria-label="Chapters"><a href="settings.html"><small>Previous</small>Settings, security and questions</a><a href="data.html"><small>Next</small>Where your data lives</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="settings.html"><small>Previous</small>Settings, security and questions</a><a class="nxt" href="data.html"><small>Next</small>Where your data lives</a></nav>
 </main>
+</div>
 </body>
 </html>

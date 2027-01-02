@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Reports and forecasts – Paisa guide</title>
 <meta name="description" content="Read your income and spending, compare periods, estimate the months ahead, and export or print any report.">
 <meta name="robots" content="noindex">
@@ -12,18 +12,32 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Reports and forecasts</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html" aria-current="page">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Reports and forecasts</li></ol></nav>
 <h1>Reports and forecasts</h1>
 <p class="lead">Read your income and spending, compare periods, estimate the months ahead, and export or print any report.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#choose-period">Choosing a period</a></li><li><a href="#analysis">Analysis</a></li><li><a href="#forecast">Forecast</a></li><li><a href="#reports-tab">The Reports tab</a></li><li><a href="#financial-year">The Indian financial year</a></li><li><a href="#csv">Exporting to a spreadsheet (CSV)</a></li><li><a href="#print">Printing or saving as PDF</a></li></ol></details>
 
 <p>The Reports section answers three questions. Where did my money go? Where is it heading? And can I have that as a table?</p>
 <p>On the iPhone, tap <b class="ui">More</b>, then <b class="ui">Reports</b>. On a laptop it is in the menu on the left. There are three tabs at the top:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Tab</th><th>What it is for</th></tr>
 <tr><td><a href="#analysis">Analysis</a></td><td>Totals, charts and a comparison for a period you choose</td></tr>
 <tr><td><a href="#forecast">Forecast</a></td><td>Estimated spending this month and estimated balance for 90 days</td></tr>
@@ -33,7 +47,7 @@
 
 <h2 id="choose-period">Choosing a period</h2>
 <p>The Analysis and Reports tabs have the same row of buttons. On a phone, swipe the row sideways to see them all.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Button</th><th>Days it covers</th></tr>
 <tr><td><b class="ui">This month</b></td><td>The first to the last day of this month</td></tr>
 <tr><td><b class="ui">Last month</b></td><td>The whole of the month before</td></tr>
@@ -47,8 +61,8 @@
 <h2 id="analysis">Analysis</h2>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/reports.webp" alt="Analysis tab with period buttons, six figures and the chart of income and spending by month"><figcaption>The Analysis tab: choose a period, read the six figures, then scroll to the charts.</figcaption></figure>
 
-<h3>The six figures</h3>
-<div class="scroll"><table>
+<h3 id="analysis-the-six-figures">The six figures</h3>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Figure</th><th>What it means</th></tr>
 <tr><td>Income</td><td>Salary, interest and other income. Refunds, money paid back to you and returned deposits are not income.</td></tr>
 <tr><td>Spending</td><td>Everything spent, less refunds and reimbursements received in the period. Card purchases count on the day you buy, not the day you pay the card.</td></tr>
@@ -64,27 +78,27 @@
 <li>A bill counts as recurring only if you recorded it from its schedule. If you add the rent by hand with <b class="ui">+</b>, it falls under Other spending.</li>
 </ul>
 
-<h3>Reading the charts</h3>
+<h3 id="analysis-reading-the-charts">Reading the charts</h3>
 <p>Touch a chart, or point at it with a mouse, to see the exact amounts. The labels at the side are shortened: ₹20K is ₹20,000, ₹1.5L is ₹1,50,000 and ₹2Cr is ₹2,00,00,000.</p>
 
-<h3>Income and spending by month</h3>
+<h3 id="analysis-income-and-spending-by-month">Income and spending by month</h3>
 <p>Two bars for each month: green for income, blue for spending. If the green bar is taller, you kept money that month. The gap between them is what you saved.</p>
 <p>The chart shows at least 6 months, even if you chose one month, because one month alone says little. It shows 12 at most. It ends with the last month of your chosen period and always uses whole months.</p>
 
-<h3>Weekly spending, last 12 weeks</h3>
+<h3 id="analysis-weekly-spending-last-12-weeks">Weekly spending, last 12 weeks</h3>
 <p>One point for each week, starting on Monday. The date below is the Monday. The last point is the current week, so it is usually low until the week is over.</p>
 <p>This chart always covers the last 12 weeks. It does not change with the period you choose. A regular peak every four or five weeks is usually rent.</p>
 
-<h3>Where money went</h3>
+<h3 id="analysis-where-money-went">Where money went</h3>
 <p>Your spending by main category, largest first. Each subcategory is added to its main category. For example, Metro and bus is part of Transportation.</p>
 <p>The bars compare categories with your largest one, so the top bar is always full. It does not mean you reached a limit. With more than 10 categories, the smallest ones are added together as “Other”.</p>
 <p>A category is left out if its refunds were equal to or larger than its spending.</p>
 
-<h3>Compared with the previous period</h3>
+<h3 id="analysis-compared-with-the-previous-period">Compared with the previous period</h3>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/reports-compare.webp" alt="Bars of spending by category, and below them a table with columns for this period, the previous period and the change"><figcaption>Where money went, then the comparison. If a column is cut off, swipe the table sideways.</figcaption></figure>
 <p>This table shows each category in this period, in the previous one, and the change. A plus sign means you spent more. A minus sign means you spent less. Categories that dropped to nothing stay in the list, because that is often the interesting part.</p>
 <p>The line above the table shows exactly which earlier days are used:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>You chose</th><th>It is compared with</th></tr>
 <tr><td>This month, in progress</td><td>Last month, up to the same day</td></tr>
 <tr><td>Last month</td><td>The whole month before it</td></tr>
@@ -96,16 +110,16 @@
 <div class="example"><p>On 12 June, <b class="ui">This month</b> compares 1 to 12 June with 1 to 12 May. It would be unfair to compare 12 days with all of May.</p><p>On 10 March, <b class="ui">Year to date</b> covers January, February and 10 days of March. It is compared with 1 October to 10 December, not with the same dates a year earlier.</p><p>A custom period of 8 to 14 June is compared with 1 to 7 June.</p></div>
 <div class="note tip"><p>To compare with the same month last year, open the Analysis tab twice: once for each month with <b class="ui">Custom</b>. The app has no direct year-on-year comparison.</p></div>
 
-<h3>Largest expenses</h3>
+<h3 id="analysis-largest-expenses">Largest expenses</h3>
 <p>The eight biggest expenses of the period, with date, category and account. They show the full price, before any refund. This list is for reading only. To open or edit one, find it in <b class="ui">Transactions</b>.</p>
 
 <h2 id="forecast">Forecast</h2>
 <p>This tab estimates how the month will end and how your balance may move over the next 90 days. It uses your recurring schedules plus your recent habits. The estimate is worked out on your device, not by an online service.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/forecast.webp" alt="Forecast tab with estimated spending this month and a dashed line for the estimated balance over 90 days"><figcaption>The dashed line is an estimate. The solid line is your reserve.</figcaption></figure>
 
-<h3>Estimated spending this month</h3>
+<h3 id="forecast-estimated-spending-this-month">Estimated spending this month</h3>
 <p>The large number is three parts added together:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Part</th><th>Where it comes from</th></tr>
 <tr><td>Spent so far (actual)</td><td>Spending already recorded this month</td></tr>
 <tr><td>Bills still due</td><td>Scheduled spending due by the end of the month, anything overdue, and this month’s pending payments</td></tr>
@@ -115,7 +129,7 @@
 <div class="example"><p>It is 25 June. You have spent ₹18,000. A ₹600 phone recharge is due on 28 June. Your everyday average is ₹400 a day, and 5 days remain after today.</p><p>₹18,000 + ₹600 + (5 × ₹400) = <strong>₹20,600</strong>.</p></div>
 <p>Only spending is counted here. A transfer to savings, a refundable deposit and the principal part of an EMI are not spending, so they are not in this figure. They do affect the balance below.</p>
 
-<h3>Estimated balance, next 90 days</h3>
+<h3 id="forecast-estimated-balance-next-90-days">Estimated balance, next 90 days</h3>
 <p>The line starts from what is in your bank, cash, wallet and savings accounts today. Investments are not included. It then goes day by day:</p>
 <ol class="flow">
 <li><b>Start</b> Today’s balances added together.</li>
@@ -127,12 +141,12 @@
 <p>A normal line looks like steps: up on salary day, a drop on rent day, and a slow slope down between them. If each month’s low point is lower than the last, you are spending more than you earn.</p>
 <p>Below the chart, <strong>Lowest estimated balance</strong> gives the worst day and its date. This is the most useful number on the page. Check it before a large purchase.</p>
 
-<h3>The reserve line</h3>
+<h3 id="forecast-the-reserve-line">The reserve line</h3>
 <p>The reserve is an amount you never want to go below. Set it under <b class="ui">Backup &amp; settings</b>, <b class="ui">Preferences</b>, <b class="ui">Change</b>, in the field <b class="ui">Always keep in reserve</b>.</p>
 <p>It then appears as a solid line. If the lowest balance falls below it, the text says “That is below your reserve” in red. With no reserve set there is no line, and the warning appears only below zero. A red line then marks zero.</p>
 <div class="note tip"><p>This chart always includes savings accounts, even if you told the app not to count them as safe to spend.</p></div>
 
-<h3>What the forecast assumes</h3>
+<h3 id="forecast-what-the-forecast-assumes">What the forecast assumes</h3>
 <ul>
 <li>Every recurring item happens on time and at its usual amount.</li>
 <li>Your everyday spending carries on at the same average, and leaves your cash at once, even if you usually pay by card.</li>
@@ -140,7 +154,7 @@
 </ul>
 <p>It cannot know about a trip, a gift or a pay rise you have not entered. Income appears only if you added it as a recurring item or entered it as pending. Without either, the line only goes down.</p>
 
-<h3>When the estimate is not available</h3>
+<h3 id="forecast-when-the-estimate-is-not-available">When the estimate is not available</h3>
 <p>You will see “An estimate needs at least 14 days of recorded expenses” until two weeks have passed since your first expense. Before that, an average would be mostly chance.</p>
 <p>The 90-day chart still works in those first two weeks, but it leaves everyday spending out. It will look better than reality. The notes under the chart tell you when this is the case.</p>
 
@@ -154,47 +168,47 @@
 </ol>
 <p>Amounts here always show paise. If a period starts or ends in the middle of a month, that month’s row includes only the days inside your period, and a note says so.</p>
 
-<h3>Income</h3>
+<h3 id="reports-tab-income">Income</h3>
 <p>Income for each month, with a total. Use it to check that every salary was recorded, or to add up income for a tax form. Refunds, reimbursements and returned deposits are not included.</p>
 
-<h3>Spending</h3>
+<h3 id="reports-tab-spending">Spending</h3>
 <p>Spending for each month, split into Essential and Discretionary (things you could do without). The split comes from the <strong>Type of spending</strong> you set on each category. It is useful when you want to know how much you could really cut.</p>
 
-<h3>Savings</h3>
+<h3 id="reports-tab-savings">Savings</h3>
 <p>Income, spending, the amount saved and the savings rate for each month. Use it to see whether you are improving over time. “Saved” means income minus spending. It is not the balance of your savings account.</p>
 
-<h3>Spending by category</h3>
+<h3 id="reports-tab-spending-by-category">Spending by category</h3>
 <p>One row for each main category with its share of the total. Subcategories are included in their main category. Use it before you set or change budgets.</p>
 
-<h3>Accounts</h3>
+<h3 id="reports-tab-accounts">Accounts</h3>
 <p>For each account: the opening balance, money in, money out and the closing balance. This is the best report for checking against a bank statement. Choose the same dates as the statement and compare the four figures.</p>
 <p>A transfer shows as out of one account and into another. Credit card dues appear as negative balances.</p>
 
-<h3>Cash flow</h3>
+<h3 id="reports-tab-cash-flow">Cash flow</h3>
 <p>Money in, money out and the difference for each month, for all bank, cash, wallet and savings accounts together. Moves between those accounts are left out.</p>
 <p>It differs from the Spending report on purpose. A card purchase appears here only when you pay the card bill. Loans and deposits are included. Use it when you wonder why your bank balance fell although you did not spend much.</p>
 
-<h3>Subscriptions</h3>
+<h3 id="reports-tab-subscriptions">Subscriptions</h3>
 <p>Every active subscription: how often it is billed, when it is next due, the cost per month and per year, and what you paid in the period. The most expensive is first. Use it to decide what to cancel.</p>
 <div class="example"><p>A ₹1,499 yearly plan shows ₹124.92 per month and ₹1,499 per year. A ₹199 monthly plan shows ₹199 per month and ₹2,388 per year. The “cheap” one costs more.</p></div>
 
-<h3>Recurring commitments</h3>
+<h3 id="reports-tab-recurring-commitments">Recurring commitments</h3>
 <p>Everything on a schedule that takes money out: rent, bills, EMIs, subscriptions, deposits and savings. It shows the amount and the cost per month and per year. Use it to see how much of your salary is promised before the month begins.</p>
 <p>This report always shows the position today, so the line above the table says “As of” and today’s date. The period you choose has no effect. Income, paused or ended schedules, repaid loans and card bills are left out.</p>
 
-<h3>Loans and debt</h3>
+<h3 id="reports-tab-loans-and-debt">Loans and debt</h3>
 <p>For each loan: whether you owe it or are owed it, the opening amount, anything added, principal repaid, interest, and what is outstanding. Use it to see how much of your EMIs went to interest. Principal repaid also includes amounts written off.</p>
 <p>There is no total, because money you owe and money owed to you do not add up.</p>
 
-<h3>Net worth</h3>
+<h3 id="reports-tab-net-worth">Net worth</h3>
 <p>What you own minus what you owe, at the end of each month: cash and savings, investments, deposits, money owed to you, card dues and loans. Use it to see the long-term direction. It stops at today, even if your period ends later.</p>
 <p>An account, loan or deposit counts only from its opening date. So net worth can jump in the month you add an account. That is not money you earned.</p>
 
-<h3>Budget and actual</h3>
+<h3 id="reports-tab-budget-and-actual">Budget and actual</h3>
 <p>For every budget and every budget period: the limit, the amount carried over, spent, left, and the percentage used. The newest period is first. Use it to find budgets that are always too tight or too loose.</p>
 <p>It shows whole budget periods that touch your dates. There is no total, because two budgets can cover the same spending.</p>
 
-<h3>Annual summary</h3>
+<h3 id="reports-tab-annual-summary">Annual summary</h3>
 <p>The Savings report for one whole calendar year, January to December. The year is taken from the <strong>end date</strong> of the period you chose. For last year, choose <b class="ui">Custom</b> and set both dates in that year.</p>
 <p>The line above the table shows the dates it really covers, such as 1 Jan 2026 – 31 Dec 2026, not the ones you picked.</p>
 
@@ -225,7 +239,7 @@
 
 <h2 id="print">Printing or saving as PDF</h2>
 <p>Tap <b class="ui">Print or save as PDF</b> on the Reports tab. The menus and buttons are left out, the page is set to A4, and every column is included, even those you have to swipe to see on the phone.</p>
-<h3>On the iPhone</h3>
+<h3 id="print-on-the-iphone">On the iPhone</h3>
 <ol class="steps">
 <li>Tap <b class="ui">Print or save as PDF</b>. The iPhone’s print screen opens with a preview.</li>
 <li>For paper, choose a printer.</li>
@@ -233,14 +247,15 @@
 <li>Choose <b class="ui">Save to Files</b>.</li>
 </ol>
 <div class="note tip"><p>The print screen belongs to iOS and changes a little between versions. This step has not been checked on a physical iPhone. If nothing opens, use <b class="ui">CSV</b>, or print from the laptop.</p></div>
-<h3>On Windows</h3>
+<h3 id="print-on-windows">On Windows</h3>
 <ol class="steps">
 <li>Click <b class="ui">Print or save as PDF</b>.</li>
 <li>As the printer, choose <b class="ui">Save as PDF</b>.</li>
 <li>For wide tables such as Net worth, choose landscape if it is offered.</li>
 <li>Click <b class="ui">Save</b> and pick a folder.</li>
 </ol>
-<nav class="next" aria-label="Chapters"><a href="purchases-documents.html"><small>Previous</small>Purchases, warranties and documents</a><a href="backup.html"><small>Next</small>Backup, restore and moving to your laptop</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="purchases-documents.html"><small>Previous</small>Purchases, warranties and documents</a><a class="nxt" href="backup.html"><small>Next</small>Backup, restore and moving to your laptop</a></nav>
 </main>
+</div>
 </body>
 </html>

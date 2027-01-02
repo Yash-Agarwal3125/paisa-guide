@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>The Overview screen, line by line – Paisa guide</title>
 <meta name="description" content="Every figure on the first screen, exactly what goes into it, and how to read the charts.">
 <meta name="robots" content="noindex">
@@ -12,11 +12,25 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>The Overview screen, line by line</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html" aria-current="page">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">The Overview screen, line by line</li></ol></nav>
 <h1>The Overview screen, line by line</h1>
 <p class="lead">Every figure on the first screen, exactly what goes into it, and how to read the charts.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#ov-rules">Five rules behind every figure</a></li><li><a href="#ov-worth">Net worth and its breakdown</a></li><li><a href="#ov-safe">Safe to spend today</a></li><li><a href="#ov-owed">Owed to you</a></li><li><a href="#ov-reminders">Reminders</a></li><li><a href="#ov-period">Your month in four figures</a></li><li><a href="#ov-recent">Recent activity</a></li><li><a href="#ov-budget">The budget card</a></li><li><a href="#ov-coming">Coming up</a></li><li><a href="#ov-goals">Savings goals</a></li><li><a href="#ov-pace">Spending pace</a></li><li><a href="#ov-income">Income and spending</a></li><li><a href="#ov-empty">If your Overview looks empty</a></li></ol></details>
@@ -39,7 +53,7 @@
 <h2 id="ov-worth">Net worth and its breakdown</h2>
 <p><strong>Net worth</strong> is everything you have, minus everything you owe. Tap <b class="ui">Breakdown</b> to see its parts. On a wider screen they are always shown.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/breakdown.webp" alt="The net worth card opened to show its lines: bank, cash and UPI; savings; deposits held; lent to others; and owed on cards."><figcaption>The breakdown opened. Only the lines that apply to you appear.</figcaption></figure>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Line</th><th>What is in it</th><th>Effect</th></tr></thead>
 <tbody>
 <tr><td>Bank, cash and UPI</td><td>Accounts of type Bank account, Cash and UPI wallet</td><td>Adds</td></tr>
@@ -53,7 +67,7 @@
 </table></div>
 <p>Bank, Savings and Owed on cards always appear. The other four appear only when they are not zero. Amounts owed are written as positive numbers, but they are subtracted.</p>
 <div class="example"><p>In the picture: ₹1,43,011 + ₹61,000 + ₹16,000 + ₹4,000 − ₹11,798 = <strong>₹2,12,213</strong>.</p></div>
-<h3>What surprises people</h3>
+<h3 id="ov-worth-what-surprises-people">What surprises people</h3>
 <ul>
 <li><strong>Archived accounts still count.</strong> Hiding an account does not make its money vanish.</li>
 <li><strong>Money to be reimbursed is not included</strong> until it arrives. The original expense still counts as spending until then.</li>
@@ -71,8 +85,8 @@
 <p>The small print under the figure shows the daily share, the days left, what you have spent today, and which limit applied. Tap <b class="ui">How is this calculated?</b> for the full sum.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/safe-spend.webp" alt="The sheet How safe spending is calculated. It lists the lines of the budget limit and of the cash limit, each ending in Available to spend, then explains the division by the days left."><figcaption>The full calculation. Lines that are zero are left out.</figcaption></figure>
 
-<h3>From your budget</h3>
-<div class="scroll"><table>
+<h3 id="ov-safe-from-your-budget">From your budget</h3>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Line</th><th>What it is</th></tr></thead>
 <tbody>
 <tr><td>Monthly budget, or Category budgets</td><td>Your overall monthly limit. Without one, the sum of your monthly category limits.</td></tr>
@@ -84,8 +98,8 @@
 </table></div>
 <p>If you have only category budgets, spending in other categories is ignored here.</p>
 
-<h3>From your cash</h3>
-<div class="scroll"><table>
+<h3 id="ov-safe-from-your-cash">From your cash</h3>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Line</th><th>What it is</th></tr></thead>
 <tbody>
 <tr><td>Bank, cash and wallet balance</td><td>The first line of the net worth breakdown</td></tr>
@@ -98,7 +112,7 @@
 </table></div>
 <div class="note key"><p>Income that has not arrived is never added, even if it is in your schedule for tomorrow. Recording it raises the cash limit. If your budget is the lower limit, today's figure does not change.</p></div>
 
-<h3>The sum, step by step</h3>
+<h3 id="ov-safe-the-sum-step-by-step">The sum, step by step</h3>
 <ol class="flow">
 <li><b>Add up each limit</b> budget lines and cash lines, separately.</li>
 <li><b>Add back today's spending</b> so the day is shared out as it began.</li>
@@ -115,7 +129,7 @@
 
 <h3 id="ov-safe-options">Change how it is worked out</h3>
 <p>Tap <b class="ui">Change the reserve and what is included</b> in the calculation. Or go to <b class="ui">Backup &amp; settings</b>, <b class="ui">Preferences</b>, and tap <b class="ui">Change</b>.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Option</th><th>What it does</th><th>At first</th></tr></thead>
 <tbody>
 <tr><td>Safe spending is based on</td><td>The lower of budget and cash, Budget only, or Cash only</td><td>The lower</td></tr>
@@ -145,7 +159,7 @@
 <p>Below these cards is a list of things that need attention, the most urgent first. It shows <strong>four</strong> at first. If there are more, tap <b class="ui">Show all</b>, and <b class="ui">Show fewer</b> to close them again. If nothing needs attention, the list is not there.</p>
 <p>Tap a reminder to open the section where you can deal with it. A task goes away by itself once it is done, for example when you record the bill.</p>
 <p>Each one also has a <strong>×</strong> to hide it for now:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Kind</th><th>Hidden</th></tr></thead>
 <tbody>
 <tr><td>A task: bill, card, money owed, loan, deposit or backup</td><td>Until tomorrow</td></tr>
@@ -155,7 +169,7 @@
 <p>Hiding works on that device only and changes no record.</p>
 <div class="note warn"><p>Paisa sends no push notifications. Nothing reaches your phone while the app is closed.</p></div>
 <p>You can also show the number of waiting tasks on the app’s icon. It is off at first. See “Number on the app icon” in the Settings chapter.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Icon</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td>Red circle with !</td><td>Late or over a limit</td></tr>
@@ -165,8 +179,8 @@
 </tbody>
 </table></div>
 
-<h3>Payments and money owed</h3>
-<div class="scroll"><table>
+<h3 id="ov-reminders-payments-and-money-owed">Payments and money owed</h3>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Reminder</th><th>When it appears</th><th>Colour</th></tr></thead>
 <tbody>
 <tr><td>A bill is due</td><td>From the number of days before that you set on the item (3 at first)</td><td>Blue, amber on the day, red when late</td></tr>
@@ -179,8 +193,8 @@
 </table></div>
 <p>Each recurring item gets one reminder, about its earliest unpaid date. If several are missed, it says how many. The minimum shown for a card is an estimate, because banks add fees and taxes.</p>
 
-<h3>Budgets and spending</h3>
-<div class="scroll"><table>
+<h3 id="ov-reminders-budgets-and-spending">Budgets and spending</h3>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Reminder</th><th>When it appears</th><th>Colour</th></tr></thead>
 <tbody>
 <tr><td>A budget is part used</td><td>At your alert levels: 50, 75, 90 and 100% at first</td><td>Blue, amber from 75%</td></tr>
@@ -193,8 +207,8 @@
 </table></div>
 <p>A “usual” month is the average of up to three full months before this one. A month counts as full only if your first entry in the app is dated on or before its 1st. So these comparisons take a while to start.</p>
 
-<h3>Other notices</h3>
-<div class="scroll"><table>
+<h3 id="ov-reminders-other-notices">Other notices</h3>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Reminder</th><th>When it appears</th><th>Colour</th></tr></thead>
 <tbody>
 <tr><td>A subscription costs more than before</td><td>For 90 days after you change its price upwards</td><td>Blue</td></tr>
@@ -208,7 +222,7 @@
 
 <h2 id="ov-period">Your month in four figures</h2>
 <p>The next card has its own row of periods at the top. Swipe the row sideways to see them all.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Period</th><th>Covers</th></tr></thead>
 <tbody>
 <tr><td>This month</td><td>The whole current month</td></tr>
@@ -257,7 +271,7 @@
 </ul>
 <p>If you have an overall monthly budget, the top figures use only that. If not, they add up your monthly category budgets. A budget for a subcategory is not added again when its main category has one.</p>
 <p>Weekly, annual and custom budgets are on the Budgets page, not here. They can still raise a reminder.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Bar</th><th>Used</th></tr></thead>
 <tbody>
 <tr><td>Green</td><td>Less than 90%</td></tr>
@@ -285,7 +299,7 @@
 <h2 id="ov-pace">Spending pace</h2>
 <p>This chart shows whether you are spending faster than last month. Each line is a <strong>running total</strong>: the height on the 10th is everything spent from the 1st to the 10th.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/overview-charts.webp" alt="Two charts. Spending pace has a blue line for this month ending in a dot, and a grey line for last month. Income and spending has pairs of green and blue bars for six months, with a box showing one month's exact amounts."><figcaption>Both charts. Touching a chart shows the exact amounts.</figcaption></figure>
-<h3>How to read it</h3>
+<h3 id="ov-pace-how-to-read-it">How to read it</h3>
 <ul>
 <li>The <strong>blue line</strong> with shading is this month. It stops at today, marked by a dot.</li>
 <li>The <strong>grey line</strong> is the whole of last month.</li>
@@ -315,7 +329,7 @@
 <li>Blue taller than green: you spent more than you earned.</li>
 </ul>
 <p>The last pair is the current month, so it is not finished. Early in the month it can look worse or better than it will be.</p>
-<h3>Reading either chart</h3>
+<h3 id="ov-income-reading-either-chart">Reading either chart</h3>
 <ul>
 <li><strong>Tap or slide a finger across</strong> to see the exact figures. On a laptop, point with the mouse.</li>
 <li>The scale on the left is shortened: ₹20K is ₹20,000, ₹1.5L is ₹1,50,000 and ₹2Cr is ₹2,00,00,000.</li>
@@ -327,7 +341,8 @@
 <h2 id="ov-empty">If your Overview looks empty</h2>
 <p>With no accounts, the page shows only <strong>Add your first account</strong> and an <b class="ui">Add account</b> button. The cards appear once you save one.</p>
 <p>After that, each card says what it is waiting for: a budget, a goal, a recurring item or a first transaction.</p>
-<nav class="next" aria-label="Chapters"><a href="start.html"><small>Previous</small>Getting started</a><a href="transactions.html"><small>Next</small>Recording money</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="start.html"><small>Previous</small>Getting started</a><a class="nxt" href="transactions.html"><small>Next</small>Recording money</a></nav>
 </main>
+</div>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Budgets – Paisa guide</title>
 <meta name="description" content="Set limits for all spending or one category, carry leftovers forward or save them, and see what is left.">
 <meta name="robots" content="noindex">
@@ -12,11 +12,25 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Budgets</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html" aria-current="page">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Budgets</li></ol></nav>
 <h1>Budgets</h1>
 <p class="lead">Set limits for all spending or one category, carry leftovers forward or save them, and see what is left.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#budgets-first">Set your first budget</a></li><li><a href="#budgets-scope">Overall and category budgets</a></li><li><a href="#budgets-periods">The four periods</a></li><li><a href="#budgets-rollover">At the end of each period</a></li><li><a href="#budgets-save">Carry some, save the rest</a></li><li><a href="#budgets-cards">Reading a budget card</a></li><li><a href="#budgets-alerts">Alert levels and colours</a></li><li><a href="#budgets-change">Change a budget without rewriting the past</a></li><li><a href="#budgets-past">Look at past months</a></li><li><a href="#budgets-history">The history table</a></li><li><a href="#budgets-plan">How the month’s plan is chosen</a></li><li><a href="#budgets-questions">Questions</a></li></ol></details>
@@ -40,8 +54,8 @@
 </ol>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/budget-form.webp" alt="The budget form with fields for limit, what it applies to, how it repeats, start date and what happens at the end of each period"><figcaption>The budget form.</figcaption></figure>
 
-<h3>Every field</h3>
-<div class="scroll"><table>
+<h3 id="budgets-first-every-field">Every field</h3>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Field</th><th>What it does</th></tr>
 <tr><td>Limit</td><td>The most you plan to spend in one period. It must be more than zero.</td></tr>
 <tr><td>Applies to</td><td>All spending, or one expense category or subcategory.</td></tr>
@@ -59,11 +73,11 @@
 <p>A <strong>category budget</strong> counts one category only. You can have both. A category budget is then a slice of the overall one, not extra money.</p>
 <div class="example"><p>You set ₹30,000 for all spending and ₹6,000 for Food and dining. You buy dinner for ₹800.</p><p>Both budgets count ₹800 as spent. Your plan for the month is still ₹30,000, not ₹36,000.</p></div>
 
-<h3>Subcategories</h3>
+<h3 id="budgets-scope-subcategories">Subcategories</h3>
 <p>A budget on a main category includes its subcategories. A budget on a subcategory counts only that subcategory.</p>
 <div class="example"><p>Transportation contains Metro and bus, and Auto and cab. A ₹2,500 budget on Transportation counts all three.</p><p>You can also set ₹1,000 on Auto and cab alone. A ₹200 cab ride then appears in both budgets.</p></div>
 
-<h3>What counts as spent</h3>
+<h3 id="budgets-scope-what-counts-as-spent">What counts as spent</h3>
 <ul>
 <li>Expenses count on the date of the transaction.</li>
 <li>Purchases on a credit card count on the day you buy. Paying the card bill does not count again.</li>
@@ -74,12 +88,12 @@
 <li>Pending transactions and those in the bin do not count.</li>
 </ul>
 
-<h3>One budget per category and period</h3>
+<h3 id="budgets-scope-one-budget-per-category-and-period">One budget per category and period</h3>
 <p>You cannot have two monthly budgets for the same category at the same time.</p><p>The app says “There is already a budget for this category and period. Edit that one instead.”</p>
 <p>A weekly and a monthly budget for the same category is allowed. So are two custom budgets whose dates do not overlap.</p>
 
 <h2 id="budgets-periods">The four periods</h2>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Repeats</th><th>What one period covers</th></tr>
 <tr><td>Monthly</td><td>The 1st to the last day of the month.</td></tr>
 <tr><td>Weekly</td><td>Monday to Sunday.</td></tr>
@@ -95,20 +109,20 @@
 <p>This setting decides what the next period starts with. There are three options. The examples carry 100% of the leftover, the starting value.</p>
 <p>In each example the limit is ₹5,000 a month. In one case you spend ₹4,200, so ₹800 is left. In the other you spend ₹5,600, so you are ₹600 over.</p>
 
-<h3>Start fresh each period</h3>
+<h3 id="budgets-rollover-start-fresh-each-period">Start fresh each period</h3>
 <p>Every period begins with the plain limit. This is the default and the simplest.</p>
 <div class="example"><p>After spending ₹4,200: next month you have <strong>₹5,000</strong>.</p><p>After spending ₹5,600: next month you have <strong>₹5,000</strong>.</p></div>
 
-<h3>Carry forward what is left</h3>
+<h3 id="budgets-rollover-carry-forward-what-is-left">Carry forward what is left</h3>
 <p>Money you did not use is added to the next period. Overspending is forgotten.</p>
 <div class="example"><p>After spending ₹4,200: next month you have ₹5,000 + ₹800 = <strong>₹5,800</strong>.</p><p>After spending ₹5,600: next month you have <strong>₹5,000</strong>.</p></div>
 <p>This suits costs that come in lumps, such as clothing.</p>
 
-<h3>Carry forward what is left or overspent</h3>
+<h3 id="budgets-rollover-carry-forward-what-is-left-or-overspent">Carry forward what is left or overspent</h3>
 <p>Leftovers are added and overspending is taken away. Over time it all evens out.</p>
 <div class="example"><p>After spending ₹4,200: next month you have ₹5,000 + ₹800 = <strong>₹5,800</strong>.</p><p>After spending ₹5,600: next month you have ₹5,000 − ₹600 = <strong>₹4,400</strong>.</p></div>
 
-<h3>Leftovers build up</h3>
+<h3 id="budgets-rollover-leftovers-build-up">Leftovers build up</h3>
 <p>Carried amounts continue from period to period, with no upper limit.</p>
 <div class="example"><p>With either carry option you spend ₹4,200 in April and ₹4,500 in May.</p><p>May has ₹5,800, so ₹1,300 is left. June has ₹5,000 + ₹1,300 = ₹6,300.</p></div>
 <div class="note warn"><p>Do not set the start date before you began recording expenses.</p><p>Earlier months have no spending, so their whole limit would be carried forward as unused.</p></div>
@@ -149,8 +163,8 @@
 <p>Alert levels are percentages of the budget. At first they are 50, 75, 90 and 100. They apply to every budget.</p>
 <p>The badge, the bar and the Overview notice each follow their own rule.</p>
 
-<h3>The badge on the card</h3>
-<div class="scroll"><table>
+<h3 id="budgets-alerts-the-badge-on-the-card">The badge on the card</h3>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Badge</th><th>When</th></tr>
 <tr><td>None</td><td>You have not reached your lowest alert level.</td></tr>
 <tr><td>Grey, “Passed 50%”</td><td>You reached a level below 90.</td></tr>
@@ -158,8 +172,8 @@
 <tr><td>Red, “Over budget”</td><td>You spent more than was available.</td></tr>
 </table></div>
 
-<h3>The bar</h3>
-<div class="scroll"><table>
+<h3 id="budgets-alerts-the-bar">The bar</h3>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Colour</th><th>Used</th></tr>
 <tr><td>Green</td><td>Below 90%.</td></tr>
 <tr><td>Amber, warning icon</td><td>90% to 100%.</td></tr>
@@ -167,12 +181,12 @@
 </table></div>
 <p>The bar’s colours are fixed. Changing your alert levels does not change them.</p>
 
-<h3>The notice on Overview</h3>
+<h3 id="budgets-alerts-the-notice-on-overview">The notice on Overview</h3>
 <p>Once a budget reaches your lowest alert level, Overview can show a notice such as “Shopping budget is 90% used”.</p><p>It is for information below 75%, a warning from 75%, and red once you are over.</p>
 <p>Overview shows four notices at first, the most urgent first. Tap <b class="ui">Show all</b> to see a mild one further down.</p>
 <div class="note tip"><p>These alerts appear only inside the app. Paisa sends no push notifications.</p></div>
 
-<h3>Change the alert levels</h3>
+<h3 id="budgets-alerts-change-the-alert-levels">Change the alert levels</h3>
 <ol class="steps">
 <li>Tap <b class="ui">More</b>, then <b class="ui">Backup &amp; settings</b>.</li>
 <li>Open the <b class="ui">Preferences</b> tab.</li>
@@ -194,7 +208,7 @@
 <p>This is true even if you are looking at a past month when you tap the pencil. You cannot change one past period on its own.</p>
 <div class="note warn"><p>If you change the category or the start date, past periods are worked out again.</p><p>If you change <b class="ui">Repeats</b>, the old limits and rules are lost and the new ones apply to every period from the start date.</p></div>
 
-<h3>Delete a budget</h3>
+<h3 id="budgets-change-delete-a-budget">Delete a budget</h3>
 <p>Tap the bin on the card, then <b class="ui">Delete budget</b>. Its limits and history are removed. Your transactions stay, and so does money it already put into a goal. This cannot be undone.</p>
 
 <h2 id="budgets-past">Look at past months</h2>
@@ -210,7 +224,7 @@
 <h2 id="budgets-history">The history table</h2>
 <p>Tap <b class="ui">History</b> on a card to compare plan and result. It shows up to 12 periods, newest first.</p><p>The top row is the current period, so it is not finished yet.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/budget-history.webp" alt="The budget history table with one row for each period and columns for limit, carried, spent, left and used"><figcaption>Planned and actual, period by period. Swipe the table sideways to see every column.</figcaption></figure>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Column</th><th>Meaning</th></tr>
 <tr><td>Period</td><td>The month. For other kinds, the first and last day.</td></tr>
 <tr><td>Limit</td><td>The limit in force in that period.</td></tr>
@@ -246,7 +260,8 @@
 <details><summary>Does a pending payment use up the budget?</summary><p>Not on this page. It counts once you mark it completed. Safe-to-spend does set it aside in advance.</p></details>
 <details><summary>Can I set a budget for income?</summary><p>No. Budgets work only with expense categories.</p></details>
 <details><summary>Do upcoming bills reduce what is left?</summary><p>Not on this page. It shows only what you have recorded. Safe-to-spend on Overview subtracts bills that are still due this month.</p></details>
-<nav class="next" aria-label="Chapters"><a href="accounts.html"><small>Previous</small>Accounts</a><a href="recurring.html"><small>Next</small>Bills, rent, subscriptions and regular income</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="accounts.html"><small>Previous</small>Accounts</a><a class="nxt" href="recurring.html"><small>Next</small>Bills, rent, subscriptions and regular income</a></nav>
 </main>
+</div>
 </body>
 </html>

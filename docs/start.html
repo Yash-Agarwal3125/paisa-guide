@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Getting started – Paisa guide</title>
 <meta name="description" content="What Paisa is, how to install it on an iPhone or laptop, choose a passphrase, enter your first figures, and find your way around.">
 <meta name="robots" content="noindex">
@@ -12,11 +12,25 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Getting started</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html" aria-current="page">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Getting started</li></ol></nav>
 <h1>Getting started</h1>
 <p class="lead">What Paisa is, how to install it on an iPhone or laptop, choose a passphrase, enter your first figures, and find your way around.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#start-what">What Paisa is, and what it is not</a></li><li><a href="#start-need">What you need</a></li><li><a href="#start-iphone">Install it on your iPhone</a></li><li><a href="#start-windows">Install it on a Windows laptop</a></li><li><a href="#start-passphrase">Choose your passphrase</a></li><li><a href="#start-account">Add your first account</a></li><li><a href="#start-day-one">What to enter on day one, in order</a></li><li><a href="#start-lock">Unlocking and automatic locking</a></li><li><a href="#start-around">Getting around on the phone</a></li><li><a href="#start-laptop">Getting around on a laptop</a></li><li><a href="#start-updates">When a new version is ready</a></li><li><a href="#start-theme">Light and dark</a></li></ol></details>
@@ -25,7 +39,7 @@
 <p>Paisa is a private money diary for one person. You tell it what you have, what you earn and what you spend. It works out your balances, budgets, bills and trends.</p>
 <p>It is a <strong>web app</strong>: a website that you install, and that then opens from its own icon like any other app. It keeps working without internet.</p>
 <div class="note key"><p>Everything you enter stays on the device you enter it on, encrypted. No copy exists anywhere else until you make a backup file yourself.</p></div>
-<h3>What it does not do</h3>
+<h3 id="start-what-what-it-does-not-do">What it does not do</h3>
 <ul>
 <li><strong>No bank connection.</strong> It does not read your bank account, your SMS messages or your UPI apps. You record each payment.</li>
 <li><strong>No account.</strong> There is no sign-up, email address or phone number. You only choose a passphrase.</li>
@@ -38,7 +52,7 @@
 <p>The app does use the internet to download itself and to look for new versions. Your records are not sent when it does.</p>
 
 <h2 id="start-need">What you need</h2>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Device</th><th>Needs</th></tr></thead>
 <tbody>
 <tr><td>iPhone</td><td>iOS 17 or later, and Safari to install it</td></tr>
@@ -60,7 +74,7 @@
 </ol>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/welcome.webp" alt="The first screen in Safari on an iPhone. A yellow notice says to add the app to the Home Screen first. Below are three points about privacy, a button named Set up in Safari anyway, and a link to restore from a backup."><figcaption>The first screen in Safari. The yellow notice is a sign that you have not installed the app yet.</figcaption></figure>
 <p>You can tell where you are by the first screen:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>You see</th><th>You are in</th></tr></thead>
 <tbody>
 <tr><td>“Add to Home Screen first” and <b class="ui">Set up in Safari anyway</b></td><td>The browser. Install first.</td></tr>
@@ -79,21 +93,21 @@
 </ul>
 <p>Paisa then opens in its own window. It also works in an ordinary browser tab, but installing makes the browser less likely to clear its data.</p>
 <div class="note tip"><p>Add new entries on one device only, usually the phone. Restoring a backup on the laptop replaces what is there. It does not merge two sets of entries.</p></div>
-<h3>Check that it is ready for offline use</h3>
+<h3 id="start-windows-check-that-it-is-ready-for-offline-use">Check that it is ready for offline use</h3>
 <p>Go to <b class="ui">Backup &amp; settings</b>, then the <b class="ui">About</b> tab. In an installed app, the card “Install the app” should say “Installed on this device. It works without internet.”</p>
 <p>If it says it is not ready for offline use yet, connect to the internet and reopen the app.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/about.webp" alt="The About tab of Backup and settings. The first card opens the user guide. The second shows the version number and the Check for updates button. The next gives three steps for installing the app from Safari."><figcaption>The About tab in a browser. It shows the install steps, the accounting rules and the version.</figcaption></figure>
 
 <h2 id="start-passphrase">Choose your passphrase</h2>
 <p>A <strong>passphrase</strong> is a long password, usually made of several words. Paisa uses it to scramble (encrypt) everything you enter. Without it, the stored records cannot be read.</p>
-<h3>The rules</h3>
+<h3 id="start-passphrase-the-rules">The rules</h3>
 <ul>
 <li>At least 12 characters. Spaces count.</li>
 <li>At least 6 different characters. Capital and small letters count as the same, so <code>AaBbCcAaBbCc</code> is refused.</li>
 <li>Not only digits.</li>
 </ul>
 <p>Capitals and symbols are not required. Four or five random words are strong and easy to type. Do not use a saying, a song line or names from your family.</p>
-<h3>Create it</h3>
+<h3 id="start-passphrase-create-it">Create it</h3>
 <ol class="steps">
 <li>Tap <b class="ui">Set up</b>.</li>
 <li>Type it in <b class="ui">Passphrase</b>. Tap the eye to check what you typed.</li>
@@ -113,7 +127,7 @@
 <li>Fill in the form, described below.</li>
 <li>Tap <b class="ui">Save</b>.</li>
 </ol>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Field</th><th>What to enter</th></tr></thead>
 <tbody>
 <tr><td>Name</td><td>Your own name for it, such as “Salary account”</td></tr>
@@ -128,7 +142,7 @@
 <p>For a credit card, the balance field becomes <b class="ui">Amount owed on the opening date</b>. Four more fields appear: <b class="ui">Credit limit</b>, <b class="ui">Statement day of month</b>, <b class="ui">Payment due day of month</b> and <b class="ui">Minimum due (%)</b>.</p>
 <div class="note tip"><p>The type matters. Money in a <strong>Savings account</strong> counts in your available balance, but not in “Safe to spend today” unless you ask for that.</p></div>
 
-<h3>The opening balance and date</h3>
+<h3 id="start-account-the-opening-balance-and-date">The opening balance and date</h3>
 <p>The opening balance is your starting line. It already includes every payment made before it. It is not counted as income.</p>
 <p>From then on, the app adds and subtracts only what you record. So do not enter a payment that your opening balance already reflects, or it will be subtracted twice.</p>
 <div class="example"><p>Your bank app shows ₹42,300 this evening. You paid ₹180 for lunch from the account today, and the ₹42,300 is what was left afterwards. Enter ₹42,300 with today's date, and do not record that lunch. If you buy groceries for ₹650 later tonight, record it. The balance becomes ₹41,650.</p></div>
@@ -151,15 +165,15 @@
 <div class="note warn"><p>For a recurring item, enter the <strong>next</strong> date it is due in <b class="ui">First due date</b>, not the date you first ever paid it. Every date in the past that has no payment recorded shows as overdue.</p></div>
 <div class="note key"><p>“Safe to spend today” says “Not available yet” until step 6 is done. With the starting settings it needs a monthly budget as well as an account.</p></div>
 <p>You do not need to create categories. The app starts with 17 main spending categories, some with subcategories, and 7 for income. You can change them under <b class="ui">Backup &amp; settings</b>, <b class="ui">Categories</b>.</p>
-<h3>After that, day to day</h3>
+<h3 id="start-day-one-after-that-day-to-day">After that, day to day</h3>
 <p>Tap <b class="ui">+</b> when you spend. Enter the amount and category, check the account and tap <b class="ui">Save</b>. Make a new backup about once a week. When the last one is 7 days old, a notice appears on the Backup tab and, once you have 5 transactions, on the Overview.</p>
 
 <h2 id="start-lock">Unlocking and automatic locking</h2>
 <p>Each time you open the app it asks for your passphrase. Type it and tap <b class="ui">Unlock</b>.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/unlock.webp" alt="The Unlock screen with one passphrase box, an Unlock button, and a link named Restore from a backup instead."><figcaption>The Unlock screen. Nothing about your money is shown until the passphrase is right.</figcaption></figure>
 <p>There is no Face ID or fingerprint unlock. A password manager may offer to fill the box for you.</p>
-<h3>When it locks</h3>
-<div class="scroll"><table>
+<h3 id="start-lock-when-it-locks">When it locks</h3>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>What happens</th><th>Starting setting</th></tr></thead>
 <tbody>
 <tr><td>You do not touch the app</td><td>Locks after 5 min</td></tr>
@@ -189,7 +203,7 @@
 <li><b class="ui">More</b>: all the other sections.</li>
 </ul>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/more.webp" alt="The More sheet over the Overview, with eight tiles: Reports, Accounts, Cards and loans, Recurring, Savings goals, Purchases, Documents, Backup and settings. A Lock button is below them."><figcaption>More opens a sheet with the other eight sections and the Lock button.</figcaption></figure>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Tile</th><th>What is there</th></tr></thead>
 <tbody>
 <tr><td>Reports</td><td>Charts, comparisons, forecast and tables</td></tr>
@@ -209,7 +223,7 @@
 <h2 id="start-laptop">Getting around on a laptop</h2>
 <p>On a wide screen the bottom bar becomes a sidebar on the left. Overview, Transactions, Budgets and Reports are at the top. The rest are grouped under <strong>Money</strong> and <strong>Records</strong>, with <b class="ui">Lock</b> at the bottom.</p>
 <figure><img width="1366" height="768" loading="lazy" decoding="async" class="wide" src="img/desktop.webp" alt="Paisa in a wide laptop window. A sidebar on the left holds Add transaction with the shortcut Alt N, and every section. The Overview fills the rest in two columns."><figcaption>The same app in a laptop window, with the sidebar in place of the bottom bar.</figcaption></figure>
-<h3>Shortcuts</h3>
+<h3 id="start-laptop-shortcuts">Shortcuts</h3>
 <ul>
 <li><strong>Alt+N</strong> opens a new transaction from any page. It does nothing while you are typing in a box or have a form open.</li>
 <li><strong>Esc</strong> closes the open form or sheet.</li>
@@ -239,7 +253,8 @@
 </ol>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/dark.webp" alt="The Overview in the dark theme: light text on a near-black background, with the net worth card in dark green."><figcaption>The Overview in the dark theme.</figcaption></figure>
 <p>The choice changes at once and belongs to this device. It is not part of a backup, so choose it again on a new phone.</p>
-<nav class="next" aria-label="Chapters"><a href="overview.html"><small>Next</small>The Overview screen, line by line</a></nav>
+<nav class="next" aria-label="Chapters"><a class="nxt" href="overview.html"><small>Next</small>The Overview screen, line by line</a></nav>
 </main>
+</div>
 </body>
 </html>

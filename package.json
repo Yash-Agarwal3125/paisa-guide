@@ -1,0 +1,12 @@
+{
+  "name": "paisa-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python build.py",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

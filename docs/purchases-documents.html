@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Purchases, warranties and documents – Paisa guide</title>
 <meta name="description" content="Keep invoices, warranty dates and repairs for the things you own, and store files encrypted on your device.">
 <meta name="robots" content="noindex">
@@ -12,11 +12,25 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Purchases, warranties and documents</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html" aria-current="page">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Purchases, warranties and documents</li></ol></nav>
 <h1>Purchases, warranties and documents</h1>
 <p class="lead">Keep invoices, warranty dates and repairs for the things you own, and store files encrypted on your device.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#docs-purchases">The Purchases page</a></li><li><a href="#docs-add-purchase">Add a purchase</a></li><li><a href="#docs-expense">Link or create the expense</a></li><li><a href="#docs-warranty">Warranty dates and reminders</a></li><li><a href="#docs-purchase-detail">Inside a purchase</a></li><li><a href="#docs-documents">The Documents page</a></li><li><a href="#docs-files">Which files you can add</a></li><li><a href="#docs-attach">Attach to a record, or store alone</a></li><li><a href="#docs-find">Search and filter</a></li><li><a href="#docs-open">Preview, download and share</a></li><li><a href="#docs-delete">Deleting files</a></li><li><a href="#docs-storage">Where your files live</a></li><li><a href="#docs-questions">Common questions</a></li></ol></details>
@@ -40,8 +54,8 @@
 <li>Tap the item in the list to attach its invoice.</li>
 </ol>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/purchase-form.webp" alt="The Add purchase form with fields for the item, kind, price, date, seller and expense"><figcaption>The form has no file field. Attach files after saving.</figcaption></figure>
-<h3>Every field</h3>
-<div class="scroll"><table>
+<h3 id="docs-add-purchase-every-field">Every field</h3>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Field</th><th>What it is for</th></tr>
 <tr><td><strong>Item</strong></td><td>The name, such as "Washing machine". Required.</td></tr>
 <tr><td><strong>Kind</strong></td><td>Phone, Watch, Laptop, Electronics, Furniture, Appliance or Other. This is only a label, not a spending category.</td></tr>
@@ -62,16 +76,16 @@
 
 <h2 id="docs-expense">Link or create the expense</h2>
 <p>Choose the way that fits, so that the money is counted once.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Your situation</th><th>What to do</th></tr>
 <tr><td>You already recorded the expense</td><td>Choose it in <b class="ui">Expense already recorded</b></td></tr>
 <tr><td>You have not recorded it</td><td>Tick <b class="ui">Also record this purchase as an expense</b></td></tr>
 <tr><td>You bought it before using the app, or it was a gift</td><td>Leave both alone</td></tr>
 </table></div>
-<h3>Link an expense you already have</h3>
+<h3 id="docs-expense-link-an-expense-you-already-have">Link an expense you already have</h3>
 <p>The list shows your expenses, newest first, each with its date, name and amount. An expense linked to another purchase is not offered.</p>
 <p>Linking does not copy the price. Type the price yourself. Later changes to one do not change the other.</p>
-<h3>Create a new expense</h3>
+<h3 id="docs-expense-create-a-new-expense">Create a new expense</h3>
 <p>The tick box shows only for a new purchase with no linked expense. You also need an account, a category and a price above zero.</p>
 <p>The new expense uses the purchase date and price, the seller as the payee, the item as the description, and your default payment method.</p>
 <p>The date cannot be in the future. If saving fails, neither the item nor the expense is added.</p>
@@ -81,7 +95,7 @@
 <h2 id="docs-warranty">Warranty dates and reminders</h2>
 <p>The last day of cover is worked out from the purchase date and the months. If you fill in <b class="ui">Warranty ends on</b>, that date is used instead.</p>
 <div class="example"><p>You buy a phone for ₹24,000 on 10 January 2026 with a 12-month warranty. The last day of cover is 9 January 2027.</p><p>From 10 December 2026 it shows "Warranty ending soon". From 10 January 2027 it shows "Warranty over".</p></div>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Badge</th><th>Meaning</th></tr>
 <tr><td><strong>In warranty</strong></td><td>More than 30 days left.</td></tr>
 <tr><td><strong>Warranty ending soon</strong></td><td>30 days or fewer left, the last day included.</td></tr>
@@ -94,7 +108,7 @@
 <h2 id="docs-purchase-detail">Inside a purchase</h2>
 <p>Tap an item to see its details, the linked expense, its repairs and its files. Empty fields are left out.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/purchase-detail.webp" alt="A purchase's details: the price, the purchase and warranty dates, and sections for repairs and files"><figcaption>Everything you need when something breaks.</figcaption></figure>
-<h3>Service and repairs</h3>
+<h3 id="docs-purchase-detail-service-and-repairs">Service and repairs</h3>
 <ol class="steps">
 <li>Open the item and tap <b class="ui">Add service record</b>.</li>
 <li>Enter the <b class="ui">Date</b> and <b class="ui">What was done</b>. <b class="ui">Cost</b> is optional.</li>
@@ -103,9 +117,9 @@
 <p>The cost is only a note. If you paid for the repair, record it as an expense too.</p>
 <div class="example"><p>A new screen costs ₹3,500. Add a service record with that cost, so the item keeps its history. Then add a ₹3,500 expense, so your spending is right.</p></div>
 <p>A service record cannot be edited. Tap <b class="ui">Remove</b> and add it again. It is removed at once, without a question.</p>
-<h3>Attach the invoice</h3>
+<h3 id="docs-purchase-detail-attach-the-invoice">Attach the invoice</h3>
 <p>Under "Invoice and warranty files", tap <b class="ui">Attach invoice or warranty card</b> and choose one or more files. Every file added here is labelled "Invoice", even a warranty card.</p>
-<h3>Edit or delete</h3>
+<h3 id="docs-purchase-detail-edit-or-delete">Edit or delete</h3>
 <p>Tap <b class="ui">Edit</b> to change any field. <b class="ui">Delete</b> asks first, then removes the item, its files and its service history for good. The linked expense is kept.</p>
 
 <h2 id="docs-documents">The Documents page</h2>
@@ -114,7 +128,7 @@
 <p>The line under the title shows how many files you have and their total size. Each row shows the file name, what it belongs to, its kind, its size and the day it was added.</p>
 
 <h2 id="docs-files">Which files you can add</h2>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Rule</th><th>Detail</th></tr>
 <tr><td>Types</td><td>PDF, JPG, PNG and WebP</td></tr>
 <tr><td>Size</td><td>Up to 20 MB for each file, measured before a photo is made smaller</td></tr>
@@ -124,16 +138,16 @@
 <p>The app looks at the content of a file, not its name. Renaming another kind of file to ".pdf" does not work.</p>
 <p>HEIC is a photo format that iPhones use. If one is refused, take a screenshot of the photo and attach that, or share the photo as a JPEG.</p>
 <p>Unusual characters in a file name are cleaned up, and very long names are shortened. The content of a PDF is never changed.</p>
-<h3>Photos are made smaller</h3>
+<h3 id="docs-files-photos-are-made-smaller">Photos are made smaller</h3>
 <p>A phone photo is often 2 to 4 MB. A photo over 300 KB is stored as a smaller JPEG, usually a few hundred KB, with a short side of at most 1,500 pixels. A receipt stays readable.</p>
 <p>Hidden details, such as where the photo was taken, are left out of the smaller copy. A photo that is small already, or would hardly shrink, is stored as it is, with its hidden details.</p>
 <p>The original in your photo library is not touched. To store full-size photos instead, switch off <b class="ui">Make new photos smaller</b> under <b class="ui">Backup &amp; settings</b>, <b class="ui">Storage</b>.</p>
 
 <h2 id="docs-attach">Attach to a record, or store alone</h2>
 <p>A file can belong to one record, or stand on its own.</p>
-<h3>Attached to a record</h3>
+<h3 id="docs-attach-attached-to-a-record">Attached to a record</h3>
 <p>This is the better choice for receipts, because you find the file where you need it. Open the record and use its attach button.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Where</th><th>Kind the file gets</th></tr>
 <tr><td>A transaction</td><td>Receipt</td></tr>
 <tr><td>A purchase</td><td>Invoice</td></tr>
@@ -143,7 +157,7 @@
 <tr><td>Any other recurring payment</td><td>Receipt</td></tr>
 </table></div>
 <p>For a new transaction, you can choose the receipt in the form itself. It is stored after you save. Everywhere else, save the record first.</p>
-<h3>Stored on its own</h3>
+<h3 id="docs-attach-stored-on-its-own">Stored on its own</h3>
 <ol class="steps">
 <li>On <b class="ui">Documents</b>, choose a kind in the filter, such as "Warranty".</li>
 <li>Tap <b class="ui">Add a document</b> and choose the file.</li>
@@ -173,7 +187,7 @@
 
 <h2 id="docs-delete">Deleting files</h2>
 <p>A deleted file is gone from this device at once. There is no bin for files.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>If you delete</th><th>Its files</th></tr>
 <tr><td>A purchase, loan, deposit, reimbursement or recurring payment</td><td>Are deleted with it</td></tr>
 <tr><td>A transaction (moved to the bin)</td><td>Are kept, marked "(in bin)"</td></tr>
@@ -184,7 +198,7 @@
 <h2 id="docs-storage">Where your files live</h2>
 <p>Files stay in this browser's or installed app's own storage, on this device. They are encrypted before they are stored, and are not uploaded anywhere.</p>
 <p>So the files on your iPhone do not appear on your laptop by themselves. Clearing the app's data or losing the device means losing them, unless you have a backup.</p>
-<h3>Files are inside your backups</h3>
+<h3 id="docs-storage-files-are-inside-your-backups">Files are inside your backups</h3>
 <p>A backup made with <b class="ui">Create backup</b> contains every record, setting and file, all encrypted. Restoring it brings the files back, still attached to their records.</p>
 <p>Photos and PDFs make up most of a backup. New photos are made smaller by themselves. For full-size photos you added earlier, use <b class="ui">Shrink … already stored</b> under <b class="ui">Backup &amp; settings</b>, <b class="ui">Storage</b>. PDFs keep their size.</p>
 <div class="note tip"><p>The plain exports are different. A spreadsheet or JSON export does not contain the files themselves. Only a backup does.</p></div>
@@ -194,7 +208,8 @@
 <details><summary>I added an item but my balance did not change. Why?</summary><p>"Paid from" is only a note. The balance changes only through an expense. Record the expense, then edit the item and link it.</p></details>
 <details><summary>A file "could not be decrypted". What now?</summary><p>The stored copy may be damaged. If you still have the original, delete the damaged one and attach it again.</p><p>An older backup may hold a good copy, but restoring replaces everything on the device. No new backup can be made until the damaged file is deleted.</p></details>
 <details><summary>Does the app work out what my things are worth today?</summary><p>No. It keeps the price you paid. It does not reduce the value over time, and purchases are not in net worth.</p></details>
-<nav class="next" aria-label="Chapters"><a href="debts.html"><small>Previous</small>Cards, loans, deposits and reimbursements</a><a href="reports.html"><small>Next</small>Reports and forecasts</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="debts.html"><small>Previous</small>Cards, loans, deposits and reimbursements</a><a class="nxt" href="reports.html"><small>Next</small>Reports and forecasts</a></nav>
 </main>
+</div>
 </body>
 </html>

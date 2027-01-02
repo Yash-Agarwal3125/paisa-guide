@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Savings goals – Paisa guide</title>
 <meta name="description" content="Save towards something, see how far you are, and know what to put away each month.">
 <meta name="robots" content="noindex">
@@ -12,11 +12,25 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Savings goals</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html" aria-current="page">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Savings goals</li></ol></nav>
 <h1>Savings goals</h1>
 <p class="lead">Save towards something, see how far you are, and know what to put away each month.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#goals-add">Add a goal</a></li><li><a href="#goals-ways">Three ways to add money</a></li><li><a href="#goals-set-aside">Set money aside</a></li><li><a href="#goals-transfer">Transfer money to a goal</a></li><li><a href="#goals-release">Take money out of a goal</a></li><li><a href="#goals-budget">Money from a budget’s leftover</a></li><li><a href="#goals-monthly">The monthly amount needed</a></li><li><a href="#goals-priority">Priority</a></li><li><a href="#goals-detail">Look inside a goal</a></li><li><a href="#goals-archive">Archive a finished goal</a></li><li><a href="#goals-figures">The figures at the top</a></li><li><a href="#goals-questions">Questions</a></li></ol></details>
@@ -36,8 +50,8 @@
 </ol>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/goal-form.webp" alt="The savings goal form with fields for name, kind, priority, target amount, target date, amount already saved, account and notes"><figcaption>The goal form.</figcaption></figure>
 
-<h3>Every field</h3>
-<div class="scroll"><table>
+<h3 id="goals-add-every-field">Every field</h3>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Field</th><th>What it does</th></tr>
 <tr><td>Goal</td><td>The name, such as “New laptop”. Required.</td></tr>
 <tr><td>Kind</td><td>Emergency fund, Planned purchase, Travel, Personal savings, Future investment or Other. It is only a label.</td></tr>
@@ -53,7 +67,7 @@
 
 <h2 id="goals-ways">Three ways to add money</h2>
 <p>A goal’s total is the sum of three things: what was already saved, what you set aside, and transfers linked to the goal. Money a budget puts in by itself counts as set aside.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Way</th><th>Does money move?</th><th>Use it when</th></tr>
 <tr><td>Already saved</td><td>No</td><td>You had savings before you added the goal.</td></tr>
 <tr><td>Set aside</td><td>No</td><td>The money stays in the same account.</td></tr>
@@ -94,11 +108,11 @@
 <p>You can also link a transfer that you add with the <b class="ui">+</b> button. Choose the goal in <b class="ui">Towards goal</b>.</p>
 <p>A transfer marked as pending does not count towards the goal until it is completed.</p>
 
-<h3>Save every month</h3>
+<h3 id="goals-transfer-save-every-month">Save every month</h3>
 <p>Add a schedule under <b class="ui">Recurring</b> with the kind <b class="ui">Saving</b>, and choose the goal in <b class="ui">Towards goal</b>. Paisa then reminds you.</p><p>The goal grows each time you confirm a transfer with <b class="ui">Pay</b>. A schedule never adds money by itself.</p>
 
 <h2 id="goals-release">Take money out of a goal</h2>
-<h3>Release money you set aside</h3>
+<h3 id="goals-release-release-money-you-set-aside">Release money you set aside</h3>
 <ol class="steps">
 <li>Tap <b class="ui">Set aside</b> on the goal’s card.</li>
 <li>Change the switch to <b class="ui">Release</b>.</li>
@@ -107,7 +121,7 @@
 <p>You cannot release more than the goal’s total. If you try, the app says, for example, “Only ₹14,000 is set aside.”</p>
 <p>That total includes money from transfers and the starting amount. Releasing never moves money between accounts.</p>
 
-<h3>Record a withdrawal</h3>
+<h3 id="goals-release-record-a-withdrawal">Record a withdrawal</h3>
 <p>If the money really leaves the goal’s account, record a transfer <strong>from</strong> that account and link it to the goal. The goal goes down.</p>
 <div class="example"><p>The emergency fund is kept in Savings and stands at ₹56,000.</p><p>You transfer ₹6,000 from Savings to your bank, with <b class="ui">Towards goal</b> set to the fund. It now shows ₹50,000.</p></div>
 <p>This works only if <b class="ui">Kept in</b> is the account the money leaves. Otherwise every linked transfer is added.</p>
@@ -167,7 +181,7 @@
 <p>It keeps its history. To bring it back, edit it and clear the tick.</p>
 
 <h2 id="goals-figures">The figures at the top</h2>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Figure</th><th>Meaning</th></tr>
 <tr><td>In savings accounts</td><td>The total balance of accounts of type Savings account, whether or not it belongs to a goal.</td></tr>
 <tr><td>Towards goals</td><td>The total of all goals that are not archived.</td></tr>
@@ -182,7 +196,8 @@
 <details><summary>Can one account hold money for several goals?</summary><p>Yes. Choose the same account in <b class="ui">Kept in</b> for each goal. Paisa keeps the totals apart.</p></details>
 <details><summary>What if I change “Kept in” later?</summary><p>Linked transfers are judged against the new account. A past transfer out of the old account may then be added instead of subtracted.</p><p>Check the total afterwards.</p></details>
 <details><summary>Can I save more than the target?</summary><p>Yes. The bar stays full and the amount keeps rising.</p></details>
-<nav class="next" aria-label="Chapters"><a href="recurring.html"><small>Previous</small>Bills, rent, subscriptions and regular income</a><a href="debts.html"><small>Next</small>Cards, loans, deposits and reimbursements</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="recurring.html"><small>Previous</small>Bills, rent, subscriptions and regular income</a><a class="nxt" href="debts.html"><small>Next</small>Cards, loans, deposits and reimbursements</a></nav>
 </main>
+</div>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Cards, loans, deposits and reimbursements – Paisa guide</title>
 <meta name="description" content="Track what you owe, what others owe you, and money you expect back, without counting it twice.">
 <meta name="robots" content="noindex">
@@ -12,11 +12,25 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Cards, loans, deposits and reimbursements</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html" aria-current="page">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Cards, loans, deposits and reimbursements</li></ol></nav>
 <h1>Cards, loans, deposits and reimbursements</h1>
 <p class="lead">Track what you owe, what others owe you, and money you expect back, without counting it twice.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#debts-figures">The four figures at the top</a></li><li><a href="#debts-rule">The rule behind this page</a></li><li><a href="#debts-cards">Credit cards</a></li><li><a href="#debts-loans">Loans</a></li><li><a href="#debts-deposits">Refundable deposits</a></li><li><a href="#debts-claims">Reimbursements</a></li><li><a href="#debts-notices">Reminders</a></li><li><a href="#debts-questions">Common questions</a></li></ol></details>
@@ -27,7 +41,7 @@
 
 <h2 id="debts-figures">The four figures at the top</h2>
 <p>These stay in view whichever tab you choose.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Figure</th><th>What it adds up</th></tr>
 <tr><td><strong>I owe</strong></td><td>Everything owed on credit cards, plus what is left on loans you borrowed.</td></tr>
 <tr><td><strong>Lent to others</strong></td><td>What is left on loans you gave.</td></tr>
@@ -40,7 +54,7 @@
 
 <h2 id="debts-rule">The rule behind this page</h2>
 <div class="note key"><p>Money counts as spending once: when it is really used up. Moving it, borrowing it, lending it or parking it as a deposit is not spending.</p></div>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>What happens</th><th>Is it spending or income?</th></tr>
 <tr><td>You buy something on a card</td><td>Spending, on the day you buy</td></tr>
 <tr><td>You pay the card bill</td><td>Neither</td></tr>
@@ -56,13 +70,13 @@
 <p>A credit card is an account that shows what you owe. Each card has its own panel on this tab.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/cards.webp" alt="The Credit cards tab: four totals at the top, then a card panel with the amount owed now, the statement due, the limit bar and a Record payment button"><figcaption>One panel for each active card.</figcaption></figure>
 
-<h3>Set up a card</h3>
+<h3 id="debts-cards-set-up-a-card">Set up a card</h3>
 <ol class="steps">
 <li>On the <b class="ui">Credit cards</b> tab, tap <b class="ui">Add credit card</b>. The "Add account" form opens with the type already set.</li>
 <li>Fill in the fields below. Your last statement has most of them.</li>
 <li>Tap <b class="ui">Save</b>.</li>
 </ol>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Field</th><th>What to enter</th></tr>
 <tr><td><strong>Name</strong></td><td>Any name you will recognise, such as "Everyday card".</td></tr>
 <tr><td><strong>Type</strong></td><td>Leave it as "Credit card".</td></tr>
@@ -79,19 +93,19 @@
 <p>To change these later, tap <b class="ui">More</b>, <b class="ui">Accounts</b>, then the pencil beside the card. The card panel itself has no edit button.</p>
 <p>You cannot record anything on a card before its opening date. The opening amount already covers it.</p>
 
-<h3>Record what you buy</h3>
+<h3 id="debts-cards-record-what-you-buy">Record what you buy</h3>
 <p>Add an ordinary <strong>Expense</strong> and choose the card as the <b class="ui">Account</b>. It counts as spending that day, and the amount owed goes up.</p>
 <p>If a shop refunds you to the card, record a refund into the card. The amount owed goes down.</p>
 <p>Fees and interest charged by the bank are not added for you. Record them as an expense on the card, for example under "Interest and fees".</p>
 
-<h3>Statement day and due day</h3>
+<h3 id="debts-cards-statement-day-and-due-day">Statement day and due day</h3>
 <p>The <strong>statement day</strong> closes a billing month. The bill covers what you owed at the end of that day. The <strong>due day</strong> is when that bill must be paid.</p>
 <p>If the due day is later than the statement day, it falls in the same month. Otherwise it falls in the next month.</p>
 <div class="example"><p>Statement day 15, due day 5. The bill made on 15 December is due on 5 January.</p><p>Statement day 1, due day 20. The bill made on 1 December is due on 20 December.</p></div>
 <p>In a shorter month, day 31 means the last day of that month.</p>
 
-<h3>What each figure on the panel means</h3>
-<div class="scroll"><table>
+<h3 id="debts-cards-what-each-figure-on-the-panel-means">What each figure on the panel means</h3>
+<div class="scroll" tabindex="0"><table>
 <tr><th>On the panel</th><th>Meaning</th></tr>
 <tr><td><strong>Owed now</strong></td><td>Everything owed at this moment, on a bill or not.</td></tr>
 <tr><td><strong>Statement due</strong></td><td>The unpaid part of the last bill, with the date to pay by.</td></tr>
@@ -103,7 +117,7 @@
 <div class="note warn"><p>The minimum due is only an estimate. Banks add fees, taxes and EMIs to it. Check your bank's statement for the exact amount.</p></div>
 <div class="example"><p>Your limit is ₹1,00,000. On 15 December your bill is ₹8,000. By 20 December you have bought ₹3,000 more.</p><p><strong>Owed now</strong> is ₹11,000. <strong>Statement due</strong> is ₹8,000 by 5 January. The minimum is about ₹400 (5% of ₹8,000). ₹89,000 of the limit is available.</p><p>You pay ₹8,000. Now ₹3,000 is owed, nothing is due, and the ₹3,000 will be on the next bill.</p></div>
 
-<h3>The badges</h3>
+<h3 id="debts-cards-the-badges">The badges</h3>
 <ul>
 <li><strong>Nothing due</strong>: the last bill is fully paid. You may still owe newer purchases.</li>
 <li><strong>Due</strong> with the day, such as "Due in 5 days": part of the bill is unpaid.</li>
@@ -113,7 +127,7 @@
 <p>If you miss a bill, the card stays overdue even after the next statement arrives. It keeps the date of the missed bill.</p>
 <div class="note tip"><p>A newly added card may show its opening dues as already billed, or even overdue. The app cannot know which part is on a bill, so it asks early instead of staying silent.</p></div>
 
-<h3>Record a payment</h3>
+<h3 id="debts-cards-record-a-payment">Record a payment</h3>
 <p>The app cannot pay your bank. Pay the bill first in your bank or UPI app, then record it here.</p>
 <ol class="steps">
 <li>On the card's panel, tap <b class="ui">Record payment</b>.</li>
@@ -127,7 +141,7 @@
 <p>If you have a recurring "Credit card bill" for this card that is overdue or due within 15 days, a ticked box says "Counts as…". Leave it ticked to settle that reminder too.</p>
 <p>Tap <b class="ui">Transactions</b> on the panel to see everything recorded on that card.</p>
 
-<h3>Why paying the bill is not spending</h3>
+<h3 id="debts-cards-why-paying-the-bill-is-not-spending">Why paying the bill is not spending</h3>
 <p>Each purchase was counted on the day you made it. If the bill payment counted too, every purchase would appear twice.</p>
 <div class="example"><p>You buy shoes for ₹2,000 on the card. Spending goes up by ₹2,000 and the card owes ₹2,000.</p><p>Later you pay the ₹2,000 bill. The bank balance falls by ₹2,000 and the card dues fall by ₹2,000. Spending stays at ₹2,000, and net worth does not change.</p></div>
 
@@ -136,9 +150,9 @@
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/loans.webp" alt="The Loans tab listing loans with the person or lender and the amount outstanding"><figcaption>Each row shows what is still outstanding.</figcaption></figure>
 <p><strong>Outstanding</strong> means the principal: the borrowed sum itself, without future interest. The app never adds interest to it on its own.</p>
 
-<h3>The loan form</h3>
+<h3 id="debts-loans-the-loan-form">The loan form</h3>
 <p>Tap <b class="ui">Add loan</b>. These are the fields.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Field</th><th>What to enter</th></tr>
 <tr><td><strong>Name</strong></td><td>For example "Laptop loan".</td></tr>
 <tr><td><strong>Direction</strong></td><td>"I borrowed" or "I lent".</td></tr>
@@ -152,7 +166,7 @@
 </table></div>
 <p>Once a loan has entries, <strong>Direction</strong> disappears from the form. A borrowed loan cannot be turned into a lent one.</p>
 
-<h3>Add a loan that already exists</h3>
+<h3 id="debts-loans-add-a-loan-that-already-exists">Add a loan that already exists</h3>
 <ol class="steps">
 <li>Find the principal left today. It is on your loan statement.</li>
 <li>Tap <b class="ui">Add loan</b> and enter it in <b class="ui">Already outstanding</b>.</li>
@@ -161,7 +175,7 @@
 </ol>
 <p>No account balance changes, because that money reached you long ago. Payments dated before "As of" are refused, as the figure already includes them.</p>
 
-<h3>Add a new loan</h3>
+<h3 id="debts-loans-add-a-new-loan">Add a new loan</h3>
 <ol class="steps">
 <li>Tap <b class="ui">Add loan</b>. Leave <b class="ui">Already outstanding</b> empty and tap <b class="ui">Save</b>.</li>
 <li>Tap the loan in the list to open it.</li>
@@ -171,12 +185,12 @@
 <p>Now the account balance and the loan both change. Use the same button again if you borrow or lend more later.</p>
 <div class="example"><p>You lend a friend ₹5,000 from your bank. The bank falls by ₹5,000 and "Lent to others" rises by ₹5,000. Spending and net worth do not change.</p></div>
 
-<h3>Inside a loan</h3>
+<h3 id="debts-loans-inside-a-loan">Inside a loan</h3>
 <p>Tap a loan to see its details, its <strong>History</strong> and its <strong>Files</strong>. You can attach the agreement there.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/loan-detail.webp" alt="A loan's details: the amount outstanding, facts about the loan, buttons for recording money, and its history"><figcaption>A loan you gave. One you borrowed has "Repay" and "Schedule EMI" instead.</figcaption></figure>
 <p>The history here is for reading. To change an entry, find it on the <b class="ui">Transactions</b> page.</p>
 
-<h3>Record a repayment</h3>
+<h3 id="debts-loans-record-a-repayment">Record a repayment</h3>
 <ol class="steps">
 <li>Open the loan. Tap <b class="ui">Repay</b> if you borrowed, or <b class="ui">Received</b> if you lent.</li>
 <li>Check the <b class="ui">Amount</b>. It is the full payment, with interest in it.</li>
@@ -188,15 +202,15 @@
 <p>The amount starts as your instalment, but never more than what is left plus the suggested interest. With no instalment set, it starts as the whole loan plus that interest.</p>
 <p>If a scheduled payment for this loan is overdue or due within 15 days, a ticked "Counts as…" box lets this repayment settle it.</p>
 
-<h3>Principal and interest</h3>
+<h3 id="debts-loans-principal-and-interest">Principal and interest</h3>
 <p>A repayment has two parts. <strong>Interest</strong> is the price of borrowing: it counts as spending, or as income if you lent. <strong>Principal</strong> only reduces the loan.</p>
 <p>You enter the interest. The app takes the rest as principal. If you leave the interest empty, the whole payment is principal.</p>
 
-<h3>How the interest is suggested</h3>
+<h3 id="debts-loans-how-the-interest-is-suggested">How the interest is suggested</h3>
 <p>It is simple interest for one month: outstanding × yearly rate ÷ 12. Your lender may work it out differently, so correct it when you know the real figure.</p>
 <div class="example"><p>You owe ₹1,20,000 at 12% a year. The EMI is ₹10,000.</p><p>Suggested interest is ₹1,20,000 × 12% ÷ 12 = ₹1,200. So ₹8,800 is principal, and ₹1,11,200 is left.</p><p>Your bank falls by ₹10,000, but spending rises by only ₹1,200. Next month the suggested interest is ₹1,112.</p></div>
 
-<h3>Schedule an EMI</h3>
+<h3 id="debts-loans-schedule-an-emi">Schedule an EMI</h3>
 <p>An EMI is a fixed payment you make every month. A schedule reminds you about it. Nothing is recorded until you confirm it.</p>
 <ol class="steps">
 <li>Open a loan you borrowed and tap <b class="ui">Schedule EMI</b>.</li>
@@ -209,13 +223,13 @@
 <p>When the loan is fully repaid, its EMIs stop appearing as due. The last one is reduced to what is left.</p>
 <p>A loan you gave has no "Schedule EMI" button. You can still add one on the <b class="ui">Recurring</b> page: choose the kind "Loan EMI", then the loan.</p>
 
-<h3>Money that will not be repaid</h3>
+<h3 id="debts-loans-money-that-will-not-be-repaid">Money that will not be repaid</h3>
 <p>This is for loans you gave. Open the loan and tap <b class="ui">Will not be repaid</b>. The form starts with all that is left, and you can lower it.</p>
 <p>The form also has a <b class="ui">Deposit</b> field. Leave it on "Choose a deposit".</p>
 <p>Choose a category and tap <b class="ui">Save</b>. The amount becomes spending on that date. No account changes, because the cash left when you lent it.</p>
 <div class="example"><p>You lent ₹5,000 and got ₹3,000 back. You give up on the rest. ₹2,000 becomes spending, "Lent to others" falls by ₹2,000, and so does your net worth.</p></div>
 
-<h3>Close or delete a loan</h3>
+<h3 id="debts-loans-close-or-delete-a-loan">Close or delete a loan</h3>
 <p>Open it, tap <b class="ui">Edit</b>, tick <b class="ui">Closed</b> and save. It stays in the list with a "Closed" badge, and its past-due reminder stops.</p>
 <p>Closing does not repay anything. If money is still outstanding, it still counts in your totals.</p>
 <p>An EMI schedule is separate. If one is still running, pause or cancel it on the <b class="ui">Recurring</b> page.</p>
@@ -224,9 +238,9 @@
 <h2 id="debts-deposits">Refundable deposits</h2>
 <p>A PG, rent or security deposit is still your money. Someone else is only holding it. So it is tracked here and not as spending.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/deposits.webp" alt="The Deposits tab listing a refundable deposit with who holds it and the amount"><figcaption>Each deposit shows the amount still refundable.</figcaption></figure>
-<h3>Add a deposit</h3>
+<h3 id="debts-deposits-add-a-deposit">Add a deposit</h3>
 <p>Tap <b class="ui">Add deposit</b>.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Field</th><th>What to enter</th></tr>
 <tr><td><strong>Name</strong></td><td>For example "PG deposit".</td></tr>
 <tr><td><strong>Held by</strong></td><td>Optional. The owner or company.</td></tr>
@@ -242,7 +256,7 @@
 </ul>
 <div class="note warn"><p>Do only one of the two. Doing both would count the deposit twice.</p></div>
 
-<h3>Inside a deposit</h3>
+<h3 id="debts-deposits-inside-a-deposit">Inside a deposit</h3>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/deposit-detail.webp" alt="A deposit's details: the amount held, facts about the deposit, and buttons for recording money"><figcaption>All actions for one deposit.</figcaption></figure>
 <ul>
 <li><b class="ui">Add to deposit</b>: you paid more, for example after a rent increase.</li>
@@ -251,7 +265,7 @@
 </ul>
 <p>You can also attach the receipt or agreement under <strong>Files</strong>. When nothing is held, the main button becomes <b class="ui">Record payment</b>.</p>
 
-<h3>Get it back, in full or in part</h3>
+<h3 id="debts-deposits-get-it-back-in-full-or-in-part">Get it back, in full or in part</h3>
 <p>Both forms start with the whole amount held. If part was kept, record the deduction first. The refund is then already right.</p>
 <ol class="steps">
 <li>Tap <b class="ui">Amount deducted</b>. Change the amount to what was kept, choose a category and save. Skip this if nothing was kept.</li>
@@ -267,13 +281,13 @@
 <p>Use this when you pay first and someone pays you back: a work trip, a shared dinner, or a refund you are waiting for.</p>
 <p>For a shared bill, the quickest way is <b class="ui">Split</b> on the Add transaction form. It creates one reimbursement for each person and links it to the expense. See the Recording money chapter.</p>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/claims.webp" alt="The Reimbursements tab listing people who owe money back, with a status badge and the amount left for each"><figcaption>Open ones come first, settled ones last.</figcaption></figure>
-<h3>Add a reimbursement</h3>
+<h3 id="debts-claims-add-a-reimbursement">Add a reimbursement</h3>
 <ol class="steps">
 <li>Record what you paid as a normal <strong>Expense</strong>, for the full amount.</li>
 <li>Go to <b class="ui">Reimbursements</b> and tap <b class="ui">Add reimbursement</b>.</li>
 <li>Fill in the form, link the expense and tap <b class="ui">Save</b>.</li>
 </ol>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Field</th><th>What to enter</th></tr>
 <tr><td><strong>Who will pay you back</strong></td><td>A person or a company.</td></tr>
 <tr><td><strong>Reason type</strong></td><td>Work expense, Shared expense, Travel, Paid for a friend, Pending refund or Other.</td></tr>
@@ -286,7 +300,7 @@
 </table></div>
 <p>Linking the expense does two things. It shows the expense inside the reimbursement, and it fills in the same category when the money arrives. It does not fill in the amount.</p>
 
-<h3>When the money arrives</h3>
+<h3 id="debts-claims-when-the-money-arrives">When the money arrives</h3>
 <ol class="steps">
 <li>Tap the reimbursement, then <b class="ui">Money received</b>.</li>
 <li>Check the amount. It starts as all that is left. Lower it if you got only a part.</li>
@@ -294,7 +308,7 @@
 <li>Choose <b class="ui">Into account</b> and the date, then tap <b class="ui">Save</b>.</li>
 </ol>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/claim-detail.webp" alt="A reimbursement's details: the amount left, status, total and received, with the related transactions below"><figcaption>What was agreed, what has come in, and what is left.</figcaption></figure>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Status</th><th>Meaning</th></tr>
 <tr><td><strong>Pending</strong></td><td>Nothing received yet.</td></tr>
 <tr><td><strong>Part received</strong></td><td>Some has come in. Use "Money received" again for the rest.</td></tr>
@@ -306,17 +320,17 @@
 <p>You cannot receive more than the claim. If they paid extra, first raise <b class="ui">Amount to get back</b>.</p>
 <div class="note warn"><p>Do not record the money as Income. Your income and your spending would both look too high.</p></div>
 
-<h3>If it will not be paid back</h3>
+<h3 id="debts-claims-if-it-will-not-be-paid-back">If it will not be paid back</h3>
 <p>Open it, tap <b class="ui">Edit</b>, tick <b class="ui">Will not be paid back</b> and save. The amount left becomes zero. Anything already received stays recorded.</p>
 <p>No new spending is added, because the original expense was already counted in full. Untick the box if you change your mind.</p>
 
-<h3>Why it is not in net worth</h3>
+<h3 id="debts-claims-why-it-is-not-in-net-worth">Why it is not in net worth</h3>
 <p>The full expense already counts as spending, so your net worth has already fallen by it. A promise of money is not money yet. Net worth rises when it reaches your account.</p>
 <div class="example"><p>You have ₹50,000 and pay ₹3,200. Net worth is ₹46,800. The ₹2,400 owed to you is shown under "To be reimbursed" and on the Overview under “Owed to you”, but not added. When it arrives, net worth is ₹49,200.</p></div>
 
 <h2 id="debts-notices">Reminders</h2>
 <p>Notices appear on the Overview, below the cards at the top. They are not phone notifications.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>About</th><th>When it appears</th></tr>
 <tr><td>Card bill</td><td>While any part of a bill is unpaid. It is a warning from 7 days before the due date, and urgent once overdue.</td></tr>
 <tr><td>Scheduled EMI or card bill</td><td>As many days before as you set in the schedule. It starts at 3. A scheduled card bill gives no notice of its own while the card’s statement is unpaid, because the notice above covers it.</td></tr>
@@ -332,7 +346,8 @@
 <details><summary>I recorded a payment but the outstanding amount did not change.</summary><p>Check whether it is marked Pending. Pending entries leave every balance unchanged until you mark them completed.</p></details>
 <details><summary>My card's figure does not match the bank.</summary><p>Look for a missing purchase, fee or refund first. If you cannot find it, use <b class="ui">Correct balance</b> on the Accounts page.</p></details>
 <details><summary>Can the app read my card or loan statement?</summary><p>No. It has no connection to any bank. You enter the entries yourself.</p></details>
-<nav class="next" aria-label="Chapters"><a href="goals.html"><small>Previous</small>Savings goals</a><a href="purchases-documents.html"><small>Next</small>Purchases, warranties and documents</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="goals.html"><small>Previous</small>Savings goals</a><a class="nxt" href="purchases-documents.html"><small>Next</small>Purchases, warranties and documents</a></nav>
 </main>
+</div>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>How your data is protected – Paisa guide</title>
 <meta name="description" content="What the encryption does, what stays visible, when the app locks, and what it cannot protect you from.">
 <meta name="robots" content="noindex">
@@ -12,11 +12,25 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>How your data is protected</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html" aria-current="page">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#how">How it works underneath</a></li><li aria-current="page">How your data is protected</li></ol></nav>
 <h1>How your data is protected</h1>
 <p class="lead">What the encryption does, what stays visible, when the app locks, and what it cannot protect you from.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#enc-picture">The everyday picture</a></li><li><a href="#enc-passphrase">From passphrase to key</a></li><li><a href="#enc-two-keys">Why there are two keys</a></li><li><a href="#enc-unlock">What happens when you unlock</a></li><li><a href="#enc-tamper">How changes are noticed</a></li><li><a href="#enc-visible">What someone sees in a copied database</a></li><li><a href="#enc-lock">Locking</a></li><li><a href="#enc-autolock">Automatic lock</a></li><li><a href="#enc-change">Changing the passphrase</a></li><li><a href="#enc-wrong">Wrong passphrase or damaged data?</a></li><li><a href="#enc-notes">Notes and the browser&#x27;s own files</a></li><li><a href="#enc-files">Attached files</a></li><li><a href="#enc-browser">Rules the browser enforces</a></li><li><a href="#enc-network">No requests with your data, no analytics</a></li><li><a href="#enc-limits">What this cannot protect you from</a></li></ol></details>
@@ -27,7 +41,7 @@
 <h2 id="enc-picture">The everyday picture</h2>
 <p>Imagine a strong safe that holds all your papers. The safe has a long, random key that no person could remember.</p>
 <p>That key lies in a small lockbox next to the safe. Your passphrase opens the lockbox. So you open the lockbox, take out the key, and open the safe.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>In the picture</th><th>In the app</th></tr></thead>
 <tbody>
 <tr><td>What opens the lockbox</td><td>The <strong>wrapping key</strong>, worked out from your passphrase each time</td></tr>
@@ -38,12 +52,12 @@
 </table></div>
 
 <h2 id="enc-passphrase">From passphrase to key</h2>
-<h3>The passphrase</h3>
+<h3 id="enc-passphrase-the-passphrase">The passphrase</h3>
 <p>A new passphrase needs at least 12 characters and at least 6 different ones, and cannot be only digits. Four or five random words work well.</p>
 <p>Phones often turn straight quotes and dashes into curly or long ones. The app treats both forms as the same, so a passphrase set on an iPhone also works on Windows. Capital letters and spaces do matter.</p>
-<h3>The salt</h3>
+<h3 id="enc-passphrase-the-salt">The salt</h3>
 <p>A <strong>salt</strong> is a random value mixed in with the passphrase. It is 16 bytes long and is not secret. Because of it, two people with the same passphrase get different keys, and nobody can prepare a list of ready-made keys in advance.</p>
-<h3>The slow step</h3>
+<h3 id="enc-passphrase-the-slow-step">The slow step</h3>
 <p>The passphrase and salt go through <strong>PBKDF2-SHA-256</strong>. This is a standard recipe that repeats a scrambling step a huge number of times. You wait once when you unlock. Someone guessing passphrases has to do the same work for every guess.</p>
 <ul>
 <li>The minimum is <strong>600,000 rounds</strong>.</li>
@@ -73,19 +87,19 @@
 <p>Attached files are not opened at this point. Each one is decrypted only when you preview or download it, or make a backup.</p>
 
 <h2 id="enc-tamper">How changes are noticed</h2>
-<h3>A new number every time</h3>
+<h3 id="enc-tamper-a-new-number-every-time">A new number every time</h3>
 <p>Each time something is encrypted, the app adds a fresh random 12-byte number, called a <strong>nonce</strong> (or IV). It is not secret.</p>
 <div class="example"><p>You record ₹250 for tea on two days with the same details. On disk the scrambled contents look completely different, so they do not show that the entries match.</p></div>
-<h3>A seal on every item</h3>
+<h3 id="enc-tamper-a-seal-on-every-item">A seal on every item</h3>
 <p>AES-GCM is <strong>authenticated encryption</strong>. Besides hiding the content, it adds a 16-byte seal. If even one bit is changed, the seal no longer fits and the app refuses the item. It never shows you altered figures as if they were real.</p>
-<h3>A label under the seal</h3>
+<h3 id="enc-tamper-a-label-under-the-seal">A label under the seal</h3>
 <p>The seal also covers a label with the table name and the record's id, for example "transactions, record 7f3a…". The technical name is <strong>additional data</strong>.</p>
 <p>So a scrambled record cannot be copied over another one or moved to another table. The content would be intact, but the label would be wrong, and the app would reject it.</p>
 <div class="note"><p>One limit: someone who can write to the app's storage could remove a whole record, or put back an older copy of the same record. The seal does not reveal that. You would notice only if a link or balance no longer fits.</p></div>
 
 <h2 id="enc-visible">What someone sees in a copied database</h2>
 <p>Suppose someone copies the app's storage from your laptop while it is locked, without the passphrase.</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Hidden</th><th>Visible</th></tr></thead>
 <tbody>
 <tr><td>Amounts, balances, dates</td><td>Table names, such as "transactions" or "loans"</td></tr>
@@ -112,7 +126,7 @@
 
 <h2 id="enc-autolock">Automatic lock</h2>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/security.webp" alt="The Security tab with two locking choices, the Lock now button and the Change passphrase form"><figcaption>Security tab: the two timers and the passphrase form.</figcaption></figure>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Setting</th><th>Choices</th></tr></thead>
 <tbody>
 <tr><td><b class="ui">Lock when not used for</b></td><td>1, 2, 5, 10, 15, 30 or 60 min, or Never. At first: 5 min</td></tr>
@@ -144,7 +158,7 @@
 <p>The restore then makes a new data key, and the backup's passphrase becomes the one for this device. Restoring while the app is unlocked keeps the old key. Copies made earlier stay readable with the old passphrase.</p></details>
 
 <h2 id="enc-wrong">Wrong passphrase or damaged data?</h2>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>What you see</th><th>What it means</th></tr></thead>
 <tbody>
 <tr><td>"That passphrase does not open this data."</td><td>Usually a typing mistake. There is no limit on tries.</td></tr>
@@ -153,7 +167,7 @@
 </tbody>
 </table></div>
 <p>One rare case looks like a typing mistake: if the stored wrapped key itself is damaged, no passphrase opens it. The app cannot tell the difference, and only a backup helps.</p>
-<h3>If records are damaged</h3>
+<h3 id="enc-wrong-if-records-are-damaged">If records are damaged</h3>
 <ol class="steps">
 <li>If you have a recent backup, choose <b class="ui">Restore from a backup instead</b>. This is the best way.</li>
 <li>Without one, tap <b class="ui">Open what is readable</b> and confirm.</li>
@@ -181,7 +195,7 @@
 <h2 id="enc-browser">Rules the browser enforces</h2>
 <p>The website sends a set of rules, called headers, along with the app. The browser then enforces them.</p>
 <p>The main one is the <strong>Content-Security-Policy</strong>. It starts from "nothing is allowed" and then permits only what the app needs:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Rule</th><th>In plain words</th></tr></thead>
 <tbody>
 <tr><td><code>script-src 'self'</code></td><td>Run only program files from the app's own address. No code from elsewhere or slipped into the page.</td></tr>
@@ -193,7 +207,7 @@
 </tbody>
 </table></div>
 <p>The other headers:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <thead><tr><th>Header</th><th>In plain words</th></tr></thead>
 <tbody>
 <tr><td><code>Strict-Transport-Security</code></td><td>For a year after each visit, use only the secure https connection.</td></tr>
@@ -220,13 +234,14 @@
 <li><strong>Loss.</strong> Encryption does not stop anyone from deleting the data, and the browser can clear it too. Only backups help.</li>
 <li><strong>Readable exports.</strong> CSV and JSON files, and downloaded attachments, are outside the protection.</li>
 </ul>
-<h3>Web app and banking app</h3>
+<h3 id="enc-limits-web-app-and-banking-app">Web app and banking app</h3>
 <p>Native iPhone banking apps can keep keys in the <strong>Secure Enclave</strong>, a separate chip that never hands them out, and use Face ID. Paisa is a web app and does neither. Its protection rests on your passphrase alone.</p>
-<h3>Whoever can publish the app</h3>
+<h3 id="enc-limits-whoever-can-publish-the-app">Whoever can publish the app</h3>
 <p>Your device runs the version of the app that the website delivers. Anyone who controls the hosting account, the web address or the build could publish a changed app that reads your data after your next unlock. That includes the hosting company.</p>
 <p>The browser rules above do not stop this. The best defence is a strong password and two-factor sign-in on the hosting account.</p>
 <div class="note"><p>The security review behind this chapter was done by the people who built the app. It was not an independent audit.</p></div>
-<nav class="next" aria-label="Chapters"><a href="data.html"><small>Previous</small>Where your data lives</a><a href="backup-format.html"><small>Next</small>Inside a backup file</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="data.html"><small>Previous</small>Where your data lives</a><a class="nxt" href="backup-format.html"><small>Next</small>Inside a backup file</a></nav>
 </main>
+</div>
 </body>
 </html>

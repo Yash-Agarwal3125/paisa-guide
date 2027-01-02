@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Backup, restore and moving to your laptop – Paisa guide</title>
 <meta name="description" content="Make an encrypted backup, check it, restore it, and carry your records between iPhone and laptop.">
 <meta name="robots" content="noindex">
@@ -12,11 +12,25 @@
 <meta name="apple-mobile-web-app-title" content="Paisa guide">
 <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101210" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=19b59be7a3">
+<script src="site.js?v=19b59be7a3" defer></script>
 </head>
-<body>
-<nav class="bar" aria-label="Guide"><a href="./">‹ Contents</a><span>Backup, restore and moving to your laptop</span></nav>
-<main>
+<body data-index="search-index.json?v=19b59be7a3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<button type="button" id="menu" class="menu" aria-expanded="false" aria-controls="side">Menu</button>
+<a class="brand" href="./">Paisa guide</a>
+<div class="search" role="search">
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" type="search" placeholder="Search Paisa documentation..." aria-label="Search Paisa documentation" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+<button type="button" id="clear" aria-label="Clear search" hidden>×</button>
+<div class="panel" hidden><p id="status" role="status"></p><div id="results" role="listbox" aria-label="Search results"></div></div>
+</div>
+</header>
+<div class="layout">
+<nav id="side" class="side" aria-label="All pages"><a href="./">Contents</a><p>Using the app</p><ul><li><a href="start.html">Getting started</a></li><li><a href="overview.html">The Overview screen, line by line</a></li><li><a href="transactions.html">Recording money</a></li><li><a href="accounts.html">Accounts</a></li><li><a href="budgets.html">Budgets</a></li><li><a href="recurring.html">Bills, rent, subscriptions and regular income</a></li><li><a href="goals.html">Savings goals</a></li><li><a href="debts.html">Cards, loans, deposits and reimbursements</a></li><li><a href="purchases-documents.html">Purchases, warranties and documents</a></li><li><a href="reports.html">Reports and forecasts</a></li><li><a href="backup.html" aria-current="page">Backup, restore and moving to your laptop</a></li><li><a href="settings.html">Settings, security and questions</a></li></ul><p>How it works underneath</p><ul><li><a href="architecture.html">How Paisa works: the big picture</a></li><li><a href="data.html">Where your data lives</a></li><li><a href="encryption.html">How your data is protected</a></li><li><a href="backup-format.html">Inside a backup file</a></li><li><a href="calculations.html">How every figure is worked out</a></li><li><a href="offline-hosting.html">Offline use, updates, hosting and testing</a></li></ul></nav>
+<main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Contents</a></li><li><a href="./#use">Using the app</a></li><li aria-current="page">Backup, restore and moving to your laptop</li></ol></nav>
 <h1>Backup, restore and moving to your laptop</h1>
 <p class="lead">Make an encrypted backup, check it, restore it, and carry your records between iPhone and laptop.</p>
 <details class="toc"><summary>On this page</summary><ol><li><a href="#whats-inside">What is in a backup</a></li><li><a href="#backup-passphrase">The backup passphrase</a></li><li><a href="#create">Creating a backup</a></li><li><a href="#save-share">Saving or sharing the file</a></li><li><a href="#health">The Backup health table</a></li><li><a href="#check">Checking a backup file</a></li><li><a href="#restore">Restoring a backup</a></li><li><a href="#move">Moving from iPhone to laptop</a></li><li><a href="#one-device">Add entries on one device only</a></li><li><a href="#readable">Readable exports and their risk</a></li><li><a href="#storage">Protecting the app’s storage</a></li><li><a href="#routine">A simple routine</a></li><li><a href="#problems">When something goes wrong</a></li></ol></details>
@@ -62,7 +76,7 @@
 <div class="note warn"><p>At this point the file exists only inside the app. If you close the dialog, or the app locks, it is gone and you must create it again.</p></div>
 
 <h2 id="save-share">Saving or sharing the file</h2>
-<h3>On the iPhone</h3>
+<h3 id="save-share-on-the-iphone">On the iPhone</h3>
 <ol class="steps">
 <li>Tap <b class="ui">Share</b>. The normal iPhone share sheet opens.</li>
 <li>Choose <b class="ui">Save to Files</b> to keep it on the phone or in iCloud Drive, or choose <b class="ui">LocalSend</b> to send it to your laptop.</li>
@@ -70,7 +84,7 @@
 </ol>
 <p>If you cancel the share sheet, the backup is not recorded. There is also a <b class="ui">Save file</b> button, but Home Screen apps on the iPhone do not always handle downloads well, so prefer <b class="ui">Share</b>.</p>
 <p>Above 100 MB the app adds a hint, because an iPhone has to load a shared file into memory completely. If sharing closes the app, use <b class="ui">Save file</b>, and shrink the photos on the <b class="ui">Storage</b> tab.</p>
-<h3>On Windows</h3>
+<h3 id="save-share-on-windows">On Windows</h3>
 <ol class="steps">
 <li>Click <b class="ui">Save file</b>. The file goes to your downloads folder.</li>
 <li>The app asks “Did the file arrive?”, because a browser does not tell it. Look in the folder first, then click <b class="ui">Yes, it is saved</b>.</li>
@@ -80,7 +94,7 @@
 <div class="note tip"><p>A backup that stays only on the iPhone does not help if you lose the iPhone. Always keep one copy somewhere else. A cloud folder is fine: the company stores a file it cannot read, as long as your passphrase is strong.</p></div>
 
 <h2 id="health">The Backup health table</h2>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Line</th><th>What it tells you</th></tr>
 <tr><td>Last backup</td><td>When you last created and saved one</td></tr>
 <tr><td>Last restore check</td><td>When you last tested a file with <b class="ui">Check a backup file</b></td></tr>
@@ -107,7 +121,7 @@
 <h2 id="restore">Restoring a backup</h2>
 <p>Restoring puts the contents of a file into the app.</p>
 <div class="note warn"><p>Restoring <strong>replaces everything</strong> in the app on that device. It does not merge. Entries made after the backup was created are lost. If you may need the current data, create a backup of it first.</p></div>
-<h3>In the app, when it is unlocked</h3>
+<h3 id="restore-in-the-app-when-it-is-unlocked">In the app, when it is unlocked</h3>
 <ol class="steps">
 <li>On the Backup tab, tap <b class="ui">Restore</b>.</li>
 <li>Choose the file, enter its passphrase and tap <b class="ui">Check backup</b>. Nothing has changed yet.</li>
@@ -117,12 +131,12 @@
 <li>Tap <b class="ui">Replace with backup</b> and wait for “Backup restored and verified”. The window cannot be closed until then.</li>
 </ol>
 <figure><img width="780" height="1688" loading="lazy" decoding="async" src="img/restore-summary.webp" alt="Restore a backup screen on a new device, showing a verified backup with its date, net worth and record counts"><figcaption>You see what is in the file before anything is replaced.</figcaption></figure>
-<h3>On a new or empty device</h3>
+<h3 id="restore-on-a-new-or-empty-device">On a new or empty device</h3>
 <p>On the first screen, tap <b class="ui">Restore from a backup</b>. Do not tap <b class="ui">Set up</b> first. The steps are the same, but you are not asked to type REPLACE, because there is nothing to replace.</p>
-<h3>From the lock screen</h3>
+<h3 id="restore-from-the-lock-screen">From the lock screen</h3>
 <p>Tap <b class="ui">Restore from a backup instead</b>. Use this only when you cannot unlock the app. It replaces the locked data.</p>
 
-<h3>Why a failed restore is safe</h3>
+<h3 id="restore-why-a-failed-restore-is-safe">Why a failed restore is safe</h3>
 <ol class="flow">
 <li><b>Check</b> The whole file is opened and checked.</li>
 <li><b>Write a second copy</b> The records are written next to your current data.</li>
@@ -132,8 +146,8 @@
 <p>If any step fails, your existing data stays as it was. This needs enough free space for both copies for a short time.</p>
 <p>An older backup brings its full-size photos back. You can shrink them afterwards on the <b class="ui">Storage</b> tab.</p>
 
-<h3>Which passphrase applies afterwards</h3>
-<div class="scroll"><table>
+<h3 id="restore-which-passphrase-applies-afterwards">Which passphrase applies afterwards</h3>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Where you restored</th><th>What unlocks the app now</th></tr>
 <tr><td>In the app, unlocked</td><td>This device’s passphrase, unchanged</td></tr>
 <tr><td>New or empty device</td><td>The backup’s passphrase</td></tr>
@@ -143,13 +157,13 @@
 
 <h2 id="move">Moving from iPhone to laptop</h2>
 <p>LocalSend is a free app that sends files between devices on the same Wi-Fi, without a cable or an account. It is made by other people and is not part of Paisa. AirDrop does not work with Windows.</p>
-<h3>Once, to prepare</h3>
+<h3 id="move-once-to-prepare">Once, to prepare</h3>
 <ol class="steps">
 <li>Install LocalSend on the iPhone from the App Store, and on the laptop from <code>localsend.org</code>.</li>
 <li>Open it on both and allow access to the local network if asked.</li>
 <li>On the laptop, open <code>https://paisa-e04.pages.dev</code> in Edge or Chrome.</li>
 </ol>
-<h3>Each time</h3>
+<h3 id="move-each-time">Each time</h3>
 <ol class="steps">
 <li>Connect both devices to the same Wi-Fi and open LocalSend on the laptop.</li>
 <li>On the iPhone, tap <b class="ui">Create backup</b>, enter a passphrase, then tap <b class="ui">Share</b> and choose <b class="ui">LocalSend</b>.</li>
@@ -158,7 +172,7 @@
 <li>Select the <code>.lifeos</code> file, enter the backup passphrase, check the summary and confirm.</li>
 </ol>
 <p>If LocalSend is not in the share sheet, choose <b class="ui">Save to Files</b>, open LocalSend, and send the file from there. Any other way of copying a file works too, such as a cloud folder or a cable.</p>
-<h3>Going back to the iPhone</h3>
+<h3 id="move-going-back-to-the-iphone">Going back to the iPhone</h3>
 <p>Do the same in reverse. On the laptop, create a backup, click <b class="ui">Save file</b>, and send it with LocalSend. On the iPhone, save it to Files. Then open Paisa from the Home Screen and use <b class="ui">Restore</b>.</p>
 
 <h2 id="one-device">Add entries on one device only</h2>
@@ -168,7 +182,7 @@
 
 <h2 id="readable">Readable exports and their risk</h2>
 <p>You can also take your data out in a form that other programs can read:</p>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Export</th><th>Where, and what it holds</th></tr>
 <tr><td><b class="ui">Export JSON</b></td><td>Backup tab. Every record as text, without receipts.</td></tr>
 <tr><td><b class="ui">Export CSV</b></td><td>Transactions page. The entries shown now.</td></tr>
@@ -188,7 +202,7 @@
 <p>Protection lowers the risk. Only a backup removes it.</p>
 
 <h2 id="routine">A simple routine</h2>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0"><table>
 <tr><th>When</th><th>What to do</th></tr>
 <tr><td>Every week</td><td>Create a backup and send it to the laptop or a cloud folder</td></tr>
 <tr><td>Every month</td><td>Check the newest file with <b class="ui">Check a backup file</b></td></tr>
@@ -198,16 +212,16 @@
 <p>Keep the last three or four files, not only the newest. If you delete something by mistake and notice it two weeks later, an older file still has it.</p>
 
 <h2 id="problems">When something goes wrong</h2>
-<h3>You forgot the app’s passphrase</h3>
+<h3 id="problems-you-forgot-the-apps-passphrase">You forgot the app’s passphrase</h3>
 <p>Try the variations you might have used, and check for capital letters and spaces. There is no limit on attempts. If you have a backup and know <strong>its</strong> passphrase, use <b class="ui">Restore from a backup instead</b> on the lock screen. Without both, the data cannot be recovered.</p>
-<h3>You forgot a backup’s passphrase</h3>
+<h3 id="problems-you-forgot-a-backups-passphrase">You forgot a backup’s passphrase</h3>
 <p>If the app still opens, simply create a new backup with a passphrase you have written down. The old file cannot be opened. An older backup may use a passphrase you still know.</p>
-<h3>The app says stored data is damaged</h3>
+<h3 id="problems-the-app-says-stored-data-is-damaged">The app says stored data is damaged</h3>
 <p>The message is “Your passphrase is correct, but part of the data stored on this device is damaged.” If you have a recent backup, restore it. That is the best answer.</p>
 <p>If not, tap <b class="ui">Open what is readable</b>. The app removes the damaged records for good, opens the rest, removes files whose own record was lost, and tells you how many were lost. Then compare your balances with the bank and create a backup at once.</p>
-<h3>The app shows the welcome screen, as if it were new</h3>
+<h3 id="problems-the-app-shows-the-welcome-screen-as-if-it-were-n">The app shows the welcome screen, as if it were new</h3>
 <p>The browser’s data was cleared, or you opened Paisa in a different place. First check that you are in the usual app: Safari and the Home Screen app keep separate data, and so do Edge and Chrome. If it is the right one, do not set up again. Tap <b class="ui">Restore from a backup</b>.</p>
-<h3>You have a new phone</h3>
+<h3 id="problems-you-have-a-new-phone">You have a new phone</h3>
 <ol class="steps">
 <li>While the old phone still works, create a backup there and save it outside the phone.</li>
 <li>On the new phone, open the app’s address in Safari and add it to the Home Screen.</li>
@@ -215,8 +229,8 @@
 <li>Check your balances before you erase the old phone.</li>
 </ol>
 <p>Do not rely on a phone transfer to bring the app’s records along. Your backup file is the sure way.</p>
-<h3>The file cannot be used</h3>
-<div class="scroll"><table>
+<h3 id="problems-the-file-cannot-be-used">The file cannot be used</h3>
+<div class="scroll" tabindex="0"><table>
 <tr><th>Message</th><th>What to do</th></tr>
 <tr><td>This file is not a backup of this app</td><td>You chose another file. Look for one ending in <code>.lifeos</code>.</td></tr>
 <tr><td>The passphrase is wrong, or the backup file is damaged</td><td>Check the passphrase, then try another copy of the file.</td></tr>
@@ -226,9 +240,10 @@
 <tr><td>There is not enough free storage</td><td>Free some space. Both copies must fit for a moment.</td></tr>
 </table></div>
 <p>A “Please note” box is different. It points out a small problem in the records, and you can still restore that backup.</p>
-<h3>A backup cannot be created</h3>
+<h3 id="problems-a-backup-cannot-be-created">A backup cannot be created</h3>
 <p>If the app names an attachment that cannot be read, delete that attachment and try again. If it says the app was locked before the backup finished, unlock it and keep it on screen this time.</p>
-<nav class="next" aria-label="Chapters"><a href="reports.html"><small>Previous</small>Reports and forecasts</a><a href="settings.html"><small>Next</small>Settings, security and questions</a></nav>
+<nav class="next" aria-label="Chapters"><a class="prev" href="reports.html"><small>Previous</small>Reports and forecasts</a><a class="nxt" href="settings.html"><small>Next</small>Settings, security and questions</a></nav>
 </main>
+</div>
 </body>
 </html>
